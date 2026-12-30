@@ -1,0 +1,17 @@
+# engine, ROMs and everything extracted from them stay out of this repository
+.engine/
+.cache/
+__pycache__/
+*.gb
+*.gbc
+*.gba
+*.sav
+*.srm
+*.bps
+*.ips
+# kept out on purpose
+*[Ss]apphire-[Ll]ook*
+# output of the drawing tools
+/*.png
+new_*.png
+.DS_Store
