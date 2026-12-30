@@ -65,7 +65,8 @@ This repository is meant to be public. `scripts/check.py` looks for most of this
 - ROMs, saves, and anything the engine or a tool extracted from a game: tiles, sprites, maps, palettes
 - Screenshots that show Nintendo's graphics, such as Pokémon, trainers or Silver's maps
 - Anything from the Sapphire Look mod: its zip, source, tools, tests or pictures
-- Files from other people's mods or from Polished Crystal, which has no licence
+- Files from other people's mods or from Polished Crystal, which has no licence. Polished Refresh retells its legendary
+  story and credits it in its README, but its code, maps, graphics and written dialogue are not copied
 - Names, e-mail addresses, save files of real players
 
 ## Load order

@@ -10,7 +10,7 @@ Nintendo game in this repository.
 | --- | --- | --- |
 | [Silver Comfort](mods/silver-comfort) | Small things that make playing easier. | Being made |
 | [Silver 251](mods/silver-251) | All 251 Pokémon in one game, without trading. | Being made |
-| [Silver Story](mods/silver-story) | New places and stories. | Being made |
+| [Polished Refresh](mods/polished-refresh) | New places and stories. | Being made |
 | [Silver Challenge](mods/silver-challenge) | For when the game gets too easy. | Being made |
 
 **None of them is out yet.** When one is, its download appears in this table. The lists below say what
@@ -39,7 +39,7 @@ All 251 Pokémon in one game, without trading.
 - Every ordinary wild Pokémon appears at least 10% of the time where it lives
 - Pokémon that evolved by trading evolve at level 36
 
-### [Silver Story](mods/silver-story)
+### [Polished Refresh](mods/polished-refresh)
 
 New places and stories.
 
@@ -47,6 +47,10 @@ New places and stories.
 - A Team Rocket story after you beat Blue
 - A place and a story for the legendary Pokémon, Celebi included
 - A legendary that gets away roams until you catch it
+
+The story of the legendary Pokémon is taken from [Polished Crystal](https://github.com/Rangi42/polishedcrystal)
+by Rangi42 and contributors. Polished Refresh is a separate fan mod. It is not an official part of that
+project, and its authors have not reviewed or endorsed it.
 
 ### [Silver Challenge](mods/silver-challenge)
 
@@ -83,7 +87,10 @@ docs/DEVELOPMENT.md    how to set up, test, release, and what to watch out for
 Based on the Pokemon Gen 1 Recompilation Project by BOIS CLUB GAMES, LLC
 (https://github.com/bryanthaboi/gen1recomp).
 
-Some ideas come from [Polished Crystal](https://github.com/Rangi42/polishedcrystal).
+The legendary story in Polished Refresh is taken from
+[Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. Other ideas in these
+mods come from it too. This is not an official part of that project.
+
 [pret/pokegold](https://github.com/pret/pokegold) helped to understand the game.
 
 Pokémon is a trademark of Nintendo, Creatures Inc. and GAME FREAK inc. This is an unofficial fan
