@@ -41,8 +41,30 @@ return function(mod, on, places)
     added = {}
   end
 
+  -- Omanyte, Kabuto and Aerodactyl live in the wild only until Polished Refresh
+  -- revives them from fossils. It says which ones it really has.
+  local FOSSILS = { "OMANYTE", "KABUTO", "AERODACTYL" }
+  local revived, before = {}, ""
+
+  function odds.fossilsChanged()
+    local story, list = mod.find("polished_refresh"), nil
+    local ask = story and story.exports and story.exports.fossils
+    if on("fossils") and type(ask) == "function" then
+      local ok, answer = pcall(ask)
+      list = ok and type(answer) == "table" and answer or nil
+    end
+    revived = {}
+    local now = ""
+    for _, id in ipairs(FOSSILS) do
+      if list and list[id] == true then revived[id], now = true, now .. id .. " " end
+    end
+    local changed = now ~= before
+    before = now
+    return changed
+  end
+
   local function add(slots, size, row)
-    if type(slots) ~= "table" or #slots < size then return end
+    if type(slots) ~= "table" or #slots < size or revived[row[2]] then return end
     for i = 1, #slots do
       -- another mod, or the game, already has it here
       if slots[i].species == row[2] then return end
@@ -54,6 +76,7 @@ return function(mod, on, places)
 
   function odds.addNewcomers(encounters)
     odds.removeNewcomers()
+    odds.fossilsChanged()
     if not on("wild") then return end
     for _, row in ipairs(places.grass) do
       local times = row[6] or "MDN"

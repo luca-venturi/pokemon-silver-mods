@@ -9,7 +9,7 @@ Nintendo game in this repository.
 | Mod | In short | Status |
 | --- | --- | --- |
 | [Silver Comfort](mods/silver-comfort) | Small things that make playing easier. | [Download 1.2.1](dist/silver-comfort.zip) |
-| [Silver 251](mods/silver-251) | All 251 Pokémon in one game, without trading. | [Download 1.0.1](dist/silver-251.zip) |
+| [Silver 251](mods/silver-251) | All 251 Pokémon in one game, without trading. | [Download 1.1.0](dist/silver-251.zip) |
 | [Polished Refresh](mods/polished-refresh) | New places and stories. | [Download 1.0.0](dist/polished-refresh.zip) |
 | [Silver Challenge](mods/silver-challenge) | For when the game gets too easy. | [Download 1.1.0](dist/silver-challenge.zip) |
 
@@ -41,6 +41,7 @@ All 251 Pokémon in one game, without trading. Each part has its own switch.
 - Every ordinary wild Pokémon appears at least 10% of the time where it lives
 - Pokémon that evolved by trading evolve at level 36, or with a stone
 - Snorlax and Sudowoodo come back until you have caught them
+- Lapras in Union Cave and the Bug-Catching Contest are there every day
 
 The 11 legendaries come with Polished Refresh. With both mods on, all 251 can be had.
 

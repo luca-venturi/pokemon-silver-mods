@@ -8,7 +8,7 @@ local Runtime = require("src.mods.Runtime")
 
 -- Gifts, prizes, trades and one-off battles in Silver's own story.
 local GIFTS = { "EEVEE", "TYROGUE", "TOGEPI", "PORYGON", "MR__MIME", "LAPRAS", "SNORLAX", "SUDOWOODO",
-  "ONIX", "MACHOP", "VOLTORB", "RHYDON", "RAPIDASH", "AERODACTYL" }
+  "ONIX", "MACHOP", "VOLTORB", "RHYDON", "RAPIDASH" }
 local LEGENDS = { "RAIKOU", "ENTEI", "SUICUNE", "ARTICUNO", "ZAPDOS", "MOLTRES",
   "MEWTWO", "MEW", "LUGIA", "HO_OH", "CELEBI" }
 
@@ -94,9 +94,15 @@ return function(game)
     end
   end
   print("LOWEST", unpack(lowest))
+  -- What Polished Refresh revives from fossils is no longer in the wild.
+  local story251 = game.mods.exports.polished_refresh
+  local revived = story251 and story251.fossils and story251.fossils() or {}
+  for s, yes in pairs(revived) do if yes then got(s, "fossil") end end
   for line in TOLD:gmatch("[^|\n]+") do
     local k, id, s, times = line:match("^(%a) (%S+) (%S+) ?(%S*)")
-    if k == "w" then check(seen["w " .. id .. " " .. s .. " ANY"], "not where it was", line)
+    if revived[s] then
+      for at in pairs(seen) do check(not at:find(" " .. s .. " ", 1, true), "still in the wild", at) end
+    elseif k == "w" then check(seen["w " .. id .. " " .. s .. " ANY"], "not where it was", line)
     else for t in times:gmatch(".") do
       check(seen["g " .. id .. " " .. s .. " " .. ({ M = "MORN", D = "DAY", N = "NITE" })[t]], "not where it was", line, t) end end
   end

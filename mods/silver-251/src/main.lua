@@ -2,6 +2,7 @@
 --
 --   places.lua  which Pokemon are added, and where
 --   odds.lua    the wild encounters and the 10% minimum
+--   days.lua    Lapras and the Bug-Catching Contest on every day
 --   this file   the settings, the trade evolutions, Snorlax and Sudowoodo
 --
 -- Stores nothing in the save. Legendaries belong to Polished Refresh.
@@ -17,10 +18,14 @@ return function(mod)
     { key = "level36", type = "toggle", label = "TRADE EVOS AT LV 36", default = true },
     { key = "stones", type = "toggle", label = "TRADE EVOS BY STONE", default = true },
     { key = "back", type = "toggle", label = "SNORLAX COMES BACK", default = true },
+    { key = "lapras", type = "toggle", label = "LAPRAS EVERY DAY", default = true },
+    { key = "contest", type = "toggle", label = "CONTEST EVERY DAY", default = true },
+    { key = "fossils", type = "toggle", label = "FOSSILS NOT IN WILD", default = true },
   })
   local function on(key) return mod.options:get(key) ~= false end
 
   local odds = part("odds.lua")(mod, on, part("places.lua"))
+  local days = part("days.lua")(mod, on)
 
   -- --------------------------------------------------- the trade evolutions
 
@@ -74,6 +79,7 @@ return function(mod)
     local data = mod.game and mod.game.data
     if not data then return end
     if data.pokemon then setEvolutions(data.pokemon) end
+    days.apply(data)
     if data.gen2Encounters then
       odds.addNewcomers(data.gen2Encounters)
       odds.liftLists(data.gen2Encounters)
@@ -146,5 +152,14 @@ return function(mod)
     end
   end)
 
+  mod.events:on("map.entered", function()
+    -- Polished Refresh has switches of its own for the fossils.
+    local data = mod.game and mod.game.data
+    if data and data.gen2Encounters and odds.fossilsChanged() then
+      odds.addNewcomers(data.gen2Encounters)
+    end
+  end)
+
   mod.exports.places = part("places.lua")
+  mod.exports.daily = days.daily -- daily("lapras"), daily("contest")
 end

@@ -1,7 +1,7 @@
 {
   "id": "silver_251",
   "name": "Silver 251",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "api": 2,
   "priority": 2700,
   "entry": "main.lua",
@@ -9,5 +9,5 @@
   "profile": "content",
   "category": "GAMEPLAY",
   "permissions": ["engine_internals"],
-  "description": "Pokemon Silver: all 251 Pokemon in one game, without trading. Every ordinary wild Pokemon has at least a 10% rate where it lives, and trade evolutions happen at level 36 or with a stone. The legendaries are in Polished Refresh."
+  "description": "Pokemon Silver: all 251 Pokemon in one game, without trading. Every ordinary wild Pokemon has at least a 10% rate where it lives, and trade evolutions happen at level 36 or with a stone. Lapras and the Bug-Catching Contest are there every day. The legendaries are in Polished Refresh."
 }

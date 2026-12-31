@@ -1,6 +1,6 @@
 # Silver 251
 
-All 251 Pokémon in one game of Pokémon Silver, without trading. Version 1.0.1.
+All 251 Pokémon in one game of Pokémon Silver, without trading. Version 1.1.0.
 
 **Download:** [silver-251.zip](../../dist/silver-251.zip). Do not unpack it. Import it as a mod
 for Silver and start the game again.
@@ -19,6 +19,9 @@ Each part has its own switch in the mod's settings. All are on at first.
 | TRADE EVOS AT LV 36 | Pokémon that evolved by trading evolve at level 36, without an item. An Everstone stops it. |
 | TRADE EVOS BY STONE | The same Pokémon also evolve with a stone, at any level. |
 | SNORLAX COMES BACK | Snorlax and Sudowoodo return to their places if they got away or were knocked out, until you have caught one (in New Game Plus: in this run). |
+| LAPRAS EVERY DAY | Lapras is in Union Cave B2F every day instead of on Fridays only. Once you have met it, it is back the next day. |
+| CONTEST EVERY DAY | The Bug-Catching Contest is held every day instead of three days a week. You can still take part once a day. |
+| FOSSILS NOT IN WILD | Takes Omanyte, Kabuto and Aerodactyl out of the wild once your version of Polished Refresh revives them from fossils. Until then they stay in the wild. |
 
 ### Where the added Pokémon live
 
@@ -46,10 +49,12 @@ Each part has its own switch in the mod's settings. All are on at first.
 | Tyrogue | Mt. Mortar B1F | any |
 | Scizor | National Park | any |
 | Porygon2 | Route 7 | morning, day |
-| Aerodactyl | Ruins of Alph, outside | any |
-| Omanyte, Kabuto | Ruins of Alph, surfing | any |
+| Aerodactyl * | Ruins of Alph, outside | any |
+| Omanyte, Kabuto * | Ruins of Alph, surfing | any |
 | Corsola | Route 34, surfing | any |
 | Remoraid, Mantine | Route 41, surfing | any |
+
+\* Only while Polished Refresh has no fossils for them.
 
 Morning is 4:00 to 9:59, day 10:00 to 17:59 and night 18:00 to 3:59. The Pokédex' AREA page shows these places.
 
@@ -72,7 +77,9 @@ For Poliwrath, use a Water Stone. For Slowbro, press B at level 36 and let Slowp
 
 ### Good to know
 
-- Lapras is in Union Cave B2F on Fridays only. Pichu, Cleffa, Igglybuff, Smoochum, Elekid and Magby come from
+- To reach Lapras you need Surf. The people in Union Cave and at the National Park now speak of every day.
+- Wade and Derek can call about the Contest on any day until you have taken part.
+- Pichu, Cleffa, Igglybuff, Smoochum, Elekid and Magby come from
   breeding, as in the original game.
 - A Repel hides wild Pokémon that are weaker than the first one in your party, and most of these are.
 - Returned, Snorlax blocks the way to Diglett's Cave again until you play the Poké Flute, and Sudowoodo the
@@ -97,8 +104,10 @@ For Poliwrath, use a Water Stone. For Slowbro, press B at level 36 and let Slowp
 | --- | --- |
 | `src/places.lua` | who is added, where, when, at what level and share |
 | `src/odds.lua` | the encounter hooks, the 10% minimum, fishing, trees and the Contest |
+| `src/days.lua` | Lapras and the Contest on every day, and the lines that go with it |
 | `src/main.lua` | settings, evolutions, Snorlax and Sudowoodo |
 | `tests/all.lua` | rolls every grass and water list, checks every other one, and works out what can be had |
+| `tests/days.lua` | every weekday for Lapras and both Contest gates, taking part (`GATE=2` for the other gate), the fossils |
 | `tests/play.lua` | encounters and a battle in the world, evolutions, the two that return, the switches |
 
 - Id `silver_251`, priority 2700, so it loads after the mods that replace encounter or evolution lists.
@@ -112,3 +121,7 @@ For Poliwrath, use a Water Stone. For Slowbro, press B at level 36 and let Slowp
 - Changing a setting works at once. Fishing, tree and Contest odds are changed in the lists themselves, and the
   old values are kept for switching back.
 - The odd tree on Route 36 and the twins on Route 37 share one variable sprite. It is switched on every map change.
+- `src/days.lua` replaces the step that asks for the weekday in eight scripts of the Contest and one of Union Cave.
+  Nothing else sees another weekday. `exports.daily("lapras")` and `exports.daily("contest")` say if that is on.
+- `mod.find("polished_refresh").exports.fossils()` returns the species it revives, such as `{ OMANYTE = true }`.
+  It is read when the game starts, on every map change and when a setting of this mod changes.
