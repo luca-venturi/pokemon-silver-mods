@@ -2,7 +2,7 @@
 
 Small things that make Pokémon Silver easier to play. Version 1.1.0.
 
-**Download:** [silver-comfort-v1.1.0.zip](../../dist/silver-comfort-v1.1.0.zip). Do not unpack it. Import it as a mod
+**Download:** [silver-comfort.zip](../../dist/silver-comfort.zip). Do not unpack it. Import it as a mod
 for Silver and start the game again.
 
 ## What it does

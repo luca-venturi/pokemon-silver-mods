@@ -2,7 +2,7 @@
 
 For when Pokémon Silver gets too easy: stronger trainers, rematches and New Game Plus. Version 1.0.0.
 
-**Download:** [silver-challenge-v1.0.0.zip](../../dist/silver-challenge-v1.0.0.zip). Do not unpack it. Import it as
+**Download:** [silver-challenge.zip](../../dist/silver-challenge.zip). Do not unpack it. Import it as
 a mod for Silver and start the game again.
 
 It joins the earlier mods Tougher Trainers and New Game Plus with the rematches of Sapphire Look. Saves made with

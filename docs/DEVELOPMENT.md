@@ -37,7 +37,8 @@ A test is a Lua file that returns `function(game)`. `tests.drivers.util` from th
 3. Write the mod's `README.md`: version and download link, install, every feature and its switch, what it works
    with, what to do before removing it, and for developers the files, tests and traps.
 4. Run the mod's tests, then `scripts/test.sh none` with all the mods that are out, with and without `suite`.
-5. `scripts/build.py <mod>` writes the zip to `dist/`, with the README inside, and removes the older one.
+5. `scripts/build.py <mod>` writes `dist/<mod>.zip`, with the README inside, in place of the older one.
+   The file name has no version, so links stay the same. The version is in the manifest and the README.
 6. Update the table and the list in the main `README.md`.
 7. `scripts/check.py`, then commit and push. Older versions stay in git's history.
 

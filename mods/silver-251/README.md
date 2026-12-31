@@ -2,7 +2,7 @@
 
 All 251 Pokémon in one game of Pokémon Silver, without trading. Version 1.0.1.
 
-**Download:** [silver-251-v1.0.1.zip](../../dist/silver-251-v1.0.1.zip). Do not unpack it. Import it as a mod
+**Download:** [silver-251.zip](../../dist/silver-251.zip). Do not unpack it. Import it as a mod
 for Silver and start the game again.
 
 The 11 legendaries (Articuno, Zapdos, Moltres, Mewtwo, Mew, Raikou, Entei, Suicune, Lugia, Ho-Oh, Celebi)
