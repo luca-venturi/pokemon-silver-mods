@@ -7,7 +7,7 @@ return function(mod)
     local source = assert(mod:read(name))
     return assert(load(source, "@" .. mod.path .. "/" .. name))()
   end
-  local kit = { mod = mod, log = mod.log }
+  local kit = { mod = mod, log = mod.log, part = part }
 
   function kit.on(key) return mod.options:get(key) ~= false end
   function kit.get(key) return mod.options:get(key) end
@@ -32,6 +32,7 @@ return function(mod)
   use("shop.lua", "free_evolution_shop_gen2")
   use("stock.lua")
   use("share.lua")
+  use("notes.lua")
   -- Sapphire Look up to 2.0 has these three as well; see saves.lua and dex.lua.
   use("bag.lua")
   use("saves.lua")

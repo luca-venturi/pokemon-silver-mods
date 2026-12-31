@@ -39,6 +39,7 @@ return function(kit)
     toggle("rare_candy", "SELL RARE CANDY", true),
     toggle("exp_share", "SHARED EXP", true),
     toggle("bag", "UNLIMITED BAG", true),
+    toggle("notes", "NOTEPAD", true),
     toggle("save_files", "SAVE FILES", true),
     toggle("dex_memory", "DEX MEMORY", true),
   }

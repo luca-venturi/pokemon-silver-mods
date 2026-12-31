@@ -1,6 +1,6 @@
 # Silver Comfort
 
-Small things that make Pokémon Silver easier to play. Version 1.1.0.
+Small things that make Pokémon Silver easier to play. Version 1.2.1.
 
 **Download:** [silver-comfort.zip](../../dist/silver-comfort.zip). Do not unpack it. Import it as a mod
 for Silver and start the game again.
@@ -47,6 +47,7 @@ All of these are on at first.
 | SELL RARE CANDY | The same shops sell Rare Candy for ¥200,000. |
 | SHARED EXP | Whoever fought gets all the experience, and so does the holder of an EXP.SHARE. The rest of the party gets half. Fainted Pokémon and Eggs get none. |
 | UNLIMITED BAG | Any number of different items, and up to 999 of each. |
+| NOTEPAD | NOTEPAD in the START menu keeps what people told you. See below. |
 | SAVE FILES | SAVE asks which file to write to, or makes a new one. SAVE FILES on the title menu loads or deletes one. |
 | DEX MEMORY | The Pokédex opens where you left it. The list of Unown letters opens with the third letter, also if you missed the scientist at the Ruins of Alph. |
 
@@ -68,6 +69,24 @@ you go back to an early town. Everything a shop sold before stays.
 | Blackthorn City | Repel | Max Repel |
 | Indigo Plateau | potions | Full Restore |
 
+### Notepad
+
+When someone tells you something you need, it is written down by itself, and a small NOTE TAKEN shows after the
+conversation. A note says in a line or two who said what and where. It is about
+
+- the story: where to go next, where a Gym Leader is, a password, who gives you Surf or Fly;
+- rare Pokémon you can meet once or on certain days, such as the red Gyarados, Snorlax or Lapras;
+- legendary Pokémon.
+
+Once it has happened, the note is gone. If someone else later knows more about the same thing, the note changes. A red
+dot marks what you haven't opened yet. A opens a note, and LEFT and RIGHT turn to the next one.
+
+- Only what people say from now on is written down. A save that is already far along starts with an empty notepad, and
+  nothing is written about things you have done. Talk to someone again to get a note you missed.
+- Each save file has its own notes. New Game Plus starts with none.
+- Polished Refresh and Silver Challenge can add notes of their own, about their legendary Pokémon and rematches.
+  With Polished Refresh on, Silver Comfort leaves the legendary Pokémon to it.
+
 ### Good to know
 
 - In New Game Plus the shops start small again, and the Master Ball and Rare Candy wait for the League of that run.
@@ -81,6 +100,8 @@ you go back to an early town. Everything a shop sold before stays.
 
 ## Versions
 
+- 1.2.1: a few notes worded differently.
+- 1.2.0: the notepad.
 - 1.1.0: better stock, Master Ball and Rare Candy after the League, and the free evolution items can't be sold any more.
 - 1.0.0: the first version.
 
@@ -108,6 +129,9 @@ them.
 | `src/run.lua`, `src/trail.lua` | speed, cut grass, wild Pokémon, what a run leaves behind |
 | `src/fly.lua`, `src/wait.lua`, `src/tms.lua`, `src/tmnames.lua` | as they say |
 | `src/shop.lua`, `src/stock.lua` | evolution items, better stock and the two dear items |
+| `src/notes.lua`, `src/notepad.lua` | when a note is written and when it goes, the screen |
+| `src/notelist.lua` | every note: what is heard, what it says, when it is done |
+| `src/texts.lua` | where those texts are in the game, made by `tools/texts.py` |
 | `src/share.lua`, `src/bag.lua` | experience, the bag |
 | `src/saves.lua`, `src/dex.lua` | save files, the Pokédex' place |
 
@@ -115,6 +139,8 @@ them.
 | --- | --- |
 | `run`, `comfort`, `saves`, `dex` | every part, with its switch on and off |
 | `stock` | every shop's shelf town by town, buying the two dear items, selling |
+| `notes` | every note is written, fits the screen and goes; the screen, a real conversation |
+| `notes-others` | notes from Polished Refresh and Silver Challenge, and New Game Plus; runs with both |
 | `battle` | a whole battle with shared experience, and the settings page |
 | `beside` | START menu, shops, experience and title menu next to whatever mods you name |
 | `carry-1`, then `carry-2` | a save of the older mods goes on with Silver Comfort |
@@ -126,12 +152,18 @@ WHAT'S NEW window that takes all buttons: press B a few times.
 - Id `silver_comfort`, priority 2300. The older mods are named as optional dependencies, so they have loaded before.
 - What it keeps in a save, all with the names the older mods used: `rtc.silverWait` (the weekday follows the
   game's midnight), `silverTmMovesHistory` on each Pokémon, `sapphireDex` and `sapphireShinyDex` (the Pokédex'
-  places). The bag stays in the engine's own `inventory` and `bagOrder`. Never rename them.
+  places), `comfortNotes` (the notes, see `src/notes.lua`). The bag stays in the engine's own `inventory` and `bagOrder`. Never rename them.
 - Save files are the engine's numbered slots. The title row's value is `sapphire_files`, and a SAVE or title menu that
   has the file list carries `sapphireFiles = true`; another mod can look for both. The screens are added on
   `screen.pushed` at priority -3000. The new slot is made and active before the menu's `writer` runs.
 - Another mod of the same author's, which is not in this repository, changes the look of the game and lends its touch
   and its taller letters through `exports.comfort`. Without it nothing changes.
+- To add notes, a mod sets `mod.exports.notes = function(save)`, which returns a list of `{ id, title, text, group }`
+  with only what is open right now. `id` stays the same, `title` has up to 16 letters, `text` up to 120 and no line
+  breaks, `group` is `STORY`, `LEGENDS`, `RARE` or `REMATCH`. It is called when the notepad opens and after each
+  conversation, and must not change the save. Which mods are asked is in `OTHERS` in `src/notes.lua`.
+- A note is written when the engine's `Vm:showText` shows one of its texts, by address. That is safe because the
+  engine only takes the one English Silver. To change notes, edit `notelist.lua` and run `tools/texts.py`.
 - Better stock is added when a shop opens (`MartMenu.buildEntries`), so nothing is written into the shop lists. The towns come
   from `FieldMoves.hasVisitedSpawn`, the League from `HallOfFame.hasEntered`.
 - `battle.exp_award` is wrapped at priority 100 and calls nothing below it, so experience is never shared twice.
