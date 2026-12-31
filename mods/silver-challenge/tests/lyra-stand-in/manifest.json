@@ -1,0 +1,13 @@
+{
+  "id": "polished_refresh",
+  "name": "Stand-in for Lyra",
+  "version": "0.0.1",
+  "api": 2,
+  "priority": 2600,
+  "entry": "main.lua",
+  "games": ["silver"],
+  "profile": "content",
+  "category": "GAMEPLAY",
+  "permissions": ["engine_internals"],
+  "description": "For tests/lyra.lua only: a lass takes Lyra's place."
+}

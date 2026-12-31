@@ -57,6 +57,17 @@ return function(kit)
     return not (type(run) == "table" and type(run.kept) == "table" and run.kept[species])
   end
 
+  -- For Silver Comfort's notepad: what is open right now.
+  function mod.exports.notes(save)
+    local list = kit.Rematch.notes(save)
+    local run = type(save) == "table" and save.newGamePlus
+    if type(run) == "table" and run.waiting and not run.say then
+      list[#list + 1] = { id = "challenge_waiting", title = "OLD TEAM", group = "STORY",
+        text = "Your old team will be in BILL's PC once you beat the LEAGUE." }
+    end
+    return list
+  end
+
   -- For other mods: how often the story was started again in this save.
   function mod.exports.run(save)
     local run = type(save) == "table" and save.newGamePlus

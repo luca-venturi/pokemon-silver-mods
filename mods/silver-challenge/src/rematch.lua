@@ -1,6 +1,7 @@
 -- Rematches once the League has been beaten. The 16 Gym Leaders phone for one
 -- after another, in the order of their badges. When the last has lost, the
--- rival walks up for a battle and the League goes up a level. Beating it brings
+-- rival walks up for a battle, then Lyra if Polished Refresh has brought her, and
+-- the League goes up a level. Beating it brings
 -- a stronger Red back and starts the leaders again. That happens twice; after
 -- that every leader accepts at any time.
 return function(kit)
@@ -54,6 +55,7 @@ return function(kit)
     KAREN = "VILEPLUME MURKROW SNEASEL GENGAR UMBREON HOUNDOOM",
     RED = "ESPEON SNORLAX VENUSAUR CHARIZARD BLASTOISE PIKACHU",
     RIVAL2 = "SNEASEL MAGNETON ALAKAZAM GENGAR CROBAT",
+    LYRA = "AZUMARILL JUMPLUFF GIRAFARIG URSARING AMPHAROS",
     CHAMPION = "GYARADOS AERODACTYL CHARIZARD KINGDRA DRAGONITE DRAGONITE",
   }
 
@@ -143,7 +145,8 @@ return function(kit)
   -- round: which teams the leaders bring; done: who lost in this round;
   -- waiting: the League comes first; league: how often it went up; called: who
   -- phoned last; tell: Lance still has to phone; rival: he is on his way, after
-  -- `rest` more steps; red: how strong Red is; seen: Oak still has to phone.
+  -- `rest` more steps; lyra: the last level she lost at; lost: who
+  -- of the two won last; redDue: Red has not been beaten at this level; red: how strong Red is; seen: Oak still has to phone.
   local function state(save)
     local s = save.sapphireLeaders
     if type(s) == "table" and type(s.done) == "table" then return s end
@@ -161,22 +164,29 @@ return function(kit)
   function Rematch.level(save, class)
     local s = state(save)
     if LEAGUE[class] then return LEAGUE_LEVELS[s.league] end
-    if class == "RIVAL2" then return RIVAL_LEVELS[math.max(1, s.league)] end
+    if class == "RIVAL2" or class == "LYRA" then return RIVAL_LEVELS[math.max(1, s.league)] end
     if class == "RED" then return RED_LEVELS[s.red] end
     return LEADER_LEVELS[s.round]
   end
 
-  -- The rival's first Pokemon beats the player's.
-  local function rivalsOwn(data)
+  -- The rival's first Pokemon beats the player's; Lyra has the third one.
+  local function partnerOf(who, data)
     local order = data.gen2Constants and data.gen2Constants.eventFlagOrder or {}
     local events = game and game.world and game.world.events
+    local lyra = who == "LYRA"
+    local it = lyra and mod.find("polished_refresh")
+    it = it and type(it.exports) == "table" and it.exports.lyra
+    if type(it) == "table" and type(it.starter) == "function" then
+      local ok, species = pcall(it.starter, game and game.save)
+      if ok and data.pokemon[species or 0] then return species end
+    end
     for i, name in ipairs(order) do
       if events and events:get(i - 1) then
-        if name == "EVENT_GOT_TOTODILE_FROM_ELM" then return "MEGANIUM" end
-        if name == "EVENT_GOT_CHIKORITA_FROM_ELM" then return "TYPHLOSION" end
+        if name == "EVENT_GOT_TOTODILE_FROM_ELM" then return lyra and "TYPHLOSION" or "MEGANIUM" end
+        if name == "EVENT_GOT_CHIKORITA_FROM_ELM" then return lyra and "FERALIGATR" or "TYPHLOSION" end
       end
     end
-    return "FERALIGATR"
+    return lyra and "MEGANIUM" or "FERALIGATR"
   end
   function Rematch.party(data, class, top, last)
     local party, below = {}, { 4, 4, 3, 2, 2, 0 }
@@ -255,7 +265,25 @@ return function(kit)
   local DELTA = { left = { -1, 0 }, right = { 1, 0 }, down = { 0, 1 }, up = { 0, -1 } }
   local BACK = { left = "right", right = "left", up = "down", down = "up" }
   local RIVAL_ENCOUNTER, RIVAL_AFTER = 0x1f, 0x20
-  local rival
+  local rival -- whoever is walking up: the rival or Lyra
+
+  -- Lyra belongs to Polished Refresh, which says who she is and whether she may
+  -- come. Without her everything goes on. She comes once for each level of the
+  -- League; a save that was past the rival before she existed meets her too.
+  local function lyra()
+    local other = mod.find("polished_refresh")
+    local it = other and type(other.exports) == "table" and other.exports.lyra
+    local class = type(it) == "table" and game and game.data.trainers.classes[it.class]
+    return class and it or nil, class or nil
+  end
+  local function lyraDue(world, save, s)
+    if s.rival or s.league <= (s.lyra or 0) then return false end
+    local it = lyra()
+    if not it or not (world.sprites and world.sprites[it.sprite]) then return false end
+    if type(it.ready) ~= "function" then return true end
+    local ok, yes = pcall(it.ready, save)
+    return ok and yes and true or false
+  end
 
   -- The longest free way, up to five steps, that ends beside the player.
   local function wayTo(world)
@@ -280,6 +308,31 @@ return function(kit)
       for i = #list, 1, -1 do if list[i] == npc then table.remove(list, i) end end
       if not out then list[#list + 1] = npc end
     end
+  end
+  local LYRA_LOST = "SilverChallengeLyraLost"
+  local function lyraScript(world, save, steps)
+    local it, entry = lyra()
+    local winText = it.winText
+    if not (winText and world.text and world.text[winText]) then
+      if world.text then world.text[LYRA_LOST] = winText or "Wow!\nYou're amazing!" end
+      winText = LYRA_LOST
+    end
+    return {
+      { op = "playmusic", id = 0x0b },
+      { op = "pause", frames = steps * 17 + 12 },
+      { op = "opentext" },
+      page("LYRA: " .. (save.player.name or "") .. "!\nI found you!"),
+      page("I hear you beat all\nGYM LEADERS again!"),
+      page("My team has grown,\ntoo. Let's battle!"),
+      { op = "waitbutton" }, { op = "closetext" },
+      { op = "winlosstext", winText = winText },
+      { op = "loadtrainer", class = entry.index, member = it.member or 1 },
+      { op = "startbattle" }, { op = "reloadmapafterbattle" },
+      { op = "opentext" },
+      page("LYRA: That was fun!\nThank you!"),
+      page(finished(state(save)) and "You're the best\ntrainer I know!" or "Next time we'll be\neven stronger!"),
+      { op = "waitbutton" }, { op = "closetext" }, { op = "end" },
+    }
   end
   local function moves(dir, n)
     local list = {}
@@ -318,7 +371,7 @@ return function(kit)
     }
   end
 
-  function World:challengeRival(save, s)
+  function World:challengeRival(save, s, due)
     local p = self.player
     if rival then
       if rival.world ~= self or rival.map ~= self.map.id then
@@ -342,7 +395,7 @@ return function(kit)
       end
       return
     end
-    if not s.rival or not p or p.moving or not self.vm or self.queuedScript or self:busy() then return end
+    if not (s.rival or due) or not p or p.moving or not self.vm or self.queuedScript or self:busy() then return end
     local def = self.map and self.map.def
     if not def or def.environment ~= "TOWN" and def.environment ~= "ROUTE" then return end
     if tostring(self.playerState):lower():find("surf") then return end
@@ -353,10 +406,12 @@ return function(kit)
       return
     end
     local dir, steps = wayTo(self)
-    local sprite = self.sprites and self.sprites.SPRITE_RIVAL
+    local who = s.rival and "RIVAL2" or "LYRA"
+    local key = s.rival and "SPRITE_RIVAL" or lyra().sprite
+    local sprite = self.sprites and self.sprites[key]
     if not dir or not sprite then return end
     local d = DELTA[dir]
-    local npc = Npc.new(self.map.id, { index = 249, name = "RIVAL", sprite = "SPRITE_RIVAL",
+    local npc = Npc.new(self.map.id, { index = 249, name = s.rival and "RIVAL" or "LYRA", sprite = key,
       movement = 6, x = p.cellX + d[1] * steps, y = p.cellY + d[2] * steps }, sprite)
     npc.passable, npc.facing = true, BACK[dir]
     if p.stopForEvent then p:stopForEvent() end
@@ -365,8 +420,8 @@ return function(kit)
     rival = { npc = npc, dir = dir, steps = steps, world = self, map = self.map.id }
     npc:queueApiMoves(moves(BACK[dir], steps - 1))
     p.facing = dir
-    asked = "RIVAL2"
-    self.vm:start(rivalScript(self, save, steps))
+    asked = who
+    self.vm:start((s.rival and rivalScript or lyraScript)(self, save, steps))
   end
 
   local step = World.stepBody
@@ -377,13 +432,15 @@ return function(kit)
       local s = state(save)
       local def = self.map and self.map.def
       local class = nextUp(save)
-      self:challengeRival(save, s)
-      if (s.tell and not s.rival or s.seen or class and s.called ~= class) and self.vm and not self.queuedScript
+      local due = lyraDue(self, save, s)
+      self:challengeRival(save, s, due)
+      local told = s.tell and not s.rival and not due
+      if (told or s.seen or class and s.called ~= class) and self.vm and not self.queuedScript
           and not self:busy() and self.player and not self.player.moving
           and not (def and def.phoneService == false) then
         local red = s.seen
         if red then s.seen = nil
-        elseif s.tell and not s.rival then s.tell, class = nil, nil
+        elseif told then s.tell, class = nil, nil
         else s.called = class end
         self:playSfxNamed("Sfx_Call", 106)
         self.queuedScript = ring(save, class, red)
@@ -395,13 +452,17 @@ return function(kit)
   mod.hooks:wrap("trainer.party", function(next, class, member, party)
     party = next(class, member, party)
     local save = game and game.save
+    if asked == "LYRA" then
+      local it = lyra()
+      if it and it.class == class and (it.member or 1) == (tonumber(member) or it.member or 1) then class = "LYRA" end
+    end
     if not (on(save) and TEAMS[class]) then return party end
     local s = state(save)
     if LEAGUE[class] then if s.league == 0 then return party end
     elseif class == "RED" then if not s.red then return party end
     elseif asked ~= class then return party end
     local ok, team = pcall(Rematch.party, game.data, class, Rematch.level(save, class),
-      class == "RIVAL2" and rivalsOwn(game.data) or nil)
+      (class == "RIVAL2" or class == "LYRA") and partnerOf(class, game.data) or nil)
     if ok and #team == 6 then return team end
     mod.log:warn("rematch: %s keeps the old team (%s)", tostring(class), tostring(team))
     return party
@@ -417,10 +478,18 @@ return function(kit)
     if on(save) then
       local s = state(save)
       if event.result == "win" and class == "CHAMPION" and s.league > (s.red or 0) then
-        s.red, s.seen, s.tell = s.league, true, nil
+        s.red, s.seen, s.tell, s.redDue = s.league, true, nil, true
       end
-      if class == "RIVAL2" and asked == class then
-        if event.result == "win" then s.rival, s.rest = nil, nil else s.rest = 150 end
+      if event.result == "win" and class == "RED" then s.redDue = nil end
+      if asked == "LYRA" or asked == "RIVAL2" and class == asked then
+        s.lost = event.result ~= "win" and asked or nil
+      end
+      if asked == "LYRA" then
+        if event.result == "win" then s.lyra, s.rest = s.league, nil else s.rest = 150 end
+        asked = nil
+      elseif class == "RIVAL2" and asked == class then
+        -- Lyra gives the player a moment.
+        if event.result == "win" then s.rival, s.rest = nil, s.league > (s.lyra or 0) and lyra() and 20 or nil else s.rest = 150 end
       elseif event.result == "win" and class == "CHAMPION" and s.waiting then
         s.waiting, s.round, s.done, s.called = nil, s.round + 1, {}, nil
       elseif event.result == "win" and class and asked == class and not finished(s) then
@@ -487,5 +556,41 @@ return function(kit)
       { op = "waitbutton" }, { op = "closetext" }, { op = "end" },
     })
   end
+
+  -- ---------------------------------------------------------- the notepad
+
+  local GYMS = { FALKNER = "VIOLET CITY", BUGSY = "AZALEA TOWN", WHITNEY = "GOLDENROD CITY", MORTY = "ECRUTEAK CITY",
+    CHUCK = "CIANWOOD CITY", JASMINE = "OLIVINE CITY", PRYCE = "MAHOGANY TOWN", CLAIR = "BLACKTHORN CITY",
+    BROCK = "PEWTER CITY", MISTY = "CERULEAN CITY", LT_SURGE = "VERMILION CITY", ERIKA = "CELADON CITY",
+    JANINE = "FUCHSIA CITY", SABRINA = "SAFFRON CITY", BLAINE = "SEAFOAM ISLANDS", BLUE = "VIRIDIAN CITY" }
+  -- What somebody has told the player and is still open. Only reads the save.
+  function Rematch.notes(save)
+    local list = {}
+    local s = type(save) == "table" and save.sapphireLeaders
+    if type(s) ~= "table" or type(s.done) ~= "table" or not on(save) then return list end
+    local function note(id, title, text)
+      list[#list + 1] = { id = "challenge_" .. id, title = title, text = text, group = "REMATCH" }
+    end
+    local class = nextUp(save)
+    if class and s.called == class then
+      note("leader", nameOf(class), ("%s phoned and wants a rematch in the GYM of %s. Strongest: Lv%d.")
+        :format(nameOf(class), GYMS[class], Rematch.level(save, class)))
+    end
+    if s.lost == "RIVAL2" and s.rival then
+      note("rival", "RIVAL", "Your rival beat you and will be back. Look out in towns and on routes.")
+    elseif s.lost == "LYRA" and s.league > (s.lyra or 0) and lyra() then
+      note("lyra", "LYRA", "LYRA won and will be back for another battle. Look out in towns and on routes.")
+    end
+    if s.league > (s.red or 0) and not s.tell then
+      note("league", "LEAGUE", ("LANCE phoned: the LEAGUE is stronger now. Go to INDIGO PLATEAU. Strongest: Lv%d.")
+        :format(LEAGUE_LEVELS[s.league]))
+    end
+    if s.redDue and s.red and not s.seen then
+      note("red", "RED", ("PROF.OAK phoned: RED is back on MT.SILVER, stronger than before. Strongest: Lv%d.")
+        :format(RED_LEVELS[s.red]))
+    end
+    return list
+  end
   mod.exports.Rematch = Rematch
+  return Rematch
 end

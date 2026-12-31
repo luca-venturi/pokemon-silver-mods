@@ -1,6 +1,6 @@
 # Silver Challenge
 
-For when Pokémon Silver gets too easy: stronger trainers, rematches and New Game Plus. Version 1.1.0.
+For when Pokémon Silver gets too easy: stronger trainers, rematches and New Game Plus. Version 1.2.0.
 
 **Download:** [silver-challenge.zip](../../dist/silver-challenge.zip). Do not unpack it. Import it as
 a mod for Silver and start the game again.
@@ -38,7 +38,9 @@ Legendaries and headbutt trees keep their levels. There are no new Pokémon, nat
 After you beat the League, there are two rounds:
 
 1. The 16 Gym Leaders phone for a rematch one after another, in the order of their badges (level 70, then 90).
-2. When all have lost, your rival comes for a battle (75, then 95) and the League goes up (80, then 100).
+2. When all have lost, your rival comes for a battle (75, then 95) and the League goes up (80, then 100). With Polished
+   Refresh 1.1 or later, Lyra comes right after your rival, at the same levels. The League does not wait for her, and a
+   save that is already past the rival meets her too.
 3. When you beat the raised League, a stronger Red is back on Mt. Silver (90, then 100).
 
 After both rounds any leader accepts a rematch at any time. The difficulty does not change these teams.
@@ -81,7 +83,8 @@ own. **Your old file is not changed.**
   twice.
 - **Sapphire Look** 1.2 to 2.1 runs the rematches itself, and this mod's stay asleep beside it. From 2.2 on they are
   done here. Progress is the same either way.
-- **Polished Refresh:** its stories start again in a new run.
+- **Polished Refresh:** its stories start again in a new run. Its trainers follow the difficulty like all others; Routes
+  47 and 48 and Yellow Forest count as early Johto until you have beaten the League.
 - **Silver 251:** use 1.0.1 or later with New Game Plus, or a Snorlax or Sudowoodo that got away does not come back in a
   new run with a kept Pokédex.
 - **Silver Comfort:** its SAVE FILES list switches between the runs. Without such a list, the title menu has OTHER FILE.
@@ -102,6 +105,9 @@ Get them first by beating the League.
 | `src/again.lua` | messages and what happens later in a new run |
 | `tests/difficulty.lua` | every trainer team on every level, wild levels, the menu, save and reload |
 | `tests/rematches.lua` | a leader, then both rounds with rival, League and Red |
+| `tests/lyra.lua` | Lyra after the rival, once per round, a loss, and a save already past the rival |
+| `tests/lyra-stand-in/` | a small mod that takes the place of Polished Refresh for that test |
+| `tests/notes.lua` | the notes for the notepad: when they come and go, their length and letters |
 | `tests/new_game_plus.lua` | a whole new run and a third one, save files, obedience |
 | `tests/young.lua` | all 240 that come along, one by one, and a run started with 1.0 |
 | `tests/switches.lua` | everything off, and choices taken over from earlier mods |
@@ -116,6 +122,12 @@ The tests are drivers for the engine's `tools/run_driver.sh` and need your own c
   the older mods list Sapphire Look, so listing either would make a loop. It looks for them while the game runs.
 - In the save: `silverTougherTrainers.level`, `sapphireLeaders` and `newGamePlus`. The names come from the earlier mods.
   Renaming them loses progress.
+- Lyra comes from `mod.find("polished_refresh").exports.lyra`: `sprite`, `class`, `member`, and optionally `ready(save)`,
+  `winText` and `starter(save)`. It is read while the game runs. `sapphireLeaders.lyra` is the League level she last
+  lost at; she is due while it is lower than `league`.
+- `exports.notes(save)` lists what is open right now, as `{ id, title, text, group }`, for the notepad of Silver Comfort
+  1.2: a leader's call, the League, Red, a rival or Lyra who won, Pokémon that wait with LATER. Red is noted from version
+  1.2 on, because earlier ones did not mark that Red was beaten.
 - `newGamePlus.kept[SPECIES]` is true for what the Pokédex brought along and this run has not caught yet. A mod that puts
   a one-time Pokémon back "until caught" has to look at it, or call `exports.caughtThisRun(save, species)`.
 - `newGamePlus.unsigned` is true until the young ones get the player's name, which is not known when the run begins.

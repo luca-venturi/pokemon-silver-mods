@@ -66,13 +66,20 @@ return function(kit)
   end
 
   -- Landmark numbers are the cartridge's (constants/landmark_constants.asm);
-  -- places added by other mods come after them and lie in Kanto.
+  -- places added by other mods come after them and lie in Kanto, except Routes 47
+  -- and 48 and Yellow Forest of Polished Refresh. Those are next to Cianwood, open
+  -- early, and have stronger trainers once the League is beaten.
+  local BY_CIANWOOD = { [127] = true, [128] = true, [129] = true }
   local ROCKETS = { RADIO_TOWER_1F = true, RADIO_TOWER_2F = true, RADIO_TOWER_3F = true,
     RADIO_TOWER_4F = true, RADIO_TOWER_5F = true, GOLDENROD_UNDERGROUND_WAREHOUSE = true,
     GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES = true, GOLDENROD_DEPT_STORE_B1F = true }
   local function placeOf(map)
     local at = map and map.def and tonumber(map.def.landmark) or 0
     if ROCKETS[map and map.id] then return "late" end
+    if BY_CIANWOOD[at] then
+      local save = game and game.save
+      return save and require("src.core.gen2.HallOfFame").hasEntered(save) and "late" or "early"
+    end
     if at == 45 or at == 93 then return "silver" end
     if at == 94 then return "ship" end
     if at == 30 or at >= 33 and at <= 42 or at >= 87 and at <= 92 then return "late" end

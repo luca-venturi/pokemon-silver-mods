@@ -11,7 +11,7 @@ Nintendo game in this repository.
 | [Silver Comfort](mods/silver-comfort) | Small things that make playing easier. | [Download 1.2.3](dist/silver-comfort.zip) |
 | [Silver 251](mods/silver-251) | All 251 Pokémon in one game, without trading. | [Download 1.1.0](dist/silver-251.zip) |
 | [Polished Refresh](mods/polished-refresh) | New places and stories. | [Download 1.1.0](dist/polished-refresh.zip) |
-| [Silver Challenge](mods/silver-challenge) | For when the game gets too easy. | [Download 1.1.0](dist/silver-challenge.zip) |
+| [Silver Challenge](mods/silver-challenge) | For when the game gets too easy. | [Download 1.2.0](dist/silver-challenge.zip) |
 
 All four are out and work together. You can also use any of them alone.
 
@@ -67,7 +67,8 @@ authors have not reviewed or endorsed it.
 For when the game gets too easy.
 
 - A difficulty for each save file: normal, hard or expert
-- Rematches with the Gym Leaders, the rival, the League and Red, stronger each round
+- Rematches with the Gym Leaders, the rival, the League and Red, and with Lyra if you use Polished Refresh. They are
+  stronger each round
 - New Game Plus: start again and choose what comes along. Old Pokémon come at level 8, in their first stage
 
 ## Install

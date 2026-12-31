@@ -57,10 +57,10 @@ return function(game)
   croc.otId, croc.otName, zap.otId = save.player.id + 1, "OLD", save.player.id + 1
   save.boxes[1] = { croc } save.party = { Mon.new(data, "PIDGEY", 5) }
   save.newGamePlus = { run = 1, say = "pc", waiting = { party = { zap }, boxes = {} } }
-  world:setMap("NEW_BARK_TOWN", 8, 8, "down") U.wait(60)
-  for _ = 1, 40 do U.tap(game, "a") U.wait(8) end
+  world:setMap("CIANWOOD_CITY", 10, 45, "down") U.wait(60)
+  for _ = 1, 40 do U.tap(game, "b") U.wait(8) end
   assert(not save.newGamePlus.say and save.newGamePlus.waiting and croc.level == 65 and croc.otName == "OLD" and croc.otId ~= save.player.id)
-  save.hallOfFame.count = 1 U.wait(60) for _ = 1, 40 do U.tap(game, "a") U.wait(8) end
+  save.hallOfFame.count = 1 U.wait(60) for _ = 1, 40 do U.tap(game, "b") U.wait(8) end
   local back for i = 1, Boxes.NUM_BOXES do for _, m in ipairs(Boxes.box(save, i)) do back = back or m == zap end end
   assert(back and zap.level == 65 and not save.newGamePlus.waiting, "waiting ones come back as they were")
   print("OK all") love.event.quit(0)

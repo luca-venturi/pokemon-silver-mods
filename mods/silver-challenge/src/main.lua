@@ -35,7 +35,7 @@ return function(mod)
     { key = "new_game_plus", type = "toggle", label = "NEW GAME PLUS", default = true },
   })
   kit.part("difficulty.lua")(kit)
-  kit.part("rematch.lua")(kit)
+  kit.Rematch = kit.part("rematch.lua")(kit)
   kit.Carry = kit.part("carry.lua")
   kit.Files = kit.part("files.lua")(kit)
   kit.part("screen.lua")(kit)

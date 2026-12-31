@@ -35,6 +35,17 @@ return function(game)
   save.hallOfFame = { count = 1, teams = {} } save.sapphireLeaders = { round = 2, done = {}, league = 1, red = 1 }
   assert(top("CHAMPION") == 80 and top("RED") == 90, "rematch teams")
   save.sapphireLeaders, save.hallOfFame.count = nil, 0
+  -- Polished Refresh's places next to Cianwood count as early Johto until the League is beaten
+  if data.maps and data.maps.LAIRS_YELLOW_FOREST or data.gen2Maps and data.gen2Maps.LAIRS_YELLOW_FOREST or os.getenv("REAL") then
+    local ex for _, h in pairs({ Runtime.loader, game.mods, game.modLoader }) do ex = ex or type(h) == "table" and h.exports and h.exports.silver_challenge end
+    for _, id in ipairs({ "LAIRS_ROUTE_47", "LAIRS_ROUTE_48", "LAIRS_YELLOW_FOREST" }) do
+      save.hallOfFame = { count = 0, teams = {} } world:setMap(id, 5, 5, "down") U.wait(5)
+      assert(world.map.id == id and ex.placeOf(world.map) == "early", id)
+      require("src.core.gen2.HallOfFame").record(save).entered = true assert(ex.placeOf(world.map) == "late", id)
+    end
+    print("near Cianwood", ex.raise(28, "early", false, "hard"), ex.raise(60, "late", false, "hard"))
+    save.hallOfFame = { count = 0, teams = {} }
+  end
   -- a real battle
   world:setMap("ROUTE_25", 20, 8, "up") U.wait(20)
   local c = data.gen2Trainers.classes.COOLTRAINERM

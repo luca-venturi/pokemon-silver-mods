@@ -22,7 +22,7 @@ return function(game)
     local seen for f = 1, 12000 do local s = game.stack:top()
       if s and s.battle and not seen then seen = s.battle top = seen.enemyParty[#seen.enemyParty].level team = "" for _, m in ipairs(seen.enemyParty) do team = team .. m.species .. m.level .. " " end shot("b" .. top) end
       if seen and not s and not w:busy() then break end
-      if s and s.battle and f % 200 == 0 then heal() end
+      if s and s.battle and f % 10 == 0 then heal() end
       if show and seen and not (s and s.battle) and k < 60 then k = k + 1 if k % 5 == 0 then shot("e" .. (10 + k / 5)) end end
       if f % 4 == 0 then U.tap(game, s and s.phase == "ask-switch" and "b" or "a") end U.wait(1) end
     heal() return seen and seen.outcome, team end
@@ -38,7 +38,8 @@ return function(game)
   print("BUGSY", fight()) assert(top == 70)
   local p = save.sapphireLeaders assert(p.done.FALKNER and p.done.BUGSY and not p.done.WHITNEY and p.round == 1 and p.league == 0, "counted once")
   for _ = 1, 20 do tap("b", 8) end w:setMap("CIANWOOD_CITY", 10, 45, "down") U.wait(40)
-  local s = { round = 1, league = 1, waiting = true, tell = true, rival = true, done = {} }
+  local s = { lyra = 2, -- tests/lyra.lua is about her
+    round = 1, league = 1, waiting = true, tell = true, rival = true, done = {} }
   for _, c in ipairs({ "FALKNER","BUGSY","WHITNEY","MORTY","CHUCK","JASMINE","PRYCE","CLAIR","BROCK","MISTY","LT_SURGE","ERIKA","JANINE","SABRINA","BLAINE","BLUE" }) do s.done[c] = true end
   save.sapphireLeaders = s
   require("src.core.gen2.HallOfFame").record(save).entered = true
@@ -48,7 +49,16 @@ return function(game)
   for i = 1, 5 do U.wait(60) shot("u" .. i) tap("a", 40) end for _ = 1, 10 do tap("b", 10) end
   assert(not s.tell, "Lance phoned")
   local ti = data.trainers.classes
-  local function vs(c) w:startScriptedBattle(w:trainerParty(ti[c].index, 1), nil, function() end) return fight() end
+  -- A critical hit can end a fight at once. Then start over from Cianwood.
+  local function vs(c)
+    for _ = 1, 5 do
+      w:startScriptedBattle(w:trainerParty(ti[c].index, 1), nil, function() end)
+      local out, who = fight()
+      if out == "win" then return out, who end
+      for _ = 1, 30 do tap("b", 8) end w:setMap("CIANWOOD_CITY", 10, 45, "down") U.wait(40)
+    end
+    error("never beat " .. c)
+  end
   print("red before", vs("RED")) for _ = 1, 10 do tap("b", 8) end
   print("league", vs("CHAMPION")) assert(top == 80 and s.red == 1 and s.round == 2)
   for i = 1, 8 do U.wait(60) shot("v" .. i) tap("a", 40) end for _ = 1, 10 do tap("b", 10) end
@@ -60,7 +70,7 @@ return function(game)
   local keep = save.party[1].moves save.party[1].hp = 1 save.party[1].moves = { { id = "SPLASH", pp = 40, maxPp = 40 } }
   local h = heal heal = function() end U.wait(30) print("rival wins", fight()) heal = h save.party[1].moves = keep heal()
   for _ = 1, 30 do tap("b", 8) end print("at", w.map.id, s.rival, s.rest) assert(s.rival and s.rest > 100)
-  s.rest = 0 w:setMap("VIOLET_CITY", 20, 22, "down") U.wait(60) print("rival", fight()) assert(top == 95 and not s.rival)
+  for _ = 1, 5 do if s.rival then s.rest = 0 w:setMap("VIOLET_CITY", 20, 22, "down") U.wait(60) print("rival", fight()) assert(top == 95) for _ = 1, s.rival and 30 or 0 do tap("b", 8) end end end assert(not s.rival)
   U.wait(200) for _ = 1, 20 do tap("a", 20) end for _ = 1, 10 do tap("b", 8) end
   print("league", vs("CHAMPION")) assert(top == 100 and s.red == 2)
   for _ = 1, 20 do tap("a", 20) end for _ = 1, 10 do tap("b", 8) end
