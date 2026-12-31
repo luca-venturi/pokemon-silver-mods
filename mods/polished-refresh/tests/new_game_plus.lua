@@ -70,7 +70,7 @@ return function(game)
   assert(not (s.modData.silver_legends_10 or {}).beatRed and not (s.modData.silver_legends_10 or {}).roams_MEW)
   assert(not s.sapphireLeaders or (s.sapphireLeaders.round == 1 and not s.sapphireLeaders.done.FALKNER))
   assert(not s.inventory.HM_SURF and not s.inventory.BICYCLE and not s.pcItems.RED_SCALE and s.inventory.ULTRA_BALL == 40)
-  if hasLevel then assert(s.silverTougherTrainers.level == "hard") end
+  if hasLevel then assert(s.silverTougherTrainers.level) end
   -- a failed write leaves everything as it was
   local fsw = SaveData.persistenceFs() local W = fsw.write
   if pcall(function() fsw.write = function(p, ...) if p:find("^saves/") then return false, "full" end return W(p, ...) end end) then

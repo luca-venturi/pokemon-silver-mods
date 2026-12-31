@@ -1,0 +1,13 @@
+{
+  "id": "silver_challenge",
+  "name": "Silver Challenge",
+  "version": "1.0.0",
+  "api": 2,
+  "priority": 2650,
+  "entry": "main.lua",
+  "games": ["silver"],
+  "profile": "content",
+  "category": "GAMEPLAY",
+  "permissions": ["engine_internals"],
+  "description": "Pokemon Silver, harder and longer: a difficulty for each save file (NORMAL, HARD, EXPERT), rematches with the Gym Leaders, the rival, the League and Red that get stronger, and New Game Plus. Replaces Tougher Trainers and New Game Plus and continues their saves."
+}
