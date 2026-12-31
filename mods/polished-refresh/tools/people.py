@@ -63,6 +63,26 @@ LEFT='''
 ....#x##x#......
 ....#xxxx#......
 .....####.......'''
+MAGNET='''
+................
+..###......###..
+.#ooo#....#ooo#.
+.#ooo#....#ooo#.
+.#xxx#....#xxx#.
+.#xxx#....#xxx#.
+.#xxx######xxx#.
+.#xxxxxxxxxxxx#.
+..#xxxxxxxxxx#..
+...##########...
+.##############.
+.#oooooooooooo#.
+.#o##oooooo##o#.
+.#oooooooooooo#.
+.##############.
+..##........##..
+'''
+# A magnet crane of the MAGNET TUNNEL: the same picture from every side.
+sheet('magnet',[MAGNET]*6)
 def lift(p,feet):
     r=p.strip('\n').split('\n'); return '\n'.join(r[:14]+feet)
 sheet('lyra',[DOWN,UP,LEFT,

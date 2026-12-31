@@ -5,7 +5,7 @@ return function(game)
   U.wait(40) local w = game.world
   for id, m in pairs(game.mods.mods or {}) do if m.failed or m.error then print("MOD", id, m.failed, m.error) end end
   local list = {} for id in pairs(w.maps) do if id:match("^LAIRS_") or id:match("^VIRIDIAN_FOREST") or id:match("^CINNABAR_") then list[#list+1]=id end end table.sort(list)
-  for _, id in ipairs{"CIANWOOD_CITY","PLAYERS_NEIGHBORS_HOUSE","ROUTE_2","VERMILION_CITY","VIOLET_CITY","UNION_CAVE_1F","AZALEA_TOWN","GOLDENROD_CITY","ECRUTEAK_CITY","OLIVINE_CITY","MAHOGANY_TOWN","BLACKTHORN_CITY","INDIGO_PLATEAU_POKECENTER_1F","OLIVINE_CAFE","ELMS_LAB","PEWTER_CITY","FUCHSIA_CITY","SILPH_CO_1F","CELADON_GAME_CORNER","SAFARI_ZONE_FUCHSIA_GATE_BETA"} do list[#list+1]=id end
+  for _, id in ipairs{"CIANWOOD_CITY","PLAYERS_NEIGHBORS_HOUSE","ROUTE_2","VERMILION_CITY","VIOLET_CITY","UNION_CAVE_1F","AZALEA_TOWN","GOLDENROD_CITY","ROUTE_32","CHERRYGROVE_CITY","ECRUTEAK_CITY","OLIVINE_CITY","MAHOGANY_TOWN","BLACKTHORN_CITY","INDIGO_PLATEAU_POKECENTER_1F","OLIVINE_CAFE","ELMS_LAB","PEWTER_CITY","FUCHSIA_CITY","SILPH_CO_1F","CELADON_GAME_CORNER","SAFARI_ZONE_FUCHSIA_GATE_BETA"} do list[#list+1]=id end
   local up; for i=1,60 do local n,v=debug.getupvalue(require("src.world.gen2.World").tickFrameClocks,i) if not n then break end end
   for _, id in ipairs(list) do
     w:setMap(id, 5, 6, "down") U.wait(6)

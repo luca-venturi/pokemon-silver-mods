@@ -584,8 +584,143 @@ raw('LAIRS_HIDEOUT_B4F','facility','''
 22 07 1b 1b 1b 1b 1b 1b 07 37
 22 0d 07 07 07 07 07 07 0e 37
 3e 34 34 34 34 34 34 34 34 3f''')
+
+# ---- 1.5: GOLDENROD HARBOR, the MAGNET TUNNEL and CHERRYGROVE BAY ----
+def harbor():
+    W=0x0a; g=[[W]*22 for _ in range(18)]
+    for x in range(1,21): g[0][x]=0x24
+    g[0][0]=0x22; g[0][21]=0x23
+    for y in range(1,18): g[y][0]=0x02
+    for y in range(1,5): g[y][21]=0x03
+    g[1][15]=0x0e
+    for y in range(2,5): g[y][14],g[y][15],g[y][16]=0x0b,0x26,0x09      # the north pier
+    for x in range(11,22): g[5][x]=0x0c
+    g[5][15]=0x26
+    for y in range(6,11):
+        g[y][11]=0x13
+        for x in range(12,22): g[y][x]=0x26
+    for x in range(3,11): g[7][x]=0x0e; g[8][x]=0x26                      # the long pier
+    g[8][11]=0x26
+    for x in range(12,22): g[11][x]=0x06
+    g[11][13],g[11][14]=0x20,0x05                                         # down to the boat
+    for y in (12,13): g[y][13],g[y][14]=0x13,0x09
+    g[14][11:16]=[0x0e,0x0e,0x17,0x0d,0x0e]
+    g[15][12:16]=[0x18,0x19,0x1a,0x1b]; g[16][12:16]=[0x1c,0x1d,0x1e,0x1f]
+    g[7][20]=0x32                                                          # a capstan with a notice
+    for y in (6,7):
+        for x in (17,18,19): g[y][x]=0x31                                  # the market square
+    g[3][4],g[3][5]=0x31,0x31                                              # a mooring platform out in the water
+    P['LAIRS_GOLDENROD_HARBOR']=('port',22,18,sum(g,[]))
+harbor()
+def sea(n,t):
+    """A coast in the johto tileset: ~ water with its own shores, . sand, , ground, g tall grass, T trees, R rock,
+    B/b water with buoys on the right/left, two hex digits in brackets for anything else."""
+    rows=[]
+    for l in S(t):
+        row=[];i=0
+        while i<len(l):
+            if l[i]=='[': row.append(int(l[i+1:i+3],16)); i+=4
+            else: row.append(l[i]); i+=1
+        rows.append(row)
+    h,w=len(rows),len(rows[0]); assert all(len(q)==w for q in rows),(n,[len(q) for q in rows])
+    wet=lambda x,y: not (0<=x<w and 0<=y<h) or rows[y][x] in ('~','B','b')
+    out=[]
+    for y in range(h):
+        for x in range(w):
+            c=rows[y][x]
+            if isinstance(c,int): b=c
+            elif c=='~':
+                N,W_,E=not wet(x,y-1),not wet(x-1,y),not wet(x+1,y)
+                b=0x54 if N and W_ else 0x55 if N and E else 0x76 if N else 0x58 if W_ else 0x59 if E else 0x35
+            else: b={'.':1,',':2,'g':3,'T':5,'R':0x0a,'B':0x36,'b':0x34}[c]
+            out.append(b)
+    P[n]=('johto',w,h,out)
+sea('LAIRS_CHERRYGROVE_BAY','''
+TTTTTTTTTTTTTTT
+TTT,,ggTT.,.TTT
+TT,,ggg,.....TT
+TT,.gg,.[45]....TT
+TT......~~~..TT
+T....~~~~~~~~~~
+~~~~~~~~~~~~~~~
+R~~~~~~~~~~~~RR
+~~~~~~~~~~~~~~B
+~~~~~~R~~~~~~~B
+~~~~~~~~~~~~~~B
+~~~~~~~~~~~R~~B
+~~~~~~~~~~~~~~B
+~~~~[6a][70][70][70][70][6b]~~~~B
+~~~~[68][71][71][71][71][69]~~~~B
+~~~~[6c][72][73][72][72][6d]~~~~B
+~~~..,[67],.,..~~B
+~~~.,g,,.,g.~~B
+~~~~.gg,..,~~~B
+~~R~~...~~~~~RB
+~~~~~~~~~~~~~~B
+~~~~~~~~~~~~~~B
+~R~~~~~~~~~~~~B
+~~~~~~~~~R~~~~B
+~~~~~~~~~~~~~~B
+~~~~~~~~~~~~~~B''')
+cave('LAIRS_BAY_HOLLOW','''
+############
+##r......R##
+##...WW...##
+##...WW...##
+##q......Q##
+#####.######
+#####X######
+############''')
+raw('LAIRS_MAGNET_WEST','johto_modern','''
+69 05 05 05 05 05 05 05 05
+69 05 05 05 05 05 05 05 05
+69 05 05 05 05 05 05 05 05
+69 05 05 05 05 05 05 05 05
+6d 05 05 05 05 05 05 05 05
+49 49 49 49 49 49 49 49 49
+7e 7e 7e 7e 7e 7e 7e 7e 7e
+41 41 41 41 41 41 41 05 05
+06 06 06 06 06 01 02 05 05
+70 6b 01 06 01 02 03 03 05
+71 69 02 06 02 03 03 03 05
+71 69 01 06 6a 70 70 6b 05
+71 69 01 06 6c 73 72 6d 05
+71 69 02 01 01 01 02 03 05
+71 69 03 03 02 45 02 03 05
+71 69 03 03 03 02 03 03 05
+72 6d 05 05 05 05 05 05 05''')
+cave('LAIRS_MAGNET_TUNNEL','''
+#######################
+#####r...R#####r....R##
+#####.....#####......##
+#####q...Q#####q....Q##
+#######.#########.#####
+#######.#########.#####
+#######.#########.#####
+#####r.....R##r.....R##
+#####................##
+#####.....Q###q.....Q##
+####..#########.#######
+#####.#########.#######
+#####.####r.....R##r.R#
+####r..R##............#
+####....##q.....Q##...#
+####q..Q###########q.Q#
+#####X##############X##
+#######################''')
+raw('LAIRS_MAGNET_EAST','johto','''
+05 05 05 05 05 05 05 05 05 0a
+05 05 05 05 05 05 05 05 54 76
+05 6a 70 70 6b 05 03 03 58 35
+05 68 71 71 69 03 03 02 05 05
+05 6c 73 72 6d 02 02 01 05 05
+05 01 01 01 01 01 01 01 01 01
+05 02 03 03 02 45 02 03 03 05
+05 03 03 03 02 02 03 03 03 05
+05 05 03 03 03 02 02 03 05 05
+05 05 05 05 05 05 05 05 05 05''')
 P.update(land.MAPS)
-FREE={'FLOOR','LADDER','WARP_CARPET_DOWN','DOOR','CAVE','STAIRCASE','ICE','TALL_GRASS'}
+FREE={'FLOOR','WATER','LADDER','WARP_CARPET_DOWN','DOOR','CAVE','STAIRCASE','ICE','TALL_GRASS'}
 def grid(n):
     t,w,h,b=P[n];C=r.coll(t)+[None]*200
     if t=='forest': C[0x80]=['FLOOR','FLOOR','WARP_CARPET_DOWN','WARP_CARPET_DOWN']
@@ -615,7 +750,7 @@ if __name__=='__main__':
          for x in range(w*2): d.text((x*16+1,0),str(x),fill=(255,0,0))
          for y in range(h*2): d.text((0,y*16+2),str(y),fill=(255,0,0))
          im.save(f'{sys.argv[1]}/{n}.png')
-        m=grid(n); sp=[(x,y,m[y][x]) for y in range(h*2) for x in range(w*2) if m[y][x] in SPECIAL]
+        m=grid(n); sp=[(x,y,m[y][x]) for y in range(h*2) for x in range(w*2) if m[y][x] in SPECIAL and not (t=='port' and m[y][x]=='LADDER')]
         fl=[(x,y) for y in range(h*2) for x in range(w*2) if m[y][x] in FREE]
         best=walk(n,(sp[0][0],sp[0][1])) if sp else walk(n,fl[len(fl)//2])
         print(n,w,h,t,'warps',[(x,y,k[:4],'' if (x,y) in best else 'UNREACHED') for x,y,k in sp],'reach',len(best),'/',len(fl))

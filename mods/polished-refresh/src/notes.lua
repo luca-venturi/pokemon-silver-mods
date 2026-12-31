@@ -121,6 +121,15 @@ return function(kit)
       note("hideout", "CELADON CELLAR", get("liftFound") and "Three trainers train on the lowest floor under the GAME CORNER of CELADON CITY. Not beaten yet: " .. join(left) .. "."
         or "Owner of the GAME CORNER: Three trainers rent the old cellar in CELADON CITY. The way down is behind the poster on the back wall.")
     end
+    if get("heardTunnel") and not get("magnet4") then
+      note("tunnel", "MAGNET TUNNEL", "Chief of the MAGNET TUNNEL: Each crane carries one lodestone between two passages. The crane in the north room moves the stone south of the eastern hall.")
+    end
+    if get("heardHollow") and not kit.eventSet(kit.COAST_FLAGS.HOLLOW_ITEM) then
+      note("hollow", "CHERRYGROVE BAY", "Fisher in CHERRYGROVE BAY: A hole in the rock of the island lies behind a small tree. Something in there sings.")
+    end
+    if get("metAldo") and not get("sailedBay") then
+      note("aldo", "GOLDENROD HARBOR", "ALDO at GOLDENROD HARBOR sails to CHERRYGROVE BAY, where the berries grow, whenever somebody asks.")
+    end
     if not kit.johtoOn then return end
     if get("lyraHello") and not get("lyraFirst") and not kit.flag(mod.game.world, "EVENT_GOT_MYSTERY_EGG_FROM_MR_POKEMON") then
       note("elm", "PROF.ELM", "LYRA in NEW BARK TOWN: PROF.ELM wants to see us both. The lab is the big house.")

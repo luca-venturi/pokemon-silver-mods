@@ -14,9 +14,11 @@ return function(kit)
     BEAUTIFUL_BEACH = 130, WARM_BEACH = 131, ROCKY_BEACH = 132, SHAMOUTI_COAST = 133, SHAMOUTI_TUNNEL = 134,
     FIRE_ISLE = 135, ICE_ISLE = 136, LIGHTNING_ISLE = 137, VALENCIA = 138, NAVEL_ROCK = 139,
     -- from 1.4
-    SAFARI = 140 }
+    SAFARI = 140,
+    -- from 1.5
+    GOLDENROD_HARBOR = 141, MAGNET_TUNNEL = 142, CHERRYGROVE_BAY = 143 }
   -- Which of the new landmarks lie in JOHTO; every other one is on the KANTO side.
-  kit.johtoMarks = { [127] = true, [128] = true, [129] = true }
+  kit.johtoMarks = { [127] = true, [128] = true, [129] = true, [141] = true, [142] = true, [143] = true }
   local NEW_MARKS = { CERULEAN_CAVE = { "CERULEAN\nCAVE", 96, 48 }, VOLCANO = { "VOLCANO\nDEPTHS", 52, 132 },
     MANSION = { "POKéMON\nMANSION", 52, 132 }, SHAMOUTI = { "SHAMOUTI\nISLAND", 100, 140 },
     FARAWAY = { "FARAWAY\nISLAND", 140, 140 }, ROUTE_47 = { "ROUTE 47", 20, 112 }, ROUTE_48 = { "ROUTE 48", 20, 108 },
@@ -26,10 +28,13 @@ return function(kit)
     SHAMOUTI_TUNNEL = { "SHAMOUTI\nTUNNEL", 112, 136 }, FIRE_ISLE = { "FIRE ISLAND", 100, 140 },
     ICE_ISLE = { "ICE ISLAND", 100, 140 }, LIGHTNING_ISLE = { "LIGHTNING\nISLAND", 100, 140 },
     VALENCIA = { "VALENCIA\nISLAND", 124, 124 }, NAVEL_ROCK = { "NAVEL ROCK", 140, 128 },
-    SAFARI = { "SAFARI ZONE", 92, 108 } }
+    SAFARI = { "SAFARI ZONE", 92, 108 },
+    GOLDENROD_HARBOR = { "GOLDENROD\nHARBOR", 44, 92 }, MAGNET_TUNNEL = { "MAGNET\nTUNNEL", 68, 92 },
+    CHERRYGROVE_BAY = { "CHERRYGROVE\nBAY", 92, 104 } }
   local BESIDE = { CERULEAN_CAVE = "CERULEAN_CITY", VOLCANO = "CINNABAR_ISLAND", MANSION = "CINNABAR_ISLAND",
     SHAMOUTI = "VERMILION_CITY", FARAWAY = "VERMILION_CITY",
-    ROUTE_47 = "CIANWOOD_CITY", ROUTE_48 = "CIANWOOD_CITY", YELLOW_FOREST = "CIANWOOD_CITY", SAFARI = "FUCHSIA_CITY" }
+    ROUTE_47 = "CIANWOOD_CITY", ROUTE_48 = "CIANWOOD_CITY", YELLOW_FOREST = "CIANWOOD_CITY", SAFARI = "FUCHSIA_CITY",
+    GOLDENROD_HARBOR = "GOLDENROD_CITY", MAGNET_TUNNEL = "GOLDENROD_CITY", CHERRYGROVE_BAY = "CHERRYGROVE_CITY" }
   for id in pairs(NEW_MARKS) do BESIDE[id] = BESIDE[id] or "VERMILION_CITY" end
   for id, m in pairs(NEW_MARKS) do
     kit.marks[MARK[id]] = BESIDE[id]
@@ -198,6 +203,27 @@ return function(kit)
       warps = { warp(3, 2, "LAIRS_HIDEOUT_B2F", 2), warp(17, 2, "LAIRS_HIDEOUT_B4F", 1) } },
     HIDEOUT_B4F = { like = "TEAM_ROCKET_BASE_B2F", markOf = "CELADON_CITY", border = 0,
       warps = { warp(17, 2, "LAIRS_HIDEOUT_B3F", 2) } },
+    -- from 1.5: the coast of JOHTO and the tunnel under the MAGNET TRAIN. A neighbour that is a map of the game's
+    -- own gets its side of the join in M.build.
+    HARBOR_GATE = { like = "ROUTE_38_ECRUTEAK_GATE", own = true, mark = "GOLDENROD_HARBOR", border = 0,
+      warps = { warp(0, 4, "LAIRS_GOLDENROD_HARBOR", 1), warp(0, 5, "LAIRS_GOLDENROD_HARBOR", 2),
+        warp(9, 4, "GOLDENROD_CITY", 1), warp(9, 5, "GOLDENROD_CITY", 1) } },
+    GOLDENROD_HARBOR = { like = "OLIVINE_PORT", music = "GOLDENROD_CITY", mark = "GOLDENROD_HARBOR", border = 0x0a, outside = true,
+      warps = { warp(43, 16, "LAIRS_HARBOR_GATE", 1), warp(43, 17, "LAIRS_HARBOR_GATE", 2) },
+      signs = { { 40, 15, "GOLDENROD HARBOR\fFishing boats, market stalls and the freshest air in town.\fPlease do not feed the MAGIKARP!" } } },
+    MAGNET_WEST = { like = "ROUTE_34", mark = "MAGNET_TUNNEL", border = 5, outside = true, west = { "GOLDENROD_CITY", 0 },
+      warps = { warp(11, 25, "LAIRS_MAGNET_TUNNEL", 1) },
+      signs = { { 10, 28, "MAGNET TUNNEL\fWest: GOLDENROD CITY East: ROUTE 32\fKeep compasses, watches and STEEL POKéMON close to you." } } },
+    MAGNET_TUNNEL = { like = "UNION_CAVE_1F", mark = "MAGNET_TUNNEL", border = 9,
+      warps = { warp(11, 33, "LAIRS_MAGNET_WEST", 1), warp(41, 33, "LAIRS_MAGNET_EAST", 1) } },
+    MAGNET_EAST = { like = "ROUTE_32", mark = "MAGNET_TUNNEL", border = 5, outside = true, east = { "ROUTE_32", -3 },
+      warps = { warp(4, 9, "LAIRS_MAGNET_TUNNEL", 2) },
+      signs = { { 10, 12, "MAGNET TUNNEL\fWest: GOLDENROD CITY East: ROUTE 32\fThe cranes are worked from the GOLDENROD side." } } },
+    CHERRYGROVE_BAY = { like = "ROUTE_32", mark = "CHERRYGROVE_BAY", border = 0x35, outside = true,
+      west = { "ROUTE_32", -14 }, east = { "CHERRYGROVE_CITY", 3 },
+      warps = { warp(12, 31, "LAIRS_BAY_HOLLOW", 1) },
+      signs = { { 16, 6, "CHERRYGROVE BAY\fEast: CHERRYGROVE CITY West: ROUTE 32\fThe trees belong to everybody. So do the TENTACOOL." } } },
+    BAY_HOLLOW = { like = "UNION_CAVE_1F", mark = "CHERRYGROVE_BAY", border = 9, warps = { warp(11, 13, "LAIRS_CHERRYGROVE_BAY", 1) } },
     YELLOW_FOREST = { like = "ILEX_FOREST", mark = "YELLOW_FOREST", border = 5, warps = {
       warp(22, 35, "LAIRS_YELLOW_GATE", 1), warp(23, 35, "LAIRS_YELLOW_GATE", 2) },
       signs = { { 23, 31, "YELLOW FOREST\fHome of the PIKACHU. Please walk softly!" } } },
@@ -215,7 +241,9 @@ return function(kit)
     "IVYS_LAB", "VALENCIA_HOUSE", "NAVEL_ROCK", "NAVEL_CAVE", "NAVEL_PEAK",
     -- from 1.4
     "PEWTER_MUSEUM_1F", "PEWTER_MUSEUM_2F", "SILPH_2F", "SILPH_3F", "SAFARI_HUB", "SAFARI_NORTH", "SAFARI_EAST",
-    "SAFARI_WEST", "SAFARI_REST", "SAFARI_SECRET", "HIDEOUT_B1F", "HIDEOUT_B2F", "HIDEOUT_B3F", "HIDEOUT_B4F" }
+    "SAFARI_WEST", "SAFARI_REST", "SAFARI_SECRET", "HIDEOUT_B1F", "HIDEOUT_B2F", "HIDEOUT_B3F", "HIDEOUT_B4F",
+    -- from 1.5
+    "HARBOR_GATE", "GOLDENROD_HARBOR", "MAGNET_WEST", "MAGNET_TUNNEL", "MAGNET_EAST", "CHERRYGROVE_BAY", "BAY_HOLLOW" }
   -- The number of a map in the save file. The first 35 places have 221 to 255; after that come 101 to 200,
   -- which no map of the game and no other mod of ours uses. Never renumber.
   local function numberOf(n) return n <= 35 and 220 + n or 65 + n end
@@ -259,16 +287,25 @@ return function(kit)
       sceneScripts = {}, connections = {} })
   end
   -- Neighbours side by side: { place, how many blocks it starts further along the shared edge }.
+  local JOINS, BACK = {}, { north = "south", south = "north", west = "east", east = "west" }
   for number, id in ipairs(ORDER) do
     local place, links = P[id], {}
     for _, side in ipairs({ "north", "south", "west", "east" }) do
       local to = place[side]
       if to then
-        local other, at = mod.content.maps:get("LAIRS_" .. to[1]), nil
+        local at
         for n, name in ipairs(ORDER) do if name == to[1] then at = n end end
-        links[side] = { mapId = "LAIRS_" .. to[1], map = numberOf(at), group = other.group, offset = to[2],
+        local name = at and "LAIRS_" .. to[1] or to[1]
+        local other, mine = mod.content.maps:get(name), mod.content.maps:get("LAIRS_" .. id)
+        links[side] = { mapId = name, map = at and numberOf(at) or other.map, group = other.group, offset = to[2],
           width = other.width, stripLength = (side == "north" or side == "south") and other.width or other.height,
           xOffset = 0, yOffset = 0 }
+        -- The other side of the join, for a map of the game's own.
+        if not at then
+          JOINS[#JOINS + 1] = { map = name, side = BACK[side], link = { mapId = "LAIRS_" .. id, map = numberOf(number),
+            group = mine.group, offset = -to[2], width = mine.width,
+            stripLength = (side == "north" or side == "south") and mine.width or mine.height, xOffset = 0, yOffset = 0 } }
+        end
       end
     end
     if next(links) then mod.content.maps:patch("LAIRS_" .. id, { connections = links }) end
@@ -332,6 +369,11 @@ return function(kit)
       set.blocks[129] = tiles
       local down = tilesets.TILESET_CAVE.collision[0x24 + 1][4]
       set.collision[129] = { 0, 0, down, down }
+    end
+    for _, join in ipairs(JOINS) do
+      local def = maps[join.map]
+      def.connections = def.connections or {}
+      if not def.connections[join.side] then def.connections[join.side] = join.link end
     end
     for _, door in ipairs(DOORS) do
       local def, mine = maps[door[1]], maps[door[5]]

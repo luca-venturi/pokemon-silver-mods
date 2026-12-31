@@ -10,7 +10,7 @@ return function(game)
   for _, f in ipairs({"ENGINE_POKEDEX","ENGINE_POKEGEAR","ENGINE_MAP_CARD"}) do save.engineFlags[require("src.core.gen2.EngineFlags").id(f)] = true end
   local function tap(k) U.tap(game, k) U.wait(12) end
   local function shot(n) U.shot(game, S .. "/" .. n .. ".png") end
-  for _, m in ipairs({ {"LAIRS_ROUTE_47",30,5},{"LAIRS_ROUTE_48",9,8},{"LAIRS_YELLOW_FOREST",22,30},{"LAIRS_SHAMOUTI_ISLAND",10,12},{"LAIRS_CERULEAN_LAIR",15,9},{"LAIRS_SAFARI_NORTH",10,10} }) do
+  for _, m in ipairs({ {"LAIRS_ROUTE_47",30,5},{"LAIRS_ROUTE_48",9,8},{"LAIRS_YELLOW_FOREST",22,30},{"LAIRS_SHAMOUTI_ISLAND",10,12},{"LAIRS_CERULEAN_LAIR",15,9},{"LAIRS_SAFARI_NORTH",10,10},{"LAIRS_GOLDENROD_HARBOR",28,14},{"LAIRS_MAGNET_TUNNEL",11,30},{"LAIRS_CHERRYGROVE_BAY",14,10} }) do
     game.world:setMap(m[1], m[2], m[3], "down") U.wait(100)
     game:pushStartMenuItem("pokegear") U.wait(40) local t = game.stack:top()
     for _ = 1, 3 do if t:card().id ~= "map" then tap("right") end end

@@ -1,7 +1,7 @@
 {
   "id": "polished_refresh",
   "name": "Polished Refresh",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "api": 2,
   "priority": 2200,
   "entry": "main.lua",
@@ -10,5 +10,5 @@
   "category": "GAMEPLAY",
   "permissions": ["engine_internals"],
   "conflicts": ["silver_new_places", "silver_legends_10", "silver_sapphire_look@=1.8.0"],
-  "description": "New places and stories for Pokemon Silver: LYRA from New Bark Town, the four Rocket Executives, Yellow Forest, fossils, the islands of the Seagallop Ferry, the Safari Zone, the old Rocket Hideout, and the legendaries. Stories and places after Polished Crystal by Rangi42 and contributors (github.com/Rangi42/polishedcrystal); the dialogue, the maps and the pictures are our own. Not an official part of that project. A legendary that gets away roams until you catch it. Replaces New Places & Rocket Story and Legendary Lairs, and continues their saves."
+  "description": "New places and stories for Pokemon Silver: LYRA from New Bark Town, the four Rocket Executives, Yellow Forest, fossils, the islands of the Seagallop Ferry, the Safari Zone, the old Rocket Hideout, Goldenrod Harbor, Magnet Tunnel, Cherrygrove Bay, and the legendaries. Stories and places after Polished Crystal by Rangi42 and contributors (github.com/Rangi42/polishedcrystal); the dialogue, the maps and the pictures are our own. Not an official part of that project. A legendary that gets away roams until you catch it. Replaces New Places & Rocket Story and Legendary Lairs, and continues their saves."
 }

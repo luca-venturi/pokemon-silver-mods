@@ -31,7 +31,7 @@ return function(game)
   end end
   -- old hiding places and the past
   local Ev = game.mods.events or Runtime
-  for _, t in ipairs { { "VERMILION_CITY", 36, 17 }, { "ROUTE_21", 15, 3 }, { "CELADON_CITY", 36, 30 }, { "VERMILION_PORT", 17, 9 }, { "OLIVINE_LIGHTHOUSE_6F", 21, 7 }, { "BURNED_TOWER_B1F", 21, 6 }, { "LAKE_OF_RAGE", 26, 15 }, { "LAIRS_PAST_LAB", 11, 13 }, { "VERMILION_CITY", 20, 10 } } do
+  for _, t in ipairs { { "VERMILION_CITY", 36, 17 }, { "ROUTE_21", 15, 3 }, { "CELADON_CITY", 36, 30 }, { "VERMILION_PORT", 17, 9 }, { "OLIVINE_LIGHTHOUSE_6F", 21, 7 }, { "BURNED_TOWER_B1F", 21, 6 }, { "LAKE_OF_RAGE", 26, 15 }, { "GOLDENROD_CITY", 3, 16 }, { "GOLDENROD_CITY", 2, 17 }, { "LAIRS_PAST_LAB", 11, 13 }, { "VERMILION_CITY", 20, 10 } } do
     w:setMap(t[1], t[2], t[3], "down") U.wait(5)
     Runtime.emit("save.loaded", { game = game, save = save }) U.wait(40)
     local f = 0 for _, d in ipairs { { 0, 1 }, { 1, 0 }, { -1, 0 }, { 0, -1 } } do if w.map:isWalkable(w.player.cellX + d[1], w.player.cellY + d[2]) then f = f + 1 end end

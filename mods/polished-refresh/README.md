@@ -2,7 +2,7 @@
 
 New places and new stories for **Pokémon Silver** in Gen1Recomp, after the ROM hack Polished Crystal:
 Lyra, the four Rocket Executives, Yellow Forest, fossils, the islands of the ferry, the Safari Zone, the old
-Rocket Hideout and the legendaries. Version 1.4.0.
+Rocket Hideout, Goldenrod Harbor, Magnet Tunnel, Cherrygrove Bay and the legendaries. Version 1.5.0.
 
 **Credit.** The stories, meaning who appears, where, when and in what order, come from
 [Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. The dialogue,
@@ -125,6 +125,35 @@ said and done in them here is our own.
   battles again whenever you like. In Polished Crystal they are there only in the evening and at night and give
   lures; here they are always there.
 
+## The coast of Johto
+
+Three places of Polished Crystal's Johto, in its sizes. The maps, the people and what happens there are our own.
+
+- **Goldenrod Harbor.** A gatehouse stands at the west end of Goldenrod City's main road, left of the Radio
+  Tower. Behind it are quays, piers, three trainers (levels 16 to 25) and a market stall that sells six
+  decorations for your room (4500 to 9800). A fisher on the long pier trades a Corsola holding Mystic Water for
+  a Krabby. A Star Piece lies on the north platform and a Revive is hidden on the north pier. While Team Rocket
+  holds the Radio Tower, a Grunt watches the quay. Aldo, the sailor by the boat, sails you to Cherrygrove Bay and
+  back for free, at any time.
+- **Magnet Tunnel.** The main road of Goldenrod now goes on east, to a hillside with tall grass and a schoolboy,
+  and into a tunnel that comes out at the north end of Route 32, just below Violet City. Lodestones block the tunnel.
+  Each of four magnet cranes carries one stone between two passages, so the order matters; the chief at the
+  west door explains it. The last crane opens the way east for good, and from then on the tunnel is a short cut
+  between Goldenrod and Violet. Three Engineers (levels 18 to 20), TM09 Psych Up, a Nugget and a hidden Metal
+  Powder are inside. Wild Magnemite live on both sides and Magneton deep inside.
+- **Cherrygrove Bay.** Surf west from Cherrygrove City or east from the middle of Route 32, or take Aldo's
+  boat. A beach with a landing stage, six berry trees that bear fruit again after an hour of play time (among
+  them a Gold Berry and a MysteryBerry), four trainers (levels 22 to 26) and an island in the south. On the
+  island a small tree hides a hollow with a Water Stone; a Sun Stone lies outside. Wild Pokémon are at levels
+  21 to 26.
+
+Polished Crystal's harbor has a doll vendor and a plant vendor, a trade, a Star Piece, a move tutor and a
+sailboat that stays moored; its tunnel has four machines that move four lodestones, three Engineers, a TM and a
+hidden Metal Powder; its bay has six berry trees, a Shiny Stone and a hidden grotto in a tree. Here the two
+vendors are one stall, the move tutor is left out, cranes carry the stones, the TM is Psych Up, the grotto is a
+hollow in the rock with a Water Stone, and a Sun Stone lies where their Shiny Stone is, which Silver does not
+have. The boat that sails between harbor and bay is ours.
+
 ## Viridian Forest, the volcano and the mansion
 
 Viridian Forest is back between Viridian and Pewter. With the Volcano Badge the cliff on Cinnabar Island is open:
@@ -147,7 +176,8 @@ In the mod's options, both work after a restart:
 
 - **Silver 251**: it sets the odds of ordinary Pokémon, this mod those of the legendaries. From 1.1 it takes the three
   fossil Pokémon out of the wild while this mod is on.
-- **Silver Challenge**: New Game Plus starts all stories again, and Lyra takes part in its rematches.
+- **Silver Challenge**: New Game Plus starts all stories again, and Lyra takes part in its rematches. Versions up to 1.2.0
+  take the coast of Johto for Kanto and raise its trainers by about 25 levels on HARD; a newer one knows better.
 - **Silver Comfort** 1.2 or newer: its notepad keeps the hints of this mod until they are done.
 - **Sapphire Look 1.9 or newer**. Sapphire Look 1.8 already contains the Rocket story, so
   this mod does not start beside it.
@@ -173,6 +203,7 @@ treasures and the Tide Chart are remembered by the mod and are not shown in the 
 | `src/fossils.lua` | the dig, Dr. Cora and the two traders |
 | `src/islands.lua` | Shamouti Island's town, beaches, tunnel and isles, Valencia Island, Navel Rock |
 | `src/cities.lua` | Pewter Museum, Silph Co. upstairs, the Safari Zone, the cellar under the Game Corner |
+| `src/coast.lua` | Goldenrod Harbor, Magnet Tunnel, Cherrygrove Bay |
 | `src/notes.lua` | the hints for a notepad |
 | `src/road.lua` | map helpers: trainers, items, signs and their scripts |
 | `src/places.lua` | the legendaries' maps, doors in Silver's maps, changed gifts, wild lists |
@@ -188,10 +219,10 @@ Never renumber or rename these, because saves hold them:
 
 - Event flags 1960 to 1998 (forest, volcano, lab; some only in saves of 1.0), 1940 (always set; hides Silver's own
   Lugia, Ho-Oh and a sage), 1941 to 1951 (mansion), 2000 to 2023 (Routes 47 and 48, Yellow Forest), 2024 to 2028 (dig)
-  2100 to 2129 (islands) and 2130 to 2159 (cities of Kanto). Flags from 2048 on are kept by Gen1Recomp's own save and left out of a cartridge save.
-- In-game trades 40 and 41 (`save.tradeFlags`).
-- Landmarks 120 to 140, map numbers 201 to 206, 221 to 255 and 101 to 129 (the next new map gets 130; 207 to 219
-  stay free), map ids, trainer classes 201 to 208, trainer numbers from 201 and 221.
+  2100 to 2129 (islands), 2130 to 2159 (cities of Kanto) and 2160 to 2189 (coast of Johto). Flags from 2048 on are kept by Gen1Recomp's own save and left out of a cartridge save.
+- In-game trades 40, 41 and 42 (`save.tradeFlags`).
+- Landmarks 120 to 143 (141 to 143 are in Johto), map numbers 201 to 206, 221 to 255 and 101 to 136 (the next new
+  map gets 137; 207 to 219 stay free), map ids, trainer classes 201 to 209, trainer numbers from 201 and 221.
 - The first twelve columns of `LAIRS_SHAMOUTI_ISLAND`: they are the island of 1.0, and saves stand on them.
 - Save data under `polished_refresh`: `story_*` and `roams_<SPECIES>`. The first time it meets a save it copies the
   same keys from `silver_legends_10` and sets `carried`.
@@ -212,3 +243,10 @@ Tests are in `tests/`; the first line of each says what it needs. Traps:
 - The fruit seller borrows mart list 1 while her shop is open, because the game knows only 34 marts.
 - `destWarp` must be a number when a map is registered, so doors to other mods' maps are filled in at `game.ready`.
 - Doors in Silver's maps are made at `game.ready` with priority -10000, after other mods changed those maps.
+- `world:changeBlock` is undone at the next map change. The lodestones of Magnet Tunnel are written into the
+  map's `blocks` before every map change instead.
+- `isWalkable` is true for one-way cave walls and for the inside of cave walls, so tests that ask whether a place
+  can be reached use `cellCollision(x, y) == 0`.
+- In the `port` tileset the brick walkway counts as a ladder: a warp on it takes the player away.
+- A neighbour in `north/south/east/west` of `src/places.lua` may be one of Silver's own maps; its side is added at
+  `game.ready`.

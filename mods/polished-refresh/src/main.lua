@@ -10,6 +10,7 @@
 --   fossils.lua  the dig under UNION CAVE, DR.CORA in the RUINS OF ALPH, two traders in CIANWOOD
 --   islands.lua  all of SHAMOUTI ISLAND, VALENCIA ISLAND and NAVEL ROCK
 --   cities.lua   the MUSEUM of PEWTER, SILPH CO. upstairs, the SAFARI ZONE, the hideout under CELADON
+--   coast.lua    GOLDENROD HARBOR, the MAGNET TUNNEL and CHERRYGROVE BAY
 --   notes.lua    the hints you have been given, for a notepad
 --   stage.lua    what a scene needs: people, words, battles
 --   road.lua     what a map needs: trainers, items, signs and their scripts
@@ -296,12 +297,14 @@ return function(mod)
   local fossils = part("fossils.lua")(kit)
   local islands = part("islands.lua")(kit)
   local cities = part("cities.lua")(kit)
+  local coast = part("coast.lua")(kit)
   part("notes.lua")(kit)
   function kit.sync()
     places.sync(mod.game and mod.game.world, recall("story_rainbowWing") or kit.isMet("HO_OH"))
     kanto.sync()
     rockets.sync()
     fossils.sync()
+    coast.sync()
     kit.Road.sync()
   end
 
@@ -320,6 +323,8 @@ return function(mod)
     VERMILION_CITY = { 34, 14, 39, 19, 28, 14 }, ROUTE_21 = { 14, 2, 15, 3, 13, 4 }, CELADON_CITY = { 36, 28, 37, 31, 20, 20 },
     VERMILION_PORT = { 16, 8, 19, 9, 7, 17, "VERMILION_CITY", 19, 30 }, OLIVINE_LIGHTHOUSE_6F = { 18, 4, 99, 99, 9, 13 },
     BURNED_TOWER_B1F = { 18, 2, 99, 9, 8, 15 }, LAKE_OF_RAGE = { 24, 14, 27, 17, 21, 29 },
+    -- from 1.5: the gatehouse of the harbor stands where the fence of GOLDENROD CITY ended.
+    GOLDENROD_CITY = { 2, 14, 3, 19, 6, 16 },
   }
   local SEA = { LAIRS_FERRY_SHAMOUTI = true, LAIRS_SHAMOUTI_ISLAND = true, LAIRS_NOISY_FOREST = true,
     LAIRS_SHRINE_RUINS = true, LAIRS_FARAWAY_ISLAND = true, LAIRS_FARAWAY_JUNGLE = true }
@@ -427,6 +432,7 @@ return function(mod)
       fossils.build(game.data)
       islands.build(game.data)
       cities.build(game.data)
+      coast.build(game.data)
       if kit.neighbours then kit.neighbours(game.data) end
       kit.Road.build(game.data)
       if legendsOn then kit.shrine(game.data) end

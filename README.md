@@ -10,7 +10,7 @@ Nintendo game in this repository.
 | --- | --- | --- |
 | [Silver Comfort](mods/silver-comfort) | Small things that make playing easier. | [Download 1.2.3](dist/silver-comfort.zip) |
 | [Silver 251](mods/silver-251) | All 251 Pokémon in one game, without trading. | [Download 1.1.0](dist/silver-251.zip) |
-| [Polished Refresh](mods/polished-refresh) | New places and stories. | [Download 1.4.0](dist/polished-refresh.zip) |
+| [Polished Refresh](mods/polished-refresh) | New places and stories. | [Download 1.5.0](dist/polished-refresh.zip) |
 | [Silver Challenge](mods/silver-challenge) | For when the game gets too easy. | [Download 1.2.1](dist/silver-challenge.zip) |
 
 All four are out and work together. You can also use any of them alone.
@@ -56,6 +56,8 @@ New places and stories.
 - Routes 47 and 48 and Yellow Forest
 - All of Shamouti Island with its beaches and three small isles, Valencia Island with Prof. Ivy, and Navel Rock, where
   Leaf waits
+- The coast of Johto: Goldenrod Harbor, Cherrygrove Bay with its berry trees, and Magnet Tunnel between Goldenrod City
+  and Route 32
 - Four places Kanto had lost: the Pewter Museum, the upper floors of Silph Co., the Safari Zone, and the cellar under
   the Celadon Game Corner with Candela, Spark and Blanche
 - Fossils from a dig under Union Cave, revived at the Ruins of Alph or in the Pewter Museum: Omanyte, Kabuto and Aerodactyl
