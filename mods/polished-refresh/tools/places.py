@@ -278,7 +278,7 @@ cave('LAIRS_CLIFF_CAVE','''
 ####################'''.replace('##r.....R#r....R####','##r.....R##r...R####'))
 raw('LAIRS_ROUTE_47','johto','''
 71 71 71 71 71 71 71 71 71 71 71 71 71 71 71 71 71 71 71 71 71 71
-71 6f 73 72 72 72 72 72 72 72 72 72 72 72 72 72 72 72 73 72 6e 71
+71 6f 73 72 72 72 72 72 72 72 73 72 72 72 72 72 72 72 73 72 6e 71
 71 69 01 01 01 02 03 03 01 01 01 02 5d 02 01 01 01 02 01 01 68 71
 71 69 01 05 01 01 03 03 02 01 05 01 01 01 03 03 01 01 01 47 68 71
 71 69 35 35 01 01 01 02 01 01 01 01 05 01 03 03 02 35 35 35 68 71
@@ -719,6 +719,117 @@ raw('LAIRS_MAGNET_EAST','johto','''
 05 03 03 03 02 02 03 03 03 05
 05 05 03 03 03 02 02 03 05 05
 05 05 05 05 05 05 05 05 05 05''')
+# ---- from 1.6: the Rugged Road, Snowtop Mountain, the Sinjoh Ruins and the Embedded Tower
+def snow(n,t):
+    """Ice and snow in the ice_path tileset: # boulders, . grey ground, _ snow, i ice, X way out at the bottom,
+    C a cave mouth, U/D ladders, a b c d ground with one rock."""
+    m=S(t); h,w=len(m),len(m[0]); out=[]
+    for y in range(h):
+        assert len(m[y])==w,(n,y,len(m[y]))
+        for x in range(w): out.append({'#':0x19,'.':0x02,'_':0x09,'i':0x1f,'X':0x29,'C':0x13,'D':0x07,'U':0x03,'a':0x20,'b':0x21,'c':0x22,'d':0x23}[m[y][x]])
+    P[n]=('ice_path',w,h,out)
+sea('LAIRS_RUGGED_SOUTH','''
+RRRRRRR...RRRRRRR
+RR..g......gg..RR
+RR.gg.RRRR.gg..RR
+RR.....RR......RR
+RRRR.......RRR.RR
+R....RRR..RRR...R
+R.gg..RR........R
+R.gg......RR.gg.R
+RRR..RR...RR.gg.R
+RR...RR.........R
+RR.......RRRR..RR
+R..gg..RRRR....RR
+R..gg.........RRR
+RR....RR..gg...RR
+RRR...RR..gg...RR
+RR.............RR
+RRR....,,[47]...RRRR
+RRRRRR.,,.RRRRRRR
+RRRRRRR[0c][0d]RRRRRRRR''')
+sea('LAIRS_RUGGED_NORTH','''
+RRRRRRRRRRRRRRRRR
+RRRR[6a][70][6b]RRRRRRRRRR
+RR..[6c][73][6d]...gg...RR
+R..........gg...R
+R.RR...RR.......R
+R.RR.g.RR..RR.,.R
+R....g.....RR...R
+RR.....RR......RR
+RRRRRRR...RRRRRRR''')
+snow('LAIRS_SNOWTOP_INSIDE','''
+##################
+####...........U.#
+####.a.......b...#
+##########.#######
+#####iiiiiii######
+######iiiiiii#####
+#####iiiiii#i#####
+#####ii#iiiii#####
+#####iiiii#ii#####
+#####iiiiiiii#####
+###..........c..##
+###.####..####..##
+#...####..####...#
+#.d.#........#.a.#
+#...#........#...#
+#####..X.....#####
+##################''')
+snow('LAIRS_SNOWTOP_SUMMIT','''
+################
+################
+###C######C#####
+##____________##
+##__a_____ii__##
+#_________ii___#
+#___ii_________#
+#___ii____b____#
+#______________#
+##____##______##
+##____##___c__##
+###__________###
+###__________###
+####________####
+#####______#####
+################
+################''')
+snow('LAIRS_SINJOH_RUINS','''
+#########
+###C#####
+#_______#
+#_#___#_#
+#___i___#
+#_#_i_#_#
+#_______#
+#_#___#C#
+#_______#
+##_____##
+#########''')
+raw('LAIRS_MYSTRI_STAGE','tower','''
+04 05 22 05 21 05 06
+08 09 09 09 09 09 0a
+08 1a 09 09 09 19 0a
+08 09 09 09 09 09 0a
+08 1a 09 09 09 19 0a
+08 09 09 09 09 09 0a
+08 1a 09 09 09 19 0a
+08 09 09 09 09 09 0a
+08 09 09 09 09 09 0a
+05 05 22 26 21 05 05''')
+raw('LAIRS_EMBEDDED_TOWER','tower','''
+04 05 22 05 21 05 06
+08 09 09 09 09 09 0a
+08 09 1a 09 19 09 0a
+08 09 09 09 09 09 0a
+08 1a 09 09 09 19 0a
+08 09 09 09 09 09 0a
+08 09 1a 09 19 09 0a
+08 09 09 09 09 09 0a
+08 1a 09 09 09 19 0a
+08 09 09 09 09 09 0a
+08 09 09 09 09 09 0a
+05 05 22 26 21 05 05''')
 P.update(land.MAPS)
 FREE={'FLOOR','WATER','LADDER','WARP_CARPET_DOWN','DOOR','CAVE','STAIRCASE','ICE','TALL_GRASS'}
 def grid(n):

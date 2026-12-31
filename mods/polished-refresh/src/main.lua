@@ -11,6 +11,7 @@
 --   islands.lua  all of SHAMOUTI ISLAND, VALENCIA ISLAND and NAVEL ROCK
 --   cities.lua   the MUSEUM of PEWTER, SILPH CO. upstairs, the SAFARI ZONE, the hideout under CELADON
 --   coast.lua    GOLDENROD HARBOR, the MAGNET TUNNEL and CHERRYGROVE BAY
+--   peaks.lua    the RUGGED ROAD, SNOWTOP MOUNTAIN, the SINJOH RUINS and the EMBEDDED TOWER
 --   notes.lua    the hints you have been given, for a notepad
 --   stage.lua    what a scene needs: people, words, battles
 --   road.lua     what a map needs: trainers, items, signs and their scripts
@@ -298,6 +299,7 @@ return function(mod)
   local islands = part("islands.lua")(kit)
   local cities = part("cities.lua")(kit)
   local coast = part("coast.lua")(kit)
+  local peaks = part("peaks.lua")(kit)
   part("notes.lua")(kit)
   function kit.sync()
     places.sync(mod.game and mod.game.world, recall("story_rainbowWing") or kit.isMet("HO_OH"))
@@ -433,6 +435,7 @@ return function(mod)
       islands.build(game.data)
       cities.build(game.data)
       coast.build(game.data)
+      peaks.build(game.data)
       if kit.neighbours then kit.neighbours(game.data) end
       kit.Road.build(game.data)
       if legendsOn then kit.shrine(game.data) end

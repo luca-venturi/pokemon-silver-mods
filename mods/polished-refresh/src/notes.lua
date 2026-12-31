@@ -127,6 +127,24 @@ return function(kit)
     if get("heardHollow") and not kit.eventSet(kit.COAST_FLAGS.HOLLOW_ITEM) then
       note("hollow", "CHERRYGROVE BAY", "Fisher in CHERRYGROVE BAY: A hole in the rock of the island lies behind a small tree. Something in there sings.")
     end
+    if get("heardGoggles") and not get("goggles") then
+      note("goggles", "RUGGED ROAD", "Guard in the gatehouse on ROUTE 39: Nobody passes without goggles. His spare pair fell into the water beside the pier of OLIVINE PORT.")
+    end
+    if get("heardAmi") and not get("amiBeaten") then
+      note("ami", "SNOWTOP MOUNTAIN", "AMI inside SNOWTOP MOUNTAIN dances only for somebody who has beaten all five KIMONO GIRLS in the theater of ECRUTEAK CITY.")
+    end
+    if get("heardSinjoh") and not get("sinjohSeen") then
+      note("sinjoh", "RUINS OF ALPH", "Scientist in the RUINS OF ALPH: A fifth chamber lies behind the crack beside the KABUTO chamber. It opens when all four stone puzzles are done.")
+    end
+    if get("metCYNTHIA") and not get("beatCYNTHIA") then
+      note("cynthia", "SINJOH RUINS", "CYNTHIA waits on the MYSTRI STAGE of the SINJOH RUINS for a CHAMPION. The panel in the fifth chamber of the RUINS OF ALPH leads there.")
+    end
+    if get("metSTEVEN") and not get("beatSTEVEN") then
+      note("steven", "EMBEDDED TOWER", "STEVEN waits in the EMBEDDED TOWER, behind the middle cave of ROUTE 47, for a CHAMPION.")
+    end
+    if get("eggShown") and not get("eggTaken") then
+      note("egg", "MYSTRI STAGE", "An EGG lies on the MYSTRI STAGE of the SINJOH RUINS. It needs a free place in the party.")
+    end
     if get("metAldo") and not get("sailedBay") then
       note("aldo", "GOLDENROD HARBOR", "ALDO at GOLDENROD HARBOR sails to CHERRYGROVE BAY, where the berries grow, whenever somebody asks.")
     end

@@ -2,7 +2,7 @@
 return function(kit)
   local mod = kit.mod
   local art = mod.path .. "/art/"
-  for id, name in pairs({ SPRITE_LYRA = "lyra", SPRITE_YELLOW = "yellow", SPRITE_MAGNET = "magnet" }) do
+  for id, name in pairs({ SPRITE_LYRA = "lyra", SPRITE_YELLOW = "yellow", SPRITE_MAGNET = "magnet", SPRITE_EGG = "egg" }) do
     mod.content.sprites:register(id, { id = id, image = art .. name .. ".png", frames = 6, walker = true,
       spriteType = "WALKING_SPRITE", palette = "PAL_OW_RED", paletteId = 0 })
   end
@@ -21,9 +21,12 @@ return function(kit)
   class("SPARK", 207, "COOLTRAINERM", "INSTINCT")
   class("BLANCHE", 208, "SKIER", "MYSTIC")
   class("ENGINEER", 209, "SUPER_NERD", "ENGINEER")
+  class("CYNTHIA", 210, "KAREN", "CHAMPION")
+  class("STEVEN", 211, "COOLTRAINERM", "CHAMPION")
   -- Until they have portraits of their own, another class lends one.
   local LENDS = { YELLOW = "PICNICKER", IVY = "TEACHER", LEAF = "COOLTRAINERF", WARDEN = "GENTLEMAN",
-    CANDELA = "COOLTRAINERF", SPARK = "COOLTRAINERM", BLANCHE = "SKIER", ENGINEER = "SUPER_NERD" }
+    CANDELA = "COOLTRAINERF", SPARK = "COOLTRAINERM", BLANCHE = "SKIER", ENGINEER = "SUPER_NERD",
+    CYNTHIA = "KAREN", STEVEN = "COOLTRAINERM" }
   function kit.portraits(data)
     local hud = data.gen2MenuGfx and data.gen2MenuGfx.battleHud
     for id, like in pairs(LENDS) do

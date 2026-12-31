@@ -16,9 +16,12 @@ return function(kit)
     -- from 1.4
     SAFARI = 140,
     -- from 1.5
-    GOLDENROD_HARBOR = 141, MAGNET_TUNNEL = 142, CHERRYGROVE_BAY = 143 }
+    GOLDENROD_HARBOR = 141, MAGNET_TUNNEL = 142, CHERRYGROVE_BAY = 143,
+    -- from 1.6
+    RUGGED_ROAD = 144, SNOWTOP = 145, SINJOH = 146 }
   -- Which of the new landmarks lie in JOHTO; every other one is on the KANTO side.
-  kit.johtoMarks = { [127] = true, [128] = true, [129] = true, [141] = true, [142] = true, [143] = true }
+  kit.johtoMarks = { [127] = true, [128] = true, [129] = true, [141] = true, [142] = true, [143] = true,
+    [144] = true, [145] = true, [146] = true }
   local NEW_MARKS = { CERULEAN_CAVE = { "CERULEAN\nCAVE", 96, 48 }, VOLCANO = { "VOLCANO\nDEPTHS", 52, 132 },
     MANSION = { "POKéMON\nMANSION", 52, 132 }, SHAMOUTI = { "SHAMOUTI\nISLAND", 100, 140 },
     FARAWAY = { "FARAWAY\nISLAND", 140, 140 }, ROUTE_47 = { "ROUTE 47", 20, 112 }, ROUTE_48 = { "ROUTE 48", 20, 108 },
@@ -30,11 +33,13 @@ return function(kit)
     VALENCIA = { "VALENCIA\nISLAND", 124, 124 }, NAVEL_ROCK = { "NAVEL ROCK", 140, 128 },
     SAFARI = { "SAFARI ZONE", 92, 108 },
     GOLDENROD_HARBOR = { "GOLDENROD\nHARBOR", 44, 92 }, MAGNET_TUNNEL = { "MAGNET\nTUNNEL", 68, 92 },
-    CHERRYGROVE_BAY = { "CHERRYGROVE\nBAY", 92, 104 } }
+    CHERRYGROVE_BAY = { "CHERRYGROVE\nBAY", 92, 104 },
+    RUGGED_ROAD = { "RUGGED ROAD", 36, 40 }, SNOWTOP = { "SNOWTOP\nMOUNTAIN", 36, 32 }, SINJOH = { "SINJOH RUINS", 60, 28 } }
   local BESIDE = { CERULEAN_CAVE = "CERULEAN_CITY", VOLCANO = "CINNABAR_ISLAND", MANSION = "CINNABAR_ISLAND",
     SHAMOUTI = "VERMILION_CITY", FARAWAY = "VERMILION_CITY",
     ROUTE_47 = "CIANWOOD_CITY", ROUTE_48 = "CIANWOOD_CITY", YELLOW_FOREST = "CIANWOOD_CITY", SAFARI = "FUCHSIA_CITY",
-    GOLDENROD_HARBOR = "GOLDENROD_CITY", MAGNET_TUNNEL = "GOLDENROD_CITY", CHERRYGROVE_BAY = "CHERRYGROVE_CITY" }
+    GOLDENROD_HARBOR = "GOLDENROD_CITY", MAGNET_TUNNEL = "GOLDENROD_CITY", CHERRYGROVE_BAY = "CHERRYGROVE_CITY",
+    RUGGED_ROAD = "OLIVINE_CITY", SNOWTOP = "OLIVINE_CITY", SINJOH = "VIOLET_CITY" }
   for id in pairs(NEW_MARKS) do BESIDE[id] = BESIDE[id] or "VERMILION_CITY" end
   for id, m in pairs(NEW_MARKS) do
     kit.marks[MARK[id]] = BESIDE[id]
@@ -110,7 +115,7 @@ return function(kit)
     CLIFF_CAVE = { like = "UNION_CAVE_1F", mark = "ROUTE_47", border = 9, warps = { warp(7, 15, "CIANWOOD_CITY", "CLIFF"),
       warp(13, 15, "LAIRS_ROUTE_47", 2), warp(25, 15, "LAIRS_ROUTE_47", 1), warp(31, 15, "LAIRS_ROUTE_48", 2) } },
     ROUTE_47 = { like = "ROUTE_40", mark = "ROUTE_47", border = 0x35, outside = true,
-      warps = { warp(4, 3, "LAIRS_CLIFF_CAVE", 3), warp(36, 3, "LAIRS_CLIFF_CAVE", 2) },
+      warps = { warp(4, 3, "LAIRS_CLIFF_CAVE", 3), warp(36, 3, "LAIRS_CLIFF_CAVE", 2), warp(20, 3, "LAIRS_EMBEDDED_TOWER", 1) },
       signs = { { 39, 7, "ROUTE 47\fWest: YELLOW FOREST East: CIANWOOD CITY" } } },
     ROUTE_48 = { like = "ROUTE_29", mark = "ROUTE_48", border = 5, outside = true,
       warps = { warp(9, 3, "LAIRS_YELLOW_GATE", 3), warp(22, 3, "LAIRS_CLIFF_CAVE", 4) },
@@ -224,6 +229,31 @@ return function(kit)
       warps = { warp(12, 31, "LAIRS_BAY_HOLLOW", 1) },
       signs = { { 16, 6, "CHERRYGROVE BAY\fEast: CHERRYGROVE CITY West: ROUTE 32\fThe trees belong to everybody. So do the TENTACOOL." } } },
     BAY_HOLLOW = { like = "UNION_CAVE_1F", mark = "CHERRYGROVE_BAY", border = 9, warps = { warp(11, 13, "LAIRS_CHERRYGROVE_BAY", 1) } },
+    -- from 1.6: the RUGGED ROAD north of ROUTE 39, SNOWTOP MOUNTAIN, the SINJOH RUINS and the EMBEDDED TOWER
+    RUGGED_GATE = { like = "ROUTE_29_ROUTE_46_GATE", own = true, mark = "RUGGED_ROAD", border = 0,
+      warps = { warp(4, 0, "LAIRS_RUGGED_SOUTH", 1), warp(5, 0, "LAIRS_RUGGED_SOUTH", 2),
+        warp(4, 7, "ROUTE_39", "RUGGED"), warp(5, 7, "ROUTE_39", "RUGGED") } },
+    RUGGED_SOUTH = { like = "ROUTE_45", mark = "RUGGED_ROAD", border = 0x0a, outside = true, north = { "RUGGED_NORTH", 0 },
+      warps = { warp(15, 37, "LAIRS_RUGGED_GATE", 1), warp(16, 37, "LAIRS_RUGGED_GATE", 2) },
+      signs = { { 19, 33, "RUGGED ROAD\fNorth: SNOWTOP MOUNTAIN South: ROUTE 39\fThe wind carries sand. Keep your goggles on." } } },
+    RUGGED_NORTH = { like = "ROUTE_45", mark = "RUGGED_ROAD", border = 0x0a, outside = true, south = { "RUGGED_SOUTH", 0 },
+      warps = { warp(10, 5, "LAIRS_SNOWTOP_INSIDE", 1) } },
+    SNOWTOP_INSIDE = { like = "ICE_PATH_1F", mark = "SNOWTOP", border = 0x19, palette = "PALETTE_NITE",
+      warps = { warp(14, 31, "LAIRS_RUGGED_NORTH", 1), warp(31, 3, "LAIRS_SNOWTOP_SUMMIT", 1) } },
+    SNOWTOP_SUMMIT = { like = "ROUTE_45", set = "ICE_PATH_1F", mark = "SNOWTOP", border = 0x19, outside = true, palette = "PALETTE_NITE",
+      warps = { warp(7, 5, "LAIRS_SNOWTOP_INSIDE", 2), warp(21, 5, "LAIRS_SNOWTOP_CENTER", 1) } },
+    SNOWTOP_CENTER = { like = "SILVER_CAVE_POKECENTER_1F", own = true, mark = "SNOWTOP", border = 0,
+      warps = { warp(3, 7, "LAIRS_SNOWTOP_SUMMIT", 2), warp(4, 7, "LAIRS_SNOWTOP_SUMMIT", 2) } },
+    SINJOH_CHAMBER = { like = "RUINS_OF_ALPH_KABUTO_CHAMBER", own = true, markOf = "RUINS_OF_ALPH_OUTSIDE", border = 0,
+      warps = { warp(3, 9, "RUINS_OF_ALPH_OUTSIDE", "SINJOH"), warp(4, 9, "RUINS_OF_ALPH_OUTSIDE", "SINJOH") } },
+    SINJOH_RUINS = { like = "ROUTE_45", set = "ICE_PATH_1F", mark = "SINJOH", border = 0x19, outside = true, palette = "PALETTE_NITE",
+      warps = { warp(7, 3, "LAIRS_MYSTRI_STAGE", 1), warp(15, 15, "LAIRS_SINJOH_HOUSE", 1) } },
+    SINJOH_HOUSE = { like = "ROUTE_39_FARMHOUSE", own = true, mark = "SINJOH", border = 0,
+      warps = { warp(2, 7, "LAIRS_SINJOH_RUINS", 2), warp(3, 7, "LAIRS_SINJOH_RUINS", 2) } },
+    MYSTRI_STAGE = { like = "TIN_TOWER_1F", mark = "SINJOH", border = 1,
+      warps = { warp(6, 19, "LAIRS_SINJOH_RUINS", 1), warp(7, 19, "LAIRS_SINJOH_RUINS", 1) } },
+    EMBEDDED_TOWER = { like = "TIN_TOWER_1F", mark = "ROUTE_47", border = 1,
+      warps = { warp(6, 23, "LAIRS_ROUTE_47", 3), warp(7, 23, "LAIRS_ROUTE_47", 3) } },
     YELLOW_FOREST = { like = "ILEX_FOREST", mark = "YELLOW_FOREST", border = 5, warps = {
       warp(22, 35, "LAIRS_YELLOW_GATE", 1), warp(23, 35, "LAIRS_YELLOW_GATE", 2) },
       signs = { { 23, 31, "YELLOW FOREST\fHome of the PIKACHU. Please walk softly!" } } },
@@ -243,7 +273,10 @@ return function(kit)
     "PEWTER_MUSEUM_1F", "PEWTER_MUSEUM_2F", "SILPH_2F", "SILPH_3F", "SAFARI_HUB", "SAFARI_NORTH", "SAFARI_EAST",
     "SAFARI_WEST", "SAFARI_REST", "SAFARI_SECRET", "HIDEOUT_B1F", "HIDEOUT_B2F", "HIDEOUT_B3F", "HIDEOUT_B4F",
     -- from 1.5
-    "HARBOR_GATE", "GOLDENROD_HARBOR", "MAGNET_WEST", "MAGNET_TUNNEL", "MAGNET_EAST", "CHERRYGROVE_BAY", "BAY_HOLLOW" }
+    "HARBOR_GATE", "GOLDENROD_HARBOR", "MAGNET_WEST", "MAGNET_TUNNEL", "MAGNET_EAST", "CHERRYGROVE_BAY", "BAY_HOLLOW",
+    -- from 1.6
+    "RUGGED_GATE", "RUGGED_SOUTH", "RUGGED_NORTH", "SNOWTOP_INSIDE", "SNOWTOP_SUMMIT", "SNOWTOP_CENTER", "SINJOH_CHAMBER",
+    "SINJOH_RUINS", "SINJOH_HOUSE", "MYSTRI_STAGE", "EMBEDDED_TOWER" }
   -- The number of a map in the save file. The first 35 places have 221 to 255; after that come 101 to 200,
   -- which no map of the game and no other mod of ours uses. Never renumber.
   local function numberOf(n) return n <= 35 and 220 + n or 65 + n end
@@ -282,7 +315,7 @@ return function(kit)
       tilesetId = set.tilesetId, borderBlock = place.border, environment = base.environment,
       environmentId = base.environmentId, landmark = MARK[place.mark] or place.markOf and mod.content.maps:get(place.markOf).landmark,
       music = place.music and mod.content.maps:get(place.music).music or base.music,
-      palette = (place.outside or place.mark == "SEAFOAM") and base.palette or "PALETTE_DAY", phoneService = place.outside == true,
+      palette = place.palette or (place.outside or place.mark == "SEAFOAM") and base.palette or "PALETTE_DAY", phoneService = place.outside == true,
       fishGroup = base.fishGroup, warps = place.warps, objects = {}, bgEvents = signs, coordEvents = {}, callbacks = {},
       sceneScripts = {}, connections = {} })
   end
@@ -331,6 +364,10 @@ return function(kit)
     { "PEWTER_CITY", "MUSEUM", 12, 7, "LAIRS_PEWTER_MUSEUM_1F", 1, { { 6, 3, 0x7d, 0x3a } } },
     { "SILPH_CO_1F", "UP", 13, 0, "LAIRS_SILPH_2F", 1, {} },
     { "CELADON_GAME_CORNER", "LIFT", 9, 1, "LAIRS_HIDEOUT_B1F", 1, {} },
+    -- from 1.6. A gatehouse among the trees in the north of ROUTE 39, and a crack in the rock of the RUINS OF ALPH.
+    { "ROUTE_39", "RUGGED", 13, 3, "LAIRS_RUGGED_GATE", 3,
+      { { 6, 0, 0x05, 0x08 }, { 7, 0, 0x05, 0x09 }, { 6, 1, 0x05, 0x16 }, { 7, 1, 0x05, 0x1e } } },
+    { "RUINS_OF_ALPH_OUTSIDE", "SINJOH", 12, 7, "LAIRS_SINJOH_CHAMBER", 1, { { 6, 3, 0x72, 0x73 } } },
   }
   local SIGNS = { { "CINNABAR_ISLAND", 7, 3, "Left: what's left of the POKéMON MANSION. Right: the VOLCANO.\fEnter at your own risk! BLAINE" } }
 

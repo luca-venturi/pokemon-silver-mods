@@ -2,7 +2,8 @@
 
 New places and new stories for **Pokémon Silver** in Gen1Recomp, after the ROM hack Polished Crystal:
 Lyra, the four Rocket Executives, Yellow Forest, fossils, the islands of the ferry, the Safari Zone, the old
-Rocket Hideout, Goldenrod Harbor, Magnet Tunnel, Cherrygrove Bay and the legendaries. Version 1.5.0.
+Rocket Hideout, Goldenrod Harbor, Magnet Tunnel, Cherrygrove Bay, Snowtop Mountain, the Sinjoh Ruins, the
+Embedded Tower and the legendaries. Version 1.6.0.
 
 **Credit.** The stories, meaning who appears, where, when and in what order, come from
 [Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. The dialogue,
@@ -154,6 +155,41 @@ vendors are one stall, the move tutor is left out, cranes carry the stones, the 
 hollow in the rock with a Water Stone, and a Sun Stone lies where their Shiny Stone is, which Silver does not
 have. The boat that sails between harbor and bay is ours.
 
+## Snowtop Mountain, the Sinjoh Ruins and the Embedded Tower
+
+Three more places of Polished Crystal, in its sizes. The maps, the people and what happens there are our own.
+
+- **The Rugged Road and Snowtop Mountain.** A gatehouse stands at the north end of Route 39, above the farm. Its
+  guard lets nobody into the dust of the road without Go-Goggles. His spare pair fell into the water beside the
+  pier of Olivine Port, where it floats as an item ball until you pick it up. Behind the gate the Rugged Road
+  climbs north past four trainers and a Black Belt (levels 26 to 29), a camp, a Revive, a Hard Stone, an X Attack,
+  a Hyper Potion and two hidden items. A Black Belt by the road swaps a Brick Piece for a Black Belt, and a hiker
+  at the camp gives an Everstone. A cave in the cliff leads into the mountain: a sheet of ice with one way across,
+  a Boarder and a Skier (levels 28 and 29), an Ether, NeverMeltIce, a Focus Band and a hidden Calcium. Beyond the
+  ice waits Ami, a sixth Kimono Girl (Eevee, Sneasel, Jynx, levels 30 to 32). She dances only for somebody who has
+  beaten the five in Ecruteak's theater, and gives a PP Up. A ladder leads to the summit, with a view, a Max Revive
+  and a Pokémon Center behind a door in the rock. Wild Pokémon are at levels 24 to 30, among them Gligar, Skarmory, Phanpy, Growlithe, Delibird and Sneasel.
+- **The Sinjoh Ruins.** In the Ruins of Alph a scientist stands before a crack in the cliff beside the Kabuto
+  chamber. When all four stone puzzles are done he steps aside. The fifth chamber has a panel in the floor, and
+  whoever steps on it and says yes is carried to the Sinjoh Ruins, a snowy place far away, with a Max Elixer and a
+  cabin. The old man in the cabin has his Abra send you back to the Ruins of Alph. North of the cabin lies the
+  Mystri Stage. Cynthia studies it and battles a Champion (Togetic, Espeon, Gyarados, Houndoom, Kingdra,
+  Dragonite, levels 58 to 62). The first win brings a TwistedSpoon, and an Egg appears on the stage. It holds a
+  shiny Togepi that knows Growl, Charm, Metronome and Aeroblast. It needs a free place in the party and waits
+  until you have one. Cynthia battles again whenever you ask.
+- **The Embedded Tower.** A third cave opens in the cliff of Route 47, between the two that were there. Inside,
+  Steven looks at old stone and battles a Champion (Skarmory, Forretress, Steelix, Magneton, Aerodactyl,
+  Tyranitar, levels 60 to 63). The first win brings a Metal Coat, and he too battles again whenever you ask.
+
+Polished Crystal's gate guard asks for Go-Goggles as well, because a sandstorm blows over its Rugged Road. Its
+Black Belt gives a Punching Glove for the Brick Piece, its mountain has a move tutor for Icy Wind and a sixth
+Kimono Girl with a PP Max, and a Pokémon Center stands on the summit. Its Sinjoh Ruins are reached from the Ruins
+of Alph too, Cynthia gives Wise Glasses, the Egg's Togepi knows Moonblast, and the Abra sends you to New Bark Town.
+Its Steven gives a Muscle Band in the Embedded Tower, which is entered from Route 47 as here. Silver has no
+sandstorm outside battles, no Fairy moves and none of those three items, so here the road is only dusty, the Egg
+knows Metronome, and the gifts are a Black Belt, a TwistedSpoon and a Metal Coat. Both teams are our own and stay
+within the 251. The move tutor is left out, and the goggles are not an item in the bag: the mod remembers them.
+
 ## Viridian Forest, the volcano and the mansion
 
 Viridian Forest is back between Viridian and Pewter. With the Volcano Badge the cliff on Cinnabar Island is open:
@@ -177,7 +213,9 @@ In the mod's options, both work after a restart:
 - **Silver 251**: it sets the odds of ordinary Pokémon, this mod those of the legendaries. From 1.1 it takes the three
   fossil Pokémon out of the wild while this mod is on.
 - **Silver Challenge**: New Game Plus starts all stories again, and Lyra takes part in its rematches. Versions up to 1.2.0
-  take the coast of Johto for Kanto and raise its trainers by about 25 levels on HARD; a newer one knows better.
+  take the coast of Johto for Kanto and raise its trainers by about 25 levels on HARD, and versions up to 1.2.1 do the
+  same with the Rugged Road and Snowtop Mountain. Use 1.2.2 or newer. On HARD it raises Cynthia to about 71 to 74 and
+  Steven to about 65 to 67.
 - **Silver Comfort** 1.2 or newer: its notepad keeps the hints of this mod until they are done.
 - **Sapphire Look 1.9 or newer**. Sapphire Look 1.8 already contains the Rocket story, so
   this mod does not start beside it.
@@ -204,6 +242,7 @@ treasures and the Tide Chart are remembered by the mod and are not shown in the 
 | `src/islands.lua` | Shamouti Island's town, beaches, tunnel and isles, Valencia Island, Navel Rock |
 | `src/cities.lua` | Pewter Museum, Silph Co. upstairs, the Safari Zone, the cellar under the Game Corner |
 | `src/coast.lua` | Goldenrod Harbor, Magnet Tunnel, Cherrygrove Bay |
+| `src/peaks.lua` | the Rugged Road, Snowtop Mountain, the Sinjoh Ruins, the Embedded Tower |
 | `src/notes.lua` | the hints for a notepad |
 | `src/road.lua` | map helpers: trainers, items, signs and their scripts |
 | `src/places.lua` | the legendaries' maps, doors in Silver's maps, changed gifts, wild lists |
@@ -219,10 +258,11 @@ Never renumber or rename these, because saves hold them:
 
 - Event flags 1960 to 1998 (forest, volcano, lab; some only in saves of 1.0), 1940 (always set; hides Silver's own
   Lugia, Ho-Oh and a sage), 1941 to 1951 (mansion), 2000 to 2023 (Routes 47 and 48, Yellow Forest), 2024 to 2028 (dig)
-  2100 to 2129 (islands), 2130 to 2159 (cities of Kanto) and 2160 to 2189 (coast of Johto). Flags from 2048 on are kept by Gen1Recomp's own save and left out of a cartridge save.
+  2100 to 2129 (islands), 2130 to 2159 (cities of Kanto), 2160 to 2189 (coast of Johto) and 2190 to 2219 (Rugged Road,
+  Snowtop Mountain, Sinjoh Ruins). Flags from 2048 on are kept by Gen1Recomp's own save and left out of a cartridge save.
 - In-game trades 40, 41 and 42 (`save.tradeFlags`).
-- Landmarks 120 to 143 (141 to 143 are in Johto), map numbers 201 to 206, 221 to 255 and 101 to 136 (the next new
-  map gets 137; 207 to 219 stay free), map ids, trainer classes 201 to 209, trainer numbers from 201 and 221.
+- Landmarks 120 to 146 (141 to 146 are in Johto), map numbers 201 to 206, 221 to 255 and 101 to 147 (the next new
+  map gets 148; 207 to 219 stay free), map ids, trainer classes 201 to 211, trainer numbers from 201 and 221.
 - The first twelve columns of `LAIRS_SHAMOUTI_ISLAND`: they are the island of 1.0, and saves stand on them.
 - Save data under `polished_refresh`: `story_*` and `roams_<SPECIES>`. The first time it meets a save it copies the
   same keys from `silver_legends_10` and sets `carried`.
