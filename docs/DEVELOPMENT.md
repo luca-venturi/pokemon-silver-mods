@@ -52,6 +52,8 @@ The four mods take over from smaller ones, and people's saves hold what those st
 | Tougher Trainers | `save.silverTougherTrainers.level` | `off`, `hard` or `expert`. None counts as `hard` |
 | New Game Plus | `save.newGamePlus = { run = n }` | which run this is |
 | Wait | `save.rtc.silverWait` | the weekday follows the game's midnight |
+| Reusable TMs | `silverTmMovesHistory` on each Pokémon | the moves it has known, for REMEMBER |
+| Pokédex memory | `save.sapphireDex`, `save.sapphireShinyDex` | the Pokémon last looked at |
 | Rematches | `save.sapphireLeaders` | round, leaders beaten, League and Red level |
 
 What a mod stores with `mod.save` is kept in `save.modData` under that mod's **id**. A mod with a new id does not

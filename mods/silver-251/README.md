@@ -1,8 +1,8 @@
 # Silver 251
 
-All 251 Pokémon in one game of Pokémon Silver, without trading. Version 1.0.0.
+All 251 Pokémon in one game of Pokémon Silver, without trading. Version 1.0.1.
 
-**Download:** [silver-251-v1.0.0.zip](../../dist/silver-251-v1.0.0.zip). Do not unpack it. Import it as a mod
+**Download:** [silver-251-v1.0.1.zip](../../dist/silver-251-v1.0.1.zip). Do not unpack it. Import it as a mod
 for Silver and start the game again.
 
 The 11 legendaries (Articuno, Zapdos, Moltres, Mewtwo, Mew, Raikou, Entei, Suicune, Lugia, Ho-Oh, Celebi)
@@ -18,7 +18,7 @@ Each part has its own switch in the mod's settings. All are on at first.
 | 10% MINIMUM | An ordinary Pokémon makes up at least 10% of the encounters wherever it can appear: grass, caves, surfing, fishing, Headbutt, Rock Smash and the Bug-Catching Contest. Common ones give up the difference. |
 | TRADE EVOS AT LV 36 | Pokémon that evolved by trading evolve at level 36, without an item. An Everstone stops it. |
 | TRADE EVOS BY STONE | The same Pokémon also evolve with a stone, at any level. |
-| SNORLAX COMES BACK | Snorlax and Sudowoodo return to their places if they got away or were knocked out, until you have caught one. |
+| SNORLAX COMES BACK | Snorlax and Sudowoodo return to their places if they got away or were knocked out, until you have caught one (in New Game Plus: in this run). |
 
 ### Where the added Pokémon live
 

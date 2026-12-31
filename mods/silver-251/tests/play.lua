@@ -92,6 +92,12 @@ return function(game)
     save.pokedex.caught[c[1]] = true
     go("NEW_BARK_TOWN", 8, 8) go(c[2], c[5], c[6])
     check(not visible(nil, ob.x, ob.y), c[1] .. " stays away once caught")
+    local run = save.newGamePlus
+    save.newGamePlus = { run = 2, kept = { [c[1]] = true } }
+    go("NEW_BARK_TOWN", 8, 8) go(c[2], c[5], c[6])
+    check(visible(nil, ob.x, ob.y), c[1] .. " is back when only an earlier run caught it")
+    save.newGamePlus = run
+    world.events:set(flags[c[4]], true)
     save.pokedex.caught[c[1]] = nil
     set("back", false) go("NEW_BARK_TOWN", 8, 8) go(c[2], c[5], c[6])
     check(not visible(nil, ob.x, ob.y), c[1] .. " stays away when switched off")

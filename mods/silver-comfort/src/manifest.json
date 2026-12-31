@@ -1,0 +1,14 @@
+{
+  "id": "silver_comfort",
+  "name": "Silver Comfort",
+  "version": "1.1.0",
+  "api": 2,
+  "priority": 2300,
+  "entry": "main.lua",
+  "games": ["silver"],
+  "profile": "content",
+  "category": "GAMEPLAY",
+  "permissions": ["engine_internals"],
+  "optional_dependencies": ["running_shoes", "tm_hm_names", "free_evolution_shop_gen2", "all_tm_shop_gen2", "silver_fly_regions", "silver_wait", "silver_tm_moves", "modern_ui_suite"],
+  "description": "Pokemon Silver, made easier to play: running, Fly between Johto and Kanto, WAIT, reusable TMs and a move menu, TM names, better shops, free evolution items, shared experience, an unlimited bag, several save files and a Pokedex that keeps its place. Every part has its own switch."
+}

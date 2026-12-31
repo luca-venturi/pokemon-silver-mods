@@ -1,0 +1,14 @@
+{
+  "id": "polished_refresh",
+  "name": "Polished Refresh",
+  "version": "1.0.0",
+  "api": 2,
+  "priority": 2200,
+  "entry": "main.lua",
+  "games": ["silver"],
+  "profile": "content",
+  "category": "GAMEPLAY",
+  "permissions": ["engine_internals"],
+  "conflicts": ["silver_new_places", "silver_legends_10", "silver_sapphire_look@=1.8.0"],
+  "description": "New places and stories for Pokemon Silver. The legendary story comes from Polished Crystal by Rangi42 and contributors (github.com/Rangi42/polishedcrystal); the dialogue, the maps and the Team Rocket story are our own. Not an official part of that project. One that gets away roams until you catch it. Replaces New Places & Rocket Story and Legendary Lairs, and continues their saves."
+}

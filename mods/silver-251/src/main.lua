@@ -127,7 +127,12 @@ return function(mod)
     end
     if not row or not on("back") then return end
     local caught = save.pokedex and save.pokedex.caught
-    if caught and caught[row.species] or not world.events:get(flags[row.fought]) then return end
+    -- New Game Plus keeps the Pokedex and notes in `kept` what an earlier run
+    -- caught. That does not count as caught in this one.
+    local run = save.newGamePlus
+    local kept = type(run) == "table" and type(run.kept) == "table" and run.kept[row.species]
+    if caught and caught[row.species] and not kept then return end
+    if not world.events:get(flags[row.fought]) then return end
     if not world.events:get(flags[row.hidden]) then
       if row.tree then setSheet(world, tree) end
       return

@@ -8,12 +8,12 @@ Nintendo game in this repository.
 
 | Mod | In short | Status |
 | --- | --- | --- |
-| [Silver Comfort](mods/silver-comfort) | Small things that make playing easier. | Being made |
-| [Silver 251](mods/silver-251) | All 251 Pokémon in one game, without trading. | [Download 1.0.0](dist/silver-251-v1.0.0.zip) |
-| [Polished Refresh](mods/polished-refresh) | New places and stories. | Being made |
+| [Silver Comfort](mods/silver-comfort) | Small things that make playing easier. | [Download 1.1.0](dist/silver-comfort-v1.1.0.zip) |
+| [Silver 251](mods/silver-251) | All 251 Pokémon in one game, without trading. | [Download 1.0.1](dist/silver-251-v1.0.1.zip) |
+| [Polished Refresh](mods/polished-refresh) | New places and stories. | [Download 1.0.0](dist/polished-refresh-v1.0.0.zip) |
 | [Silver Challenge](mods/silver-challenge) | For when the game gets too easy. | Being made |
 
-**Silver 251 is out.** The other three are still being made, so their lists below say what is planned.
+**The first three are out.** Silver Challenge is still being made, so its list below says what is planned.
 
 ### [Silver Comfort](mods/silver-comfort)
 
@@ -24,7 +24,9 @@ Small things that make playing easier.
 - WAIT in the START menu, to move the game's clock forward
 - TMs that are never used up, and a menu to forget and relearn moves
 - Move names next to TMs and HMs
-- A shop with evolution items
+- A free shop with evolution items
+- Shops that add stronger items as you travel
+- Master Ball and Rare Candy on sale after the League
 - A bag without limits
 - Several save files
 - A Pokédex that remembers where you were
@@ -39,16 +41,15 @@ All 251 Pokémon in one game, without trading. Each part has its own switch.
 - Pokémon that evolved by trading evolve at level 36, or with a stone
 - Snorlax and Sudowoodo come back until you have caught them
 
-The 11 legendaries come with Polished Refresh. Until that is out, [the mod's page](mods/silver-251) says which
-other mods to keep for them.
+The 11 legendaries come with Polished Refresh. With both mods on, all 251 can be had.
 
 ### [Polished Refresh](mods/polished-refresh)
 
 New places and stories.
 
-- Viridian Forest, a volcano on Cinnabar Island and an old lab
-- A Team Rocket story after you beat Blue
-- A place and a story for the legendary Pokémon, Celebi included
+- All 11 legendaries, each with a place and a story: from Lawrence the collector to Celebi's journey into the past
+- Places to explore: Faraway Island, Shamouti Island, Seafoam Islands, Cerulean Cave, the Pokémon Mansion and more
+- Viridian Forest, and a Team Rocket story after you beat Blue
 - A legendary that gets away roams until you catch it
 
 The story of the legendary Pokémon is taken from [Polished Crystal](https://github.com/Rangi42/polishedcrystal)
@@ -91,6 +92,11 @@ Based on the Pokemon Gen 1 Recompilation Project by BOIS CLUB GAMES, LLC
 The legendary story in Polished Refresh is taken from
 [Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. Other ideas in these
 mods come from it too. This is not an official part of that project.
+
+Silver Comfort does the work of a few mods by others, with code of its own:
+[Running Shoes](https://github.com/MadeinTaly/gen1recomp-running-shoes) by MadeinTaly,
+[TM/HM Move Names](https://github.com/Tonedawg1/gen1recomp-tm-hm-names) by Tonedawg1 and
+[Free Evolution Shop Gen 2](https://github.com/FAFF0x/gen2recomp) by FAFF0x. Thanks for the ideas.
 
 [pret/pokegold](https://github.com/pret/pokegold) helped to understand the game.
 
