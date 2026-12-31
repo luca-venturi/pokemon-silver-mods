@@ -49,6 +49,7 @@ The four mods take over from smaller ones, and people's saves hold what those st
 | Stored by | Where | What |
 | --- | --- | --- |
 | New Places | event flags 1960 to 1998, landmarks 120 and 121, trainer numbers from 201 | progress. Never renumber |
+| Polished Refresh | the same and more: event flags 2100 to 2159, landmarks up to 140, trainer classes 201 to 208, map numbers up to 129. Its readme has the full list | progress. Never renumber |
 | Legendary Lairs (`silver_legends_10`) | the mod's own save data: `roams_<SPECIES>`, `event_<SPECIES>_<what>`, `beatRed` | which legendary roams, story progress |
 | Tougher Trainers | `save.silverTougherTrainers.level` | `off`, `hard` or `expert`. None counts as `hard` |
 | New Game Plus | `save.newGamePlus = { run = n }` | which run this is |

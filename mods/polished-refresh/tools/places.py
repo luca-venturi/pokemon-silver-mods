@@ -479,6 +479,111 @@ raw('LAIRS_NAVEL_PEAK','kanto','''
 0f 28 2c 2c 2c 2c 2c 2c 2c 2c 29 0f
 0f 24 57 57 57 57 57 57 57 57 25 0f
 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f''')
+# from 1.4: the museum of PEWTER, two floors of SILPH CO., the SAFARI ZONE and the old hideout under CELADON
+raw('LAIRS_PEWTER_MUSEUM_1F','facility','''
+01 02 01 02 01 01 08 01 1d 01
+07 07 07 07 07 07 07 07 07 0e
+07 2d 2d 07 07 10 11 07 07 0e
+0d 07 07 07 07 14 15 07 07 0e
+0d 07 07 0c 07 07 07 07 07 0e''')
+raw('LAIRS_PEWTER_MUSEUM_2F','facility','''
+01 02 01 06 06 01 02 01 01 01
+07 07 07 07 07 07 07 07 07 04
+07 07 2d 2d 07 07 07 07 07 0e
+0d 07 07 07 07 10 11 07 07 0e
+0d 07 07 07 07 14 15 07 07 0e''')
+raw('LAIRS_SILPH_2F','facility','''
+01 08 01 06 01 01 1d 01
+07 07 07 07 07 07 07 04
+10 11 07 07 2d 2d 07 0e
+14 15 07 07 07 10 11 0e
+0d 07 07 07 07 14 15 0e''')
+raw('LAIRS_SILPH_3F','facility','''
+35 35 1e 01 08 01 01 01
+34 34 3f 07 07 07 07 04
+07 07 07 07 2d 2d 07 0e
+0d 07 10 11 07 07 07 0e
+0d 07 14 15 07 07 07 0e''')
+raw('LAIRS_SAFARI_HUB','kanto','''
+0f 0f 0f 0f 0f 01 01 0f 0f 0f 0f 0f
+0f 0b 0b 0b 01 01 01 01 0b 0b 0b 0f
+0f 0b 0b 01 01 1d 1e 01 0b 0b 0b 0f
+0f 01 01 01 01 65 64 01 01 01 0b 0f
+01 01 74 01 01 01 01 01 01 74 01 01
+01 01 01 01 02 03 08 01 01 01 01 01
+0f 0b 0b 01 01 01 01 01 0b 0b 0b 0f
+0f 0b 0b 0b 01 01 01 0b 0b 0b 0b 0f
+0f 0f 0b 0b 01 01 08 01 0b 0b 0f 0f
+0f 0f 0f 0f 0f 04 0f 0f 0f 0f 0f 0f''')
+raw('LAIRS_SAFARI_NORTH','kanto','''
+0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f
+0f 0b 0b 0b 01 01 1d 1f 1f 1e 0b 0f
+0f 0b 0b 0b 01 01 65 43 43 64 0b 0f
+0f 01 01 01 01 0b 0b 01 01 01 0b 0f
+0f 01 0f 0f 01 0b 0b 01 0f 01 01 0f
+0f 01 0b 0b 01 01 01 01 0f 0b 0b 0f
+0f 0b 0b 0b 0b 01 01 0b 0b 0b 0b 0f
+0f 0b 0b 0f 0f 01 01 0f 0b 0b 0b 0f
+0f 0f 0b 0b 01 01 01 01 0b 0b 0f 0f
+0f 0f 0f 0f 0f 01 01 0f 0f 0f 0f 0f''')
+raw('LAIRS_SAFARI_EAST','kanto','''
+0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f
+0f 0b 0b 0b 0b 01 01 0b 0b 0b 0b 0f
+0f 0b 0b 01 01 01 01 01 0b 0b 0b 0f
+0f 0f 01 01 0b 0b 0b 01 01 0f 0b 0f
+01 01 01 01 0b 0b 0b 01 01 01 01 0f
+01 01 01 0f 0f 01 01 01 0b 0b 01 0f
+0f 0b 01 01 01 01 0b 0b 0b 0b 01 0f
+0f 0b 0b 0b 01 01 0b 0b 1d 1e 01 0f
+0f 0f 0b 0b 0b 01 01 01 65 64 0f 0f
+0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f''')
+raw('LAIRS_SAFARI_WEST','kanto','''
+0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f
+0f 02 03 01 0f 0b 0b 0b 0b 0b 0b 0f
+0f 01 01 01 0f 0b 0b 01 01 0b 0b 0f
+0f 0f 0f 01 0f 0f 01 01 01 01 0f 0f
+0f 0b 0b 01 01 01 01 0b 0b 01 01 01
+0f 0b 0b 0b 0b 01 01 0b 0b 01 01 01
+0f 1d 1e 0b 0b 01 01 01 01 01 0b 0f
+0f 65 64 01 01 01 0f 0f 0b 0b 0b 0f
+0f 0f 01 01 0b 0b 0b 0f 0b 0b 0f 0f
+0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f 0f''')
+raw('LAIRS_HIDEOUT_B1F','facility','''
+3c 36 36 36 02 02 36 36 36 3d
+22 05 07 07 07 07 07 07 0e 37
+22 07 07 10 11 07 07 07 07 37
+22 07 07 14 15 07 07 07 07 37
+3c 36 36 36 36 07 36 36 36 3d
+22 07 07 07 07 07 07 07 07 37
+22 0d 07 07 07 07 07 07 04 37
+3e 34 34 34 34 34 34 34 34 3f''')
+raw('LAIRS_HIDEOUT_B2F','facility','''
+3c 36 02 02 36 36 36 06 06 3d
+22 04 07 07 07 07 07 07 07 37
+22 07 07 07 07 07 07 07 07 37
+22 0d 07 07 10 11 07 07 0e 37
+22 0d 07 07 14 15 07 07 0e 37
+22 07 07 07 07 07 07 07 07 37
+22 07 07 07 07 07 07 07 05 37
+3e 34 34 34 34 34 34 34 34 3f''')
+raw('LAIRS_HIDEOUT_B3F','facility','''
+3c 36 36 06 06 36 02 02 36 3d
+22 05 07 07 02 07 07 07 04 37
+22 07 07 07 02 07 07 07 07 37
+22 07 10 11 02 07 07 07 07 37
+22 07 14 15 02 07 07 07 07 37
+22 07 07 07 07 07 07 07 07 37
+22 0d 07 07 07 07 07 07 0e 37
+3e 34 34 34 34 34 34 34 34 3f''')
+raw('LAIRS_HIDEOUT_B4F','facility','''
+3c 36 02 36 36 36 36 02 36 3d
+22 07 07 07 07 07 07 07 05 37
+22 07 1b 1b 1b 1b 1b 1b 07 37
+22 07 1b 30 30 30 30 1b 07 37
+22 07 1b 30 30 30 30 1b 07 37
+22 07 1b 1b 1b 1b 1b 1b 07 37
+22 0d 07 07 07 07 07 07 0e 37
+3e 34 34 34 34 34 34 34 34 3f''')
 P.update(land.MAPS)
 FREE={'FLOOR','LADDER','WARP_CARPET_DOWN','DOOR','CAVE','STAIRCASE','ICE','TALL_GRASS'}
 def grid(n):

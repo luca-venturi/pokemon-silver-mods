@@ -16,8 +16,13 @@ return function(kit)
   class("YELLOW", 202, "PICNICKER", "TRAINER")
   class("IVY", 203, "TEACHER", "PROF.")
   class("LEAF", 204, "COOLTRAINERF", "<PK><MN> TRAINER")
+  class("WARDEN", 205, "GENTLEMAN", "WARDEN")
+  class("CANDELA", 206, "COOLTRAINERF", "VALOR")
+  class("SPARK", 207, "COOLTRAINERM", "INSTINCT")
+  class("BLANCHE", 208, "SKIER", "MYSTIC")
   -- Until they have portraits of their own, another class lends one.
-  local LENDS = { YELLOW = "PICNICKER", IVY = "TEACHER", LEAF = "COOLTRAINERF" }
+  local LENDS = { YELLOW = "PICNICKER", IVY = "TEACHER", LEAF = "COOLTRAINERF", WARDEN = "GENTLEMAN",
+    CANDELA = "COOLTRAINERF", SPARK = "COOLTRAINERM", BLANCHE = "SKIER" }
   function kit.portraits(data)
     local hud = data.gen2MenuGfx and data.gen2MenuGfx.battleHud
     for id, like in pairs(LENDS) do

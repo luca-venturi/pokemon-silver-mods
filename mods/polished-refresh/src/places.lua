@@ -12,7 +12,9 @@ return function(kit)
     FARAWAY = 126, VERMILION = 60, ROUTE_22 = 86, TOHJO = 92, CINNABAR = 84, NEW_BARK = 1, ROUTE_47 = 127, ROUTE_48 = 128, YELLOW_FOREST = 129,
     -- from 1.3
     BEAUTIFUL_BEACH = 130, WARM_BEACH = 131, ROCKY_BEACH = 132, SHAMOUTI_COAST = 133, SHAMOUTI_TUNNEL = 134,
-    FIRE_ISLE = 135, ICE_ISLE = 136, LIGHTNING_ISLE = 137, VALENCIA = 138, NAVEL_ROCK = 139 }
+    FIRE_ISLE = 135, ICE_ISLE = 136, LIGHTNING_ISLE = 137, VALENCIA = 138, NAVEL_ROCK = 139,
+    -- from 1.4
+    SAFARI = 140 }
   -- Which of the new landmarks lie in JOHTO; every other one is on the KANTO side.
   kit.johtoMarks = { [127] = true, [128] = true, [129] = true }
   local NEW_MARKS = { CERULEAN_CAVE = { "CERULEAN\nCAVE", 96, 48 }, VOLCANO = { "VOLCANO\nDEPTHS", 52, 132 },
@@ -23,10 +25,11 @@ return function(kit)
     ROCKY_BEACH = { "ROCKY BEACH", 92, 140 }, SHAMOUTI_COAST = { "SHAMOUTI\nCOAST", 100, 140 },
     SHAMOUTI_TUNNEL = { "SHAMOUTI\nTUNNEL", 112, 136 }, FIRE_ISLE = { "FIRE ISLAND", 100, 140 },
     ICE_ISLE = { "ICE ISLAND", 100, 140 }, LIGHTNING_ISLE = { "LIGHTNING\nISLAND", 100, 140 },
-    VALENCIA = { "VALENCIA\nISLAND", 124, 124 }, NAVEL_ROCK = { "NAVEL ROCK", 140, 128 } }
+    VALENCIA = { "VALENCIA\nISLAND", 124, 124 }, NAVEL_ROCK = { "NAVEL ROCK", 140, 128 },
+    SAFARI = { "SAFARI ZONE", 92, 108 } }
   local BESIDE = { CERULEAN_CAVE = "CERULEAN_CITY", VOLCANO = "CINNABAR_ISLAND", MANSION = "CINNABAR_ISLAND",
     SHAMOUTI = "VERMILION_CITY", FARAWAY = "VERMILION_CITY",
-    ROUTE_47 = "CIANWOOD_CITY", ROUTE_48 = "CIANWOOD_CITY", YELLOW_FOREST = "CIANWOOD_CITY" }
+    ROUTE_47 = "CIANWOOD_CITY", ROUTE_48 = "CIANWOOD_CITY", YELLOW_FOREST = "CIANWOOD_CITY", SAFARI = "FUCHSIA_CITY" }
   for id in pairs(NEW_MARKS) do BESIDE[id] = BESIDE[id] or "VERMILION_CITY" end
   for id, m in pairs(NEW_MARKS) do
     kit.marks[MARK[id]] = BESIDE[id]
@@ -155,6 +158,46 @@ return function(kit)
       warps = { warp(7, 5, "LAIRS_NAVEL_PEAK", 1), warp(13, 25, "LAIRS_NAVEL_ROCK", 1) } },
     NAVEL_PEAK = { like = "ROUTE_10_NORTH", mark = "NAVEL_ROCK", border = 0x0f, outside = true,
       warps = { warp(6, 7, "LAIRS_NAVEL_CAVE", 1) } },
+    -- from 1.4: the places KANTO lost between the games.
+    PEWTER_MUSEUM_1F = { like = "SILPH_CO_1F", markOf = "PEWTER_CITY", border = 0,
+      warps = { warp(6, 9, "PEWTER_CITY", "MUSEUM"), warp(7, 9, "PEWTER_CITY", "MUSEUM"), warp(17, 0, "LAIRS_PEWTER_MUSEUM_2F", 1) },
+      signs = { { 2, 1, "KABUTOPS\fA hunter of the old sea. Its arms cut the water like sickles." },
+        { 3, 1, "KABUTOPS\fA hunter of the old sea. Its arms cut the water like sickles." },
+        { 6, 1, "OMASTAR\fIts shell grew so heavy that it could no longer catch its food." },
+        { 7, 1, "OMASTAR\fIts shell grew so heavy that it could no longer catch its food." } } },
+    PEWTER_MUSEUM_2F = { like = "SILPH_CO_1F", markOf = "PEWTER_CITY", border = 0,
+      warps = { warp(19, 2, "LAIRS_PEWTER_MUSEUM_1F", 3) },
+      signs = { { 2, 1, "SPACE SHUTTLE\fA model, one hundredth the size. The real one never came back to PEWTER." },
+        { 3, 1, "SPACE SHUTTLE\fA model, one hundredth the size. The real one never came back to PEWTER." },
+        { 12, 1, "A stone that fell from the sky onto MT.MOON.\fIt is warm to the touch. Please don't touch!" },
+        { 13, 1, "A stone that fell from the sky onto MT.MOON.\fIt is warm to the touch. Please don't touch!" } } },
+    SILPH_2F = { like = "SILPH_CO_1F", markOf = "SAFFRON_CITY", border = 0,
+      warps = { warp(15, 2, "SILPH_CO_1F", "UP"), warp(13, 0, "LAIRS_SILPH_3F", 1) } },
+    SILPH_3F = { like = "SILPH_CO_1F", markOf = "SAFFRON_CITY", border = 0, warps = { warp(15, 2, "LAIRS_SILPH_2F", 2) } },
+    SAFARI_HUB = { like = "ROUTE_15", music = "NATIONAL_PARK", mark = "SAFARI", border = 0x0f, outside = true,
+      north = { "SAFARI_NORTH", 0 }, east = { "SAFARI_EAST", 0 }, west = { "SAFARI_WEST", 0 },
+      warps = { warp(10, 19, "SAFARI_ZONE_FUCHSIA_GATE_BETA", 1), warp(11, 19, "SAFARI_ZONE_FUCHSIA_GATE_BETA", 2),
+        warp(9, 11, "LAIRS_SAFARI_REST", 1) },
+      signs = { { 13, 11, "REST HOUSE\fTake a break. The POKéMON will wait." },
+        { 13, 17, "SAFARI ZONE\fNorth: the great pond. East: the meadows. West: the thicket.\fPlease catch only what you can care for!" } } },
+    SAFARI_NORTH = { like = "ROUTE_15", music = "NATIONAL_PARK", mark = "SAFARI", border = 0x0f, outside = true,
+      south = { "SAFARI_HUB", 0 }, warps = {} },
+    SAFARI_EAST = { like = "ROUTE_15", music = "NATIONAL_PARK", mark = "SAFARI", border = 0x0f, outside = true,
+      west = { "SAFARI_HUB", 0 }, warps = {} },
+    SAFARI_WEST = { like = "ROUTE_15", music = "NATIONAL_PARK", mark = "SAFARI", border = 0x0f, outside = true,
+      east = { "SAFARI_HUB", 0 }, warps = { warp(3, 3, "LAIRS_SAFARI_SECRET", 1) } },
+    SAFARI_REST = { like = "PEWTER_SNOOZE_SPEECH_HOUSE", own = true, mark = "SAFARI", border = 0,
+      warps = { warp(2, 7, "LAIRS_SAFARI_HUB", 3), warp(3, 7, "LAIRS_SAFARI_HUB", 3) } },
+    SAFARI_SECRET = { like = "SAFARI_ZONE_WARDENS_HOME", own = true, mark = "SAFARI", border = 0,
+      warps = { warp(2, 7, "LAIRS_SAFARI_WEST", 1), warp(3, 7, "LAIRS_SAFARI_WEST", 1) } },
+    HIDEOUT_B1F = { like = "TEAM_ROCKET_BASE_B2F", markOf = "CELADON_CITY", border = 0,
+      warps = { warp(3, 2, "CELADON_GAME_CORNER", "LIFT"), warp(17, 12, "LAIRS_HIDEOUT_B2F", 1) } },
+    HIDEOUT_B2F = { like = "TEAM_ROCKET_BASE_B2F", markOf = "CELADON_CITY", border = 0,
+      warps = { warp(17, 12, "LAIRS_HIDEOUT_B1F", 2), warp(3, 2, "LAIRS_HIDEOUT_B3F", 1) } },
+    HIDEOUT_B3F = { like = "TEAM_ROCKET_BASE_B2F", markOf = "CELADON_CITY", border = 0,
+      warps = { warp(3, 2, "LAIRS_HIDEOUT_B2F", 2), warp(17, 2, "LAIRS_HIDEOUT_B4F", 1) } },
+    HIDEOUT_B4F = { like = "TEAM_ROCKET_BASE_B2F", markOf = "CELADON_CITY", border = 0,
+      warps = { warp(17, 2, "LAIRS_HIDEOUT_B3F", 2) } },
     YELLOW_FOREST = { like = "ILEX_FOREST", mark = "YELLOW_FOREST", border = 5, warps = {
       warp(22, 35, "LAIRS_YELLOW_GATE", 1), warp(23, 35, "LAIRS_YELLOW_GATE", 2) },
       signs = { { 23, 31, "YELLOW FOREST\fHome of the PIKACHU. Please walk softly!" } } },
@@ -169,7 +212,10 @@ return function(kit)
     -- from 1.3
     "BEAUTIFUL_BEACH", "SHAMOUTI_TUNNEL", "WARM_BEACH", "ROCKY_BEACH", "SHAMOUTI_COAST", "FIRE_ISLE", "ICE_ISLE",
     "LIGHTNING_ISLE", "SHAMOUTI_CENTER", "SHAMOUTI_HOTEL", "SHAMOUTI_TOURIST", "SHAMOUTI_MERCHANT", "VALENCIA_ISLAND",
-    "IVYS_LAB", "VALENCIA_HOUSE", "NAVEL_ROCK", "NAVEL_CAVE", "NAVEL_PEAK" }
+    "IVYS_LAB", "VALENCIA_HOUSE", "NAVEL_ROCK", "NAVEL_CAVE", "NAVEL_PEAK",
+    -- from 1.4
+    "PEWTER_MUSEUM_1F", "PEWTER_MUSEUM_2F", "SILPH_2F", "SILPH_3F", "SAFARI_HUB", "SAFARI_NORTH", "SAFARI_EAST",
+    "SAFARI_WEST", "SAFARI_REST", "SAFARI_SECRET", "HIDEOUT_B1F", "HIDEOUT_B2F", "HIDEOUT_B3F", "HIDEOUT_B4F" }
   -- The number of a map in the save file. The first 35 places have 221 to 255; after that come 101 to 200,
   -- which no map of the game and no other mod of ours uses. Never renumber.
   local function numberOf(n) return n <= 35 and 220 + n or 65 + n end
@@ -206,7 +252,8 @@ return function(kit)
     mod.content.maps:register(name, { id = name, index = 1220 + number, generation = 2, group = base.group,
       map = numberOf(number), width = ground.width, height = ground.height, blocks = ground.blocks, tileset = set.tileset,
       tilesetId = set.tilesetId, borderBlock = place.border, environment = base.environment,
-      environmentId = base.environmentId, landmark = MARK[place.mark] or place.markOf and mod.content.maps:get(place.markOf).landmark, music = base.music,
+      environmentId = base.environmentId, landmark = MARK[place.mark] or place.markOf and mod.content.maps:get(place.markOf).landmark,
+      music = place.music and mod.content.maps:get(place.music).music or base.music,
       palette = (place.outside or place.mark == "SEAFOAM") and base.palette or "PALETTE_DAY", phoneService = place.outside == true,
       fishGroup = base.fishGroup, warps = place.warps, objects = {}, bgEvents = signs, coordEvents = {}, callbacks = {},
       sceneScripts = {}, connections = {} })
@@ -243,6 +290,10 @@ return function(kit)
     { "CIANWOOD_CITY", "CLIFF", 12, 13, "LAIRS_CLIFF_CAVE", 1, { { 6, 6, 0x72, 0x73 } } },
     { "PLAYERS_NEIGHBORS_HOUSE", "LYRAS_ROOM", 6, 2, "LAIRS_LYRAS_ROOM", 1, { { 3, 1, 0x0f, 0x25 } } },
     { "UNION_CAVE_1F", "DIG", 15, 27, "LAIRS_FOSSIL_DIG", 1, { { 7, 13, 0x02, 0x1b } } },
+    -- from 1.4. The stairs of SILPH CO. were always there; the GAME CORNER only gets a place to come back to.
+    { "PEWTER_CITY", "MUSEUM", 12, 7, "LAIRS_PEWTER_MUSEUM_1F", 1, { { 6, 3, 0x7d, 0x3a } } },
+    { "SILPH_CO_1F", "UP", 13, 0, "LAIRS_SILPH_2F", 1, {} },
+    { "CELADON_GAME_CORNER", "LIFT", 9, 1, "LAIRS_HIDEOUT_B1F", 1, {} },
   }
   local SIGNS = { { "CINNABAR_ISLAND", 7, 3, "Left: what's left of the POKéMON MANSION. Right: the VOLCANO.\fEnter at your own risk! BLAINE" } }
 

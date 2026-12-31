@@ -68,13 +68,13 @@ return function(kit)
   -- DR.CORA's corner of the RESEARCH CENTER at the RUINS OF ALPH. In 1.2 she had
   -- a lab of her own in VIOLET CITY; its map stays, so that a save made in it loads.
   ----------------------------------------------------------------
-  local function revive(vm, one)
+  local function revive(vm, one, who)
     local save = mod.game.save
     if #(save.party or {}) >= 6 then
-      say(vm, "DR.CORA: Oh, but your party is full. It will want to walk beside you when it wakes up! Make room and come back.")
+      say(vm, who .. ": Oh, but your party is full. It will want to walk beside you when it wakes up! Make room and come back.")
       return false
     end
-    say(vm, "DR.CORA: Stand back, please. And don't touch the big lever!")
+    say(vm, who .. ": Stand back, please. And don't touch the big lever!")
     S.dark(vm)
     S.sfx("Sfx_Boot_Pc")
     wait(vm, 60)
@@ -87,8 +87,23 @@ return function(kit)
     wait(vm, 30)
     S.sfx("Sfx_CaughtMon")
     say(vm, "The " .. one.name .. " is breathing!\f{PLAYER} received " .. S.name(one.species) .. "!")
-    say(vm, "DR.CORA: Look at it! The last time one of these opened its eyes, there were no people to see it.\fBe good to it. The world is new to it.")
+    say(vm, who .. ": Look at it! The last time one of these opened its eyes, there were no people to see it.\fBe good to it. The world is new to it.")
     return true
+  end
+  -- Offers the machine for every fossil you carry. True if you had one, nil if the party was full.
+  function kit.wakeFossils(vm, who)
+    local any = false
+    for _, one in ipairs(FOSSILS) do
+      if held(one) then
+        any = true
+        if ask(vm, who .. ": Is that... " .. (one.key == "AMBER" and "OLD AMBER" or "a " .. one.name) .. "! May I put it in the machine?") then
+          if not revive(vm, one, who) then return nil end
+        else
+          say(vm, who .. ": I understand. It is pretty. But it would be prettier alive!")
+        end
+      end
+    end
+    return any
   end
   local CENTER = "RUINS_OF_ALPH_RESEARCH_CENTER"
   S.actor { id = "DR_CORA", map = CENTER, x = 0, y = 2, sprite = "TEACHER", palette = "RED", stance = "right",
@@ -101,17 +116,8 @@ return function(kit)
           .. "\fMy diggers found three kinds in the dig under UNION CAVE, south of here on ROUTE 32. The ladder is on the first floor, on the way to the south exit."
           .. "\fI can't leave the machine alone. If you bring me a fossil, what wakes up is yours!")
       end
-      local any
-      for _, one in ipairs(FOSSILS) do
-        if held(one) then
-          any = true
-          if ask(vm, "DR.CORA: Is that... " .. (one.key == "AMBER" and "OLD AMBER" or "a " .. one.name) .. "! May I put it in the machine?") then
-            if not revive(vm, one) then return end
-          else
-            say(vm, "DR.CORA: I understand. It is pretty. But it would be prettier alive!")
-          end
-        end
-      end
+      local any = kit.wakeFossils(vm, "DR.CORA")
+      if any == nil then return end
       if not any then
         say(vm, "DR.CORA: Spirals, round shells and golden stones. They all lie in the dig under UNION CAVE, on ROUTE 32."
           .. "\fThe rock gives up a new one every time, so come back as often as you like!")

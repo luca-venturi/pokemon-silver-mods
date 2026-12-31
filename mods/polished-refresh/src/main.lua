@@ -9,6 +9,7 @@
 --   legends.lua  the scenes of the legendary story
 --   fossils.lua  the dig under UNION CAVE, DR.CORA in the RUINS OF ALPH, two traders in CIANWOOD
 --   islands.lua  all of SHAMOUTI ISLAND, VALENCIA ISLAND and NAVEL ROCK
+--   cities.lua   the MUSEUM of PEWTER, SILPH CO. upstairs, the SAFARI ZONE, the hideout under CELADON
 --   notes.lua    the hints you have been given, for a notepad
 --   stage.lua    what a scene needs: people, words, battles
 --   road.lua     what a map needs: trainers, items, signs and their scripts
@@ -294,6 +295,7 @@ return function(mod)
   kit.Stage.on = true
   local fossils = part("fossils.lua")(kit)
   local islands = part("islands.lua")(kit)
+  local cities = part("cities.lua")(kit)
   part("notes.lua")(kit)
   function kit.sync()
     places.sync(mod.game and mod.game.world, recall("story_rainbowWing") or kit.isMet("HO_OH"))
@@ -424,6 +426,7 @@ return function(mod)
       rockets.build(game.data)
       fossils.build(game.data)
       islands.build(game.data)
+      cities.build(game.data)
       if kit.neighbours then kit.neighbours(game.data) end
       kit.Road.build(game.data)
       if legendsOn then kit.shrine(game.data) end

@@ -111,6 +111,16 @@ return function(kit)
     elseif get("sailedNAVEL") and not get("metLeaf") then
       note("navel", "NAVEL ROCK", "ELDER of SHAMOUTI: Whatever waits at the top of NAVEL ROCK has waited long.")
     end
+    if get("heardWarden") and not get("wardenBeaten") then
+      note("warden", "SAFARI ZONE", get("metWarden") and "The WARDEN of the SAFARI ZONE waits for a battle in his house in the western thicket."
+        or "OFFICER at the SAFARI ZONE: The WARDEN has a house in the western thicket that is not on the map.")
+    end
+    if (get("heardHideout") or get("liftFound")) and kit.leadersBeaten() < 3 then
+      local left = {}
+      for _, one in ipairs(kit.LEADERS) do if not get("beat" .. one.id) then left[#left + 1] = one.id end end
+      note("hideout", "CELADON CELLAR", get("liftFound") and "Three trainers train on the lowest floor under the GAME CORNER of CELADON CITY. Not beaten yet: " .. join(left) .. "."
+        or "Owner of the GAME CORNER: Three trainers rent the old cellar in CELADON CITY. The way down is behind the poster on the back wall.")
+    end
     if not kit.johtoOn then return end
     if get("lyraHello") and not get("lyraFirst") and not kit.flag(mod.game.world, "EVENT_GOT_MYSTERY_EGG_FROM_MR_POKEMON") then
       note("elm", "PROF.ELM", "LYRA in NEW BARK TOWN: PROF.ELM wants to see us both. The lab is the big house.")

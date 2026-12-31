@@ -1,7 +1,8 @@
 # Polished Refresh
 
 New places and new stories for **Pokémon Silver** in Gen1Recomp, after the ROM hack Polished Crystal:
-Lyra, the four Rocket Executives, Yellow Forest, fossils, the islands of the ferry and the legendaries. Version 1.3.0.
+Lyra, the four Rocket Executives, Yellow Forest, fossils, the islands of the ferry, the Safari Zone, the old
+Rocket Hideout and the legendaries. Version 1.4.0.
 
 **Credit.** The stories, meaning who appears, where, when and in what order, come from
 [Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. The dialogue,
@@ -72,6 +73,8 @@ Amber Aerodactyl, each at level 15. The fossils lie in the **dig under Union Cav
 floor, on the way to the south exit. Each rock gives a new fossil whenever you don't carry its kind, so all three
 can be had in every save. The fossils are remembered by the mod and are not shown in the bag.
 
+From 1.4 **Dr. Flint** does the same on the first floor of the Pewter Museum of Science, with her second machine.
+
 In 1.2 she had a Fossil Lab of her own in Violet City. That house is gone. A save made inside it wakes up in the
 same spot of the Research Center, and fossils in hand stay in hand.
 
@@ -100,6 +103,27 @@ the town, across water you surf on, lie Fire Island, Ice Island and Lightning Is
 
 The stamp card, the three treasures and the Tide Chart are remembered by the mod and are not shown in the bag.
 If you lose a battle after a visit to the Pokémon Center of Shamouti, you wake up in front of it.
+
+## The cities of Kanto
+
+Four places Kanto lost between the first games and Silver are open again. Polished Crystal has all four; what is
+said and done in them here is our own.
+
+- **Pewter Museum of Science.** The big house in the north of Pewter City has a door. Fossils and Dr. Flint are on
+  the first floor. Upstairs a scientist gives you a Moon Stone.
+- **Silph Co.** in Saffron City. The guard has stepped away from the stairs and still gives the Up-Grade. The
+  second floor has offices. On the third floor are the company shop (Ultra Ball, Max Potion, Full Restore, Max
+  Repel, Escape Rope, Up-Grade), a tester who gives a Scope Lens, and the owner of the Game Corner with a rumor.
+- **Safari Zone.** The gate in the north of Fuchsia City is open. There is no fee, no step limit and no Safari
+  Game: you walk in and catch with your own Balls. Four areas lie side by side like routes, with wild Pokémon
+  at levels 38 to 44, ponds to surf on, seven trainers and a Rest House where you rest for free. The Warden's
+  house is hidden in the western area. He battles you (levels 48 to 50), gives a King's Rock the first time and
+  battles again whenever you like.
+- **The cellar under the Game Corner** of Celadon City. Read the poster on the back wall, the left one of the
+  two, and press the switch behind it. Four floors down, past six trainers at levels 54 to 57, train Candela,
+  Spark and Blanche (levels 62 to 65). Each gives a gift the first time, Charcoal, Magnet and NeverMeltIce, and
+  battles again whenever you like. In Polished Crystal they are there only in the evening and at night and give
+  lures; here they are always there.
 
 ## Viridian Forest, the volcano and the mansion
 
@@ -148,6 +172,7 @@ treasures and the Tide Chart are remembered by the mod and are not shown in the 
 | `src/people.lua` | new faces, drawn by `tools/people.py` |
 | `src/fossils.lua` | the dig, Dr. Cora and the two traders |
 | `src/islands.lua` | Shamouti Island's town, beaches, tunnel and isles, Valencia Island, Navel Rock |
+| `src/cities.lua` | Pewter Museum, Silph Co. upstairs, the Safari Zone, the cellar under the Game Corner |
 | `src/notes.lua` | the hints for a notepad |
 | `src/road.lua` | map helpers: trainers, items, signs and their scripts |
 | `src/places.lua` | the legendaries' maps, doors in Silver's maps, changed gifts, wild lists |
@@ -163,10 +188,10 @@ Never renumber or rename these, because saves hold them:
 
 - Event flags 1960 to 1998 (forest, volcano, lab; some only in saves of 1.0), 1940 (always set; hides Silver's own
   Lugia, Ho-Oh and a sage), 1941 to 1951 (mansion), 2000 to 2023 (Routes 47 and 48, Yellow Forest), 2024 to 2028 (dig)
-  and 2100 to 2129 (islands). Flags from 2048 on are kept by Gen1Recomp's own save and left out of a cartridge save.
+  2100 to 2129 (islands) and 2130 to 2159 (cities of Kanto). Flags from 2048 on are kept by Gen1Recomp's own save and left out of a cartridge save.
 - In-game trades 40 and 41 (`save.tradeFlags`).
-- Landmarks 120 to 139, map numbers 201 to 206, 221 to 255 and 101 to 115 (the next new map gets 116; 207 to 219
-  stay free), map ids, trainer classes 201 to 204, trainer numbers from 201 and 221.
+- Landmarks 120 to 140, map numbers 201 to 206, 221 to 255 and 101 to 129 (the next new map gets 130; 207 to 219
+  stay free), map ids, trainer classes 201 to 208, trainer numbers from 201 and 221.
 - The first twelve columns of `LAIRS_SHAMOUTI_ISLAND`: they are the island of 1.0, and saves stand on them.
 - Save data under `polished_refresh`: `story_*` and `roams_<SPECIES>`. The first time it meets a save it copies the
   same keys from `silver_legends_10` and sets `carried`.
