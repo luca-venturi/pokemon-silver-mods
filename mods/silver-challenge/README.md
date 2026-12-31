@@ -1,6 +1,6 @@
 # Silver Challenge
 
-For when Pokémon Silver gets too easy: stronger trainers, rematches and New Game Plus. Version 1.2.0.
+For when Pokémon Silver gets too easy: stronger trainers, rematches and New Game Plus. Version 1.2.1.
 
 **Download:** [silver-challenge.zip](../../dist/silver-challenge.zip). Do not unpack it. Import it as
 a mod for Silver and start the game again.
@@ -84,7 +84,8 @@ own. **Your old file is not changed.**
 - **Sapphire Look** 1.2 to 2.1 runs the rematches itself, and this mod's stay asleep beside it. From 2.2 on they are
   done here. Progress is the same either way.
 - **Polished Refresh:** its stories start again in a new run. Its trainers follow the difficulty like all others; Routes
-  47 and 48 and Yellow Forest count as early Johto until you have beaten the League.
+  47 and 48 and Yellow Forest count as early Johto until you have beaten the League, and
+  Goldenrod Harbor, Magnet Tunnel and Cherrygrove Bay always do.
 - **Silver 251:** use 1.0.1 or later with New Game Plus, or a Snorlax or Sudowoodo that got away does not come back in a
   new run with a kept Pokédex.
 - **Silver Comfort:** its SAVE FILES list switches between the runs. Without such a list, the title menu has OTHER FILE.

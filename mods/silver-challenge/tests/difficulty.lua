@@ -46,6 +46,17 @@ return function(game)
     print("near Cianwood", ex.raise(28, "early", false, "hard"), ex.raise(60, "late", false, "hard"))
     save.hallOfFame = { count = 0, teams = {} }
   end
+  -- its other places in Johto are early at any time; whatever is not known lies in Kanto
+  do
+    local ex for _, h in pairs({ Runtime.loader, game.mods, game.modLoader }) do ex = ex or type(h) == "table" and h.exports and h.exports.silver_challenge end
+    for _, entered in ipairs({ false, true }) do
+      save.hallOfFame = { count = 0, teams = {} } if entered then require("src.core.gen2.HallOfFame").record(save).entered = true end
+      for at, place in pairs({ [130] = "kanto", [140] = "kanto", [141] = "early", [142] = "early", [143] = "early", [144] = "kanto" }) do
+        assert(ex.placeOf({ id = "X", def = { landmark = at } }) == place, at)
+      end
+    end
+    save.hallOfFame = { count = 0, teams = {} }
+  end
   -- a real battle
   world:setMap("ROUTE_25", 20, 8, "up") U.wait(20)
   local c = data.gen2Trainers.classes.COOLTRAINERM
