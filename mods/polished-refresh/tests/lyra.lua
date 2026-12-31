@@ -73,5 +73,14 @@ return function(game)
   day = 3 at("INDIGO_PLATEAU_POKECENTER_1F", 7, 12, "up") expect("wednesday off", not person("LYRA_LEAGUE"))
   at("LAIRS_LYRAS_ROOM", 6, 1, "down") expect("home", beside("LYRA_HOME")) talk("home") beside("LYRA_BIRD") talk("bird") at("PLAYERS_NEIGHBORS_HOUSE", 5, 5, "right") talk("dad3")
   local L = game.mods.exports and game.mods.exports.polished_refresh or {} L = L.lyra or {} print("export", L.class, L.member, L.starter and L.starter(), L.ready and L.ready(), data.trainers.classes.LYRA and data.trainers.classes.LYRA.index)
+  -- her portrait: four tones and two colours like the game's own trainers, and
+  -- a full colour picture of her own beside the Sapphire Look mod
+  local look = game.mods.exports and game.mods.exports.silver_sapphire_look
+  local path, full = require("src.ui.gen2.BattleState").trainerArt(data, "LYRA")
+  print("portrait", path, full, look and "beside Sapphire Look" or "plain")
+  if look then expect("LYRA comes in full colour beside Sapphire Look", full and tostring(path):find("lyra_battle_color.png", 1, true))
+  else expect("LYRA has the game's four tones", not full and tostring(path):find("lyra_battle.png", 1, true)) end
+  expect("LYRA has her two colours", data.gen2Palettes.trainers.LYRA and #data.gen2Palettes.trainers.LYRA == 2)
+  expect("the picture is there", pcall(require("src.render.Assets").image, path))
   finish()
 end

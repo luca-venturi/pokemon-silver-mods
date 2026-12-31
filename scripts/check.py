@@ -7,7 +7,7 @@ LOGO=bytes.fromhex('ceed6666cc0d000b03730083000c000d')      # in every Game Boy 
 GBA=bytes.fromhex('24ffae51699aa2213d84820a84e409ad')       # in every Game Boy Advance ROM
 MAIL=re.compile(rb'[\w.+-]+@[\w-]+\.[a-z]{2,}',re.I)
 # our own drawings outside src/sprites/, made by mods/polished-refresh/tools/people.py
-PICTURES={f'mods/polished-refresh/src/art/{n}.png' for n in ('lyra','lyra_battle','yellow','magnet','egg')}
+PICTURES={f'mods/polished-refresh/src/art/{n}.png' for n in ('lyra','lyra_battle','lyra_battle_color','yellow','magnet','egg')}
 bad=[]
 def look(name,data,inside=''):
     full=inside+name
