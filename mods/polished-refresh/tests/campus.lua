@@ -168,7 +168,7 @@ return function(game)
   at("LAIRS_UNI_CLASS_2", 3, 14, "down") step("down") step("down") U.wait(60) expect("and back into the hall", w.map.id == "LAIRS_UNI_1F" and w.player.cellX == 9)
   at("LAIRS_UNI_2F", 21, 1, "up") step("up") U.wait(60) expect("the pool", w.map.id == "LAIRS_UNI_POOL") shot("pool")
   at("LAIRS_UNI_1F", 21, 13, "up") step("up") U.wait(60) expect("the library", w.map.id == "LAIRS_UNI_LIBRARY_1F") shot("library")
-  at("LAIRS_UNI_LIBRARY_1F", 7, 1, "up") step("up") U.wait(60) expect("the library upstairs", w.map.id == "LAIRS_UNI_LIBRARY_2F") shot("library2")
+  at("LAIRS_UNI_LIBRARY_1F", 10, 1, "up") step("up") U.wait(60) expect("the library upstairs", w.map.id == "LAIRS_UNI_LIBRARY_2F") shot("library2")
 
   -- the PRINCIPAL and the four
   face("LAIRS_UNI_PRINCIPAL", 2, 2) talk("principal") expect("a RARE CANDY for the walk round", has("RARE_CANDY") == 1 and st("uniCandy")) shot("principal")
@@ -214,7 +214,7 @@ return function(game)
 
   -- gifts, the cook and the nurse
   for _, one in ipairs({ { "LAIRS_UNI_2F", 2, 3, "FRESH_WATER" }, { "LAIRS_UNI_CLASS_4", 4, 9, "X_SPECIAL" }, { "LAIRS_UNI_LOUNGE", 1, 3, "ELIXER" },
-    { "LAIRS_UNI_LIBRARY_1F", 9, 5, "QUICK_CLAW" }, { "LAIRS_UNI_CAFETERIA", 0, 6, "LEMONADE" }, { "LAIRS_UNI_WESTWOOD", 4, 3, "RAGECANDYBAR" } }) do
+    { "LAIRS_UNI_LIBRARY_1F", 11, 4, "QUICK_CLAW" }, { "LAIRS_UNI_CAFETERIA", 0, 6, "LEMONADE" }, { "LAIRS_UNI_WESTWOOD", 4, 3, "RAGECANDYBAR" } }) do
     local had = has(one[4])
     face(one[1], one[2], one[3]) talk("gift " .. one[4]) talk("gift again " .. one[4])
     expect(one[4] .. " is given once", has(one[4]) == had + 1)
@@ -229,7 +229,16 @@ return function(game)
   face("LAIRS_UNI_NURSE", 4, 2) talk("nurse") expect("the nurse heals", save.party[1].hp == save.party[1].maxHp and save.party[1].status == nil and save.party[1].moves[1].pp > 1) shot("nurse")
   weak = false
   -- something to read
-  at("LAIRS_UNI_LIBRARY_1F", 2, 4, "up") talk("book") expect("books can be read", texts["book"])
+  at("LAIRS_UNI_LIBRARY_1F", 6, 4, "up") talk("book") expect("books can be read", texts["book"])
+  -- a save made in the 1.7.0 library, on a cell that is now a shelf
+  at("LAIRS_UNI_LIBRARY_1F", 6, 3, "down") U.wait(120) run("moved")
+  expect("a save inside a new shelf is put beside the door", w.map.id == "LAIRS_UNI_LIBRARY_1F" and w.player.cellX == 4 and w.player.cellY == 10)
+  at("LAIRS_UNI_LIBRARY_2F", 2, 9, "down") U.wait(120) run("moved2")
+  expect("and upstairs beside the stairs", w.map.id == "LAIRS_UNI_LIBRARY_2F" and w.player.cellX == 10 and w.player.cellY == 1)
+  at("LAIRS_UNI_LIBRARY_2F", 6, 7, "down") U.wait(60)
+  expect("a save on free floor stays", w.player.cellX == 6 and w.player.cellY == 7)
+  at("LAIRS_UNI_LIBRARY_1F", 4, 11, "down") U.wait(40)
+  expect("the door mat is no shelf", w.map.id ~= "LAIRS_UNI_LIBRARY_1F" or (w.player.cellX == 4 and w.player.cellY == 11))
   at("LAIRS_UNI_1F", 14, 1, "up") talk("plate") expect("door plates can be read", texts["plate"])
   finish()
 end

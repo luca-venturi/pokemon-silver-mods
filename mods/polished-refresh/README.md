@@ -3,7 +3,7 @@
 New places and new stories for **Pokémon Silver** in Gen1Recomp, after the ROM hack Polished Crystal:
 Lyra, the four Rocket Executives, Yellow Forest, fossils, the islands of the ferry, the Safari Zone, the old
 Rocket Hideout, Goldenrod Harbor, Magnet Tunnel, Cherrygrove Bay, Snowtop Mountain, the Sinjoh Ruins, the
-Embedded Tower, Celadon University, the Battle Tower, the Battle Factory and the legendaries. Version 1.7.0.
+Embedded Tower, Celadon University, the Battle Tower, the Battle Factory and the legendaries. Version 1.7.1.
 
 **Credit.** The stories, meaning who appears, where, when and in what order, come from
 [Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. The dialogue,

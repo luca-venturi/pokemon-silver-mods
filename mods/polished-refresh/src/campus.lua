@@ -122,21 +122,40 @@ return function(kit)
     person(0, 9, "SPRITE_POKEFAN_F", "right", "GREEN", talk("And here is another: in VERMILION you can battle with POKéMON that are not even yours. They lend them out like books.")),
   }
   PLACES.UNI_LIBRARY_1F = {
-    person(6, 3, "SPRITE_LASS", "left", "GREEN", talk("Shelf one: KANTO. Shelf two: JOHTO. Shelf three is somebody's lunch.")),
-    person(12, 7, "SPRITE_GENTLEMAN", "left", "BROWN", talk("I have read at this table since before the GYM next door had a roof.")),
-    person(9, 5, "SPRITE_COOLTRAINER_M", "down", "PURPLE", gift("uniClaw", "QUICK_CLAW",
+    person(4, 5, "SPRITE_LASS", "left", "GREEN", talk("Shelf one: KANTO. Shelf two: JOHTO. Shelf three is somebody's lunch.")),
+    person(1, 8, "SPRITE_GENTLEMAN", "right", "BROWN", talk("I have read at this table since before the GYM next door had a roof.")),
+    person(11, 4, "SPRITE_COOLTRAINER_M", "down", "PURPLE", gift("uniClaw", "QUICK_CLAW",
       "I read that the first move wins one battle in five. So I bought two of these.\fThen I read the page again. It said one battle in fifty. Take the spare.",
       "Always read the page twice.")),
-    person(2, 10, "SPRITE_TEACHER", "right", "BLUE", talk("Quiet, please. And no POKéMON on the tables. The last SNORLAX is still here somewhere.")),
-    person(9, 9, "SPRITE_GAMEBOY_KID", "down", "BLUE", talk("I am reading. It is a book about a game. That counts.")),
+    person(7, 10, "SPRITE_TEACHER", "left", "BLUE", talk("Quiet, please. And no POKéMON on the tables. The last SNORLAX is still here somewhere.")),
+    person(12, 9, "SPRITE_GAMEBOY_KID", "up", "BLUE", talk("I am reading. It is a book about a game. That counts.")),
   }
   PLACES.UNI_LIBRARY_2F = {
-    person(3, 4, "SPRITE_LASS", "right", "RED", talk("Upstairs are the old books. Some are so old that MEW is in them as a rumour.")),
-    person(11, 5, "SPRITE_TWIN", "left", "BLUE", talk("I am looking for a book with pictures. There are none. I have looked for two days.")),
-    person(2, 8, "SPRITE_SUPER_NERD", "up", "BROWN", talk("This desk has a note carved in it: THE THIRD LEGENDARY BIRD SLEEPS IN A VOLCANO.\fSomebody carved under it: WHICH ONE?")),
-    person(8, 10, "SPRITE_COOLTRAINER_F", "right", "GREEN", talk("A book up here says that an EGG once came out of nothing, on a stage in the snow.\fThe next page is torn out. Of course it is.")),
-    person(11, 9, "SPRITE_YOUNGSTER", "left", "RED", talk("I hide here from the swimming teacher.")),
+    person(10, 2, "SPRITE_LASS", "down", "RED", talk("Upstairs are the old books. Some are so old that MEW is in them as a rumour.")),
+    person(12, 8, "SPRITE_TWIN", "left", "BLUE", talk("I am looking for a book with pictures. There are none. I have looked for two days.")),
+    person(8, 5, "SPRITE_SUPER_NERD", "left", "BROWN", talk("This desk has a note carved in it: THE THIRD LEGENDARY BIRD SLEEPS IN A VOLCANO.\fSomebody carved under it: WHICH ONE?")),
+    person(3, 6, "SPRITE_COOLTRAINER_F", "up", "GREEN", talk("A book up here says that an EGG once came out of nothing, on a stage in the snow.\fThe next page is torn out. Of course it is.")),
+    person(13, 10, "SPRITE_YOUNGSTER", "left", "RED", talk("I hide here from the swimming teacher.")),
   }
+  -- 1.7.1 moved the library's shelves. Whoever saved in the 1.7.0 library and
+  -- now stands in a shelf, a table or a reader is put beside the way in.
+  for map, cell in pairs({ LAIRS_UNI_LIBRARY_1F = { 4, 10, "up" }, LAIRS_UNI_LIBRARY_2F = { 10, 1, "down" } }) do
+    S.trigger(map, function(x, y)
+      local w = world()
+      local stuck = w.map:cellCollision(x, y) ~= 0
+      for _, warp in ipairs(w.map.def.warps or {}) do if warp.x == x and warp.y == y then stuck = false end end
+      for _, object in ipairs(w.map.def.objects or {}) do if object.x == x and object.y == y then stuck = true end end
+      if not stuck then return end
+      return S.play(function(vm)
+        S.dark(vm)
+        kit.warp(map, cell[1], cell[2], cell[3])
+        S.wait(vm, 20)
+        S.light(vm)
+        say(vm, "The library has moved its shelves.")
+      end)
+    end)
+  end
+
   R.acts.uniPrincipal = function(vm)
     if not get("uniCandy") then
       say(vm, "PRINCIPAL: A visitor! Sit. No, do not sit, there is only my chair.\fThis university teaches one thing: to think before the battle and not after it. Here, something sweet for the walk round.")
@@ -291,13 +310,13 @@ return function(kit)
     { "UNI_CLASS_2", 4, 0, "ICE is weak to FIRE, FIGHTING, ROCK and STEEL.\fICE resists only ICE.\fHomework: love it anyway." },
     { "UNI_CLASS_3", 4, 0, "Who is faster moves first.\fParalysis: a quarter of the SPEED.\fQUICK ATTACK does not care." },
     { "UNI_CLASS_4", 4, 0, "A burn halves ATTACK and hurts every turn.\fPoison only hurts.\fSleep does neither and wins more battles than both." },
-    { "UNI_LIBRARY_1F", 2, 3, "POKéMON OF KANTO, in 151 small books. Number 151 is a blank book with a ribbon in it." },
-    { "UNI_LIBRARY_1F", 4, 3, "POKéMON OF JOHTO, numbers 152 to 251. The last one has leaves pressed between its pages." },
-    { "UNI_LIBRARY_1F", 2, 7, "TIMETABLES OF THE MAGNET TRAIN, bound in leather. Every train in it is on time." },
-    { "UNI_LIBRARY_1F", 12, 3, "A HISTORY OF THE BATTLE TOWER. Chapter one: Seven in a row. Chapter two: Then seven more." },
-    { "UNI_LIBRARY_2F", 2, 3, "TALES FROM THE ORANGE ISLANDS. Somebody has drawn three birds on the cover, and a fourth, bigger, under the sea." },
-    { "UNI_LIBRARY_2F", 10, 3, "ON FOSSILS. A note falls out: Ask at the museum in PEWTER or at the RUINS OF ALPH." },
-    { "UNI_LIBRARY_2F", 10, 7, "THE RENTAL QUESTION: can a trainer win with POKéMON met five minutes ago? VERMILION says yes." },
+    { "UNI_LIBRARY_1F", 6, 3, "POKéMON OF KANTO, in 151 small books. Number 151 is a blank book with a ribbon in it." },
+    { "UNI_LIBRARY_1F", 8, 3, "POKéMON OF JOHTO, numbers 152 to 251. The last one has leaves pressed between its pages." },
+    { "UNI_LIBRARY_1F", 7, 7, "TIMETABLES OF THE MAGNET TRAIN, bound in leather. Every train in it is on time." },
+    { "UNI_LIBRARY_1F", 12, 7, "A HISTORY OF THE BATTLE TOWER. Chapter one: Seven in a row. Chapter two: Then seven more." },
+    { "UNI_LIBRARY_2F", 1, 5, "TALES FROM THE ORANGE ISLANDS. Somebody has drawn three birds on the cover, and a fourth, bigger, under the sea." },
+    { "UNI_LIBRARY_2F", 13, 5, "ON FOSSILS. A note falls out: Ask at the museum in PEWTER or at the RUINS OF ALPH." },
+    { "UNI_LIBRARY_2F", 4, 9, "THE RENTAL QUESTION: can a trainer win with POKéMON met five minutes ago? VERMILION says yes." },
     { "UNI_TEST", 2, 1, "A bowl. In it a MAGIKARP breathes a small blue flame at you, then looks embarrassed." },
     { "UNI_WESTWOOD", 4, 1, "Five shelves of POKéDEX drafts. Each WESTWOOD crossed out the one before." },
     { "UNI_WILLOW", 2, 1, "Boxes of letters from trainers. Most begin: I caught too many." },
