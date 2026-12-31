@@ -148,6 +148,29 @@ return function(kit)
     if get("metAldo") and not get("sailedBay") then
       note("aldo", "GOLDENROD HARBOR", "ALDO at GOLDENROD HARBOR sails to CHERRYGROVE BAY, where the berries grow, whenever somebody asks.")
     end
+    if get("heardFour") and kit.campusFour() < 4 then
+      local F, where = kit.CAMPUS_FLAGS, {}
+      for _, one in ipairs({ { "COREY", "the CAFETERIA" }, { "RAYMOND", "CLASSROOM 4" }, { "NEESHA", "the LOUNGE" }, { "FERGUS", "the POOL" } }) do
+        if not kit.eventSet(F[one[1]]) then where[#where + 1] = one[2] end
+      end
+      note("uniFour", "UNIVERSITY", "PRINCIPAL in CELADON: Beat my four best students and I will have something for you. Still unbeaten: in " .. join(where) .. ".")
+    elseif get("heardFour") and not get("uniPrize") then
+      note("uniFour", "UNIVERSITY", "All four best students of CELADON UNIVERSITY are beaten. The PRINCIPAL has something for you.")
+    end
+    if get("heardTest") and not get("uniKarp") then
+      note("uniTest", "HYPER TEST", get("testPassed") and "You passed the HYPER TEST. WESTWOOD's MAGIKARP needs a free place in the party."
+        or "WESTWOOD at CELADON UNIVERSITY: Five right answers in my HYPER TEST earn a MAGIKARP that knows DRAGON RAGE. Try as often as you like.")
+    end
+    for _, one in ipairs({ { "tower", "BATTLE TOWER", "PALMER, the TOWER TYCOON", "BATTLE TOWER behind ROUTE 40" },
+      { "factory", "BATTLE FACTORY", "THORTON, the FACTORY HEAD", "BATTLE FACTORY in VERMILION" } }) do
+      local key = one[1]
+      if get(key .. "Boss") and not get(key .. "Prize") then
+        note(key, one[2], "You beat " .. one[3] .. ". His prize waits with the attendant in the " .. one[4] .. ".")
+      elseif (get(key .. "Told") or get(key .. "Tried")) and not get(key .. "Boss") then
+        note(key, one[2], "Seven wins in a row in the " .. one[4] .. " earn 3 BP. Win three runs without a break and " .. one[3]
+          .. ", comes for the last battle. Runs so far: " .. (tonumber(get(key .. "Runs")) or 0) .. ".")
+      end
+    end
     if not kit.johtoOn then return end
     if get("lyraHello") and not get("lyraFirst") and not kit.flag(mod.game.world, "EVENT_GOT_MYSTERY_EGG_FROM_MR_POKEMON") then
       note("elm", "PROF.ELM", "LYRA in NEW BARK TOWN: PROF.ELM wants to see us both. The lab is the big house.")

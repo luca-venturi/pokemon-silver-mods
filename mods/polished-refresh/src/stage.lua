@@ -52,6 +52,15 @@ return function(kit)
     return coroutine.yield({ kind = "yesorno" }) == true
   end
   function S.wait(vm, frames) vm:waitFrames(frames) end
+  -- A list to pick from, after the words that ask. Returns the number of the line, or 0 for B. Seven lines fit.
+  function S.choose(vm, text, items)
+    local width = 0
+    for _, item in ipairs(items) do width = math.max(width, #item) end
+    vm:showRaw(text)
+    local choice = coroutine.yield({ kind = "menu", style = "vertical",
+      header = { left = 0, top = 0, right = math.min(19, width + 3), bottom = #items * 2 + 2, dataFlags = 0x80, items = items, cursor = 1 } })
+    return tonumber(choice) or 0
+  end
   function S.shake(vm, frames) world():earthquake(0x40, frames) vm:waitFrames(frames + 2) end
   function S.flash(vm, count)
     for _ = 1, count do
@@ -244,6 +253,31 @@ return function(kit)
     world():healParty()
     return outcome == "win"
   end
+
+  -- A battle by the rules of the game's own tower mode: no prize money, no
+  -- experience, nothing from the bag, and losing costs nothing. `party` are the
+  -- POKéMON that fight for you, which need not be your own; `foe` is
+  -- { class =, name =, party = { Mon, ... }, lost = what they say beaten, won = what they say winning }.
+  function S.match(vm, foe, party)
+    local class = assert(mod.content.trainers:get(foe.class), foe.class)
+    kit.fixedParty = foe.party
+    local outcome = require("src.script.gen2.Specials").block(vm, function(done)
+      local started = world():startBattle({ battleTower = true, party = party, trainer = {
+        class = class.index, classId = foe.class, className = class.name, memberId = "LAIRS_MATCH",
+        name = class.name .. " " .. foe.name, trainerName = foe.name, party = foe.party,
+        attributes = class.attributes, baseMoney = class.baseMoney, items = {},
+        winText = foe.lost and kit.wrap(foe.lost) or nil, lossText = foe.won and kit.wrap(foe.won) or nil } }, done)
+      if not started then done("lose") end
+    end)
+    kit.fixedParty = nil
+    settle(vm)
+    return outcome == "win"
+  end
+  -- Nobody else's rules reach into a team that S.match brought along.
+  mod.hooks:wrap("trainer.party", function(nextFn, class, member, party)
+    if kit.fixedParty then return kit.fixedParty end
+    return nextFn(class, member, party)
+  end, 100000)
 
   -- Hands over an ordinary item. False when the bag is full.
   function S.give(vm, id, count)

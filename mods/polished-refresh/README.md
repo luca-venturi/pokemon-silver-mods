@@ -3,7 +3,7 @@
 New places and new stories for **Pokémon Silver** in Gen1Recomp, after the ROM hack Polished Crystal:
 Lyra, the four Rocket Executives, Yellow Forest, fossils, the islands of the ferry, the Safari Zone, the old
 Rocket Hideout, Goldenrod Harbor, Magnet Tunnel, Cherrygrove Bay, Snowtop Mountain, the Sinjoh Ruins, the
-Embedded Tower and the legendaries. Version 1.6.0.
+Embedded Tower, Celadon University, the Battle Tower, the Battle Factory and the legendaries. Version 1.7.0.
 
 **Credit.** The stories, meaning who appears, where, when and in what order, come from
 [Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. The dialogue,
@@ -190,6 +190,54 @@ sandstorm outside battles, no Fairy moves and none of those three items, so here
 knows Metronome, and the gifts are a Black Belt, a TwistedSpoon and a Metal Coat. Both teams are our own and stay
 within the 251. The move tutor is left out, and the goggles are not an item in the bag: the mod remembers them.
 
+## Celadon University, the Battle Tower and the Battle Factory
+
+The last three places of Polished Crystal that were missing, in its sizes. The rooms, the people, the teams and
+what is said are our own. None of the three asks for a badge or the League.
+
+- **Celadon University.** The house left of Celadon Gym has a door now. Behind it are sixteen rooms: a hall with
+  four classrooms, a lounge, a library on two floors and the principal's office, and upstairs a cafeteria, a pool,
+  the Hyper Test room, the offices of Prof. Willow and Prof. Westwood and a nurse who heals your Pokémon. The
+  principal gives a Rare Candy and tells of his four best students: Corey in the cafeteria (Arcanine, Exeggutor,
+  Starmie), Raymond in classroom 4 (Electabuzz, Rhydon, Scizor), Neesha in the lounge (Ninetales, Vaporeon,
+  Gengar) and Fergus in the pool (Golduck, Lapras, Kingdra), all at levels 50 to 52. Beat all four and he gives
+  BrightPowder. In classroom 1 a man called Imakuni sings instead of teaching, battles (Psyduck, Slowpoke,
+  Farfetch'd, Mr. Mime, levels 45 and 46) and gives a Bitter Berry. Prof. Westwood's Hyper Test is five statements
+  to answer with yes or no, as often as you like. All five right earn a level 10 Magikarp that knows Splash and
+  Dragon Rage; it waits if the party is full. Students give a Fresh Water, a Lemonade, an X Special, an Elixer, a
+  Quick Claw and a RageCandyBar, the cook sells one box of Leftovers for ¥9800, and bookshelves, blackboards and
+  door plates can be read.
+- **The Battle Tower.** A gatehouse stands on Route 40 where the beach begins, west of Olivine City, and behind it
+  the tower: a lobby with a desk and two prize clerks, a lounge upstairs, and a lift to a hallway of five doors.
+  Behind each door an attendant runs seven battles in a row. You name three of your Pokémon. In the room
+  everybody is at level 50, yours and theirs, and afterwards yours are exactly as they went in: nothing they hold
+  is used up, and there is no experience, no prize money and nothing from the bag. Between battles your three are
+  made fit again. A loss or stopping early ends the run and nothing else. The trainers come from a list of twenty
+  with three Pokémon each out of 78 fully grown kinds, all with four moves and something to hold; they are raised
+  better with every battle and every run you win in a row.
+- **The Battle Factory.** The house in the north of Vermilion City has a door now: a lobby with a desk and the same
+  two clerks, a hallway of machines, and a battle floor. There you fight with borrowed Pokémon at level 50. Six are
+  offered, you see what each holds and knows and take three, and after every win you may take one of the loser's
+  in place of one of yours. Your own party waits untouched, and the Pokédex counts nothing you borrow.
+- **Battle Points.** Seven wins in a row earn 3 BP in either house. On every third run won without a break the
+  last trainer is the head of the house: Tower Tycoon Palmer (Dragonite, Snorlax, Tyranitar) or Factory Head
+  Thorton (Scizor, Porygon2, Starmie). Beating him earns 6 BP, and the first time a Lucky Egg from Palmer and a
+  Master Ball from Thorton. The clerks trade 1 BP for an HP Up, Protein, Iron, Carbos or Calcium, 2 for a PP Up,
+  3 for a Rare Candy, Quick Claw or Focus Band, 4 for a Scope Lens or King's Rock and 6 for Leftovers. Silver
+  Challenge's difficulty does not change the teams of the two houses.
+
+In Polished Crystal the university is entered from Celadon City too, its four best students stand in the same four
+rooms, and whoever beats all four gets a Choice Band from the last of them. Its principal gives a Rare Candy, its
+Imakuni a Persim Berry, its Hyper Test can be taken once a day and its Magikarp holds an Eviolite and has a form of
+its own. Its cook asks ¥4000 for the Leftovers, and Blanche, Spark and Candela teach in three of the classrooms by
+day. Its Battle Tower stands behind a gatehouse on Route 40 as here, and its Battle Factory in Vermilion City. Both
+set every Pokémon to level 50, run seven battles with three Pokémon, pay in BP at shops in the lobby, and send the
+Tower Tycoon or the Factory Head as the last trainer of every third run. Silver has no Choice Band, Persim Berry or
+Eviolite and no forms, so here the principal gives BrightPowder and Imakuni a Bitter Berry. Blanche, Spark and
+Candela are in the cellar under the Game Corner in this mod, so ordinary teachers hold the classes. Which trainers
+and Pokémon Polished Crystal's two houses hold, what its shops sell and for how much was not looked up; the lists
+here are our own.
+
 ## Viridian Forest, the volcano and the mansion
 
 Viridian Forest is back between Viridian and Pewter. With the Volcano Badge the cliff on Cinnabar Island is open:
@@ -215,7 +263,8 @@ In the mod's options, both work after a restart:
 - **Silver Challenge**: New Game Plus starts all stories again, and Lyra takes part in its rematches. Versions up to 1.2.0
   take the coast of Johto for Kanto and raise its trainers by about 25 levels on HARD, and versions up to 1.2.1 do the
   same with the Rugged Road and Snowtop Mountain. Use 1.2.2 or newer. On HARD it raises Cynthia to about 71 to 74 and
-  Steven to about 65 to 67.
+  Steven to about 65 to 67. The students of Celadon University count as Kanto trainers and are raised like them; the
+  teams of the Battle Tower and the Battle Factory are left as they are.
 - **Silver Comfort** 1.2 or newer: its notepad keeps the hints of this mod until they are done.
 - **Sapphire Look 1.9 or newer**. Sapphire Look 1.8 already contains the Rocket story, so
   this mod does not start beside it.
@@ -243,6 +292,8 @@ treasures and the Tide Chart are remembered by the mod and are not shown in the 
 | `src/cities.lua` | Pewter Museum, Silph Co. upstairs, the Safari Zone, the cellar under the Game Corner |
 | `src/coast.lua` | Goldenrod Harbor, Magnet Tunnel, Cherrygrove Bay |
 | `src/peaks.lua` | the Rugged Road, Snowtop Mountain, the Sinjoh Ruins, the Embedded Tower |
+| `src/campus.lua` | Celadon University |
+| `src/arena.lua` | the Battle Tower and the Battle Factory: the pool of Pokémon, the runs, Battle Points |
 | `src/notes.lua` | the hints for a notepad |
 | `src/road.lua` | map helpers: trainers, items, signs and their scripts |
 | `src/places.lua` | the legendaries' maps, doors in Silver's maps, changed gifts, wild lists |
@@ -258,11 +309,11 @@ Never renumber or rename these, because saves hold them:
 
 - Event flags 1960 to 1998 (forest, volcano, lab; some only in saves of 1.0), 1940 (always set; hides Silver's own
   Lugia, Ho-Oh and a sage), 1941 to 1951 (mansion), 2000 to 2023 (Routes 47 and 48, Yellow Forest), 2024 to 2028 (dig)
-  2100 to 2129 (islands), 2130 to 2159 (cities of Kanto), 2160 to 2189 (coast of Johto) and 2190 to 2219 (Rugged Road,
-  Snowtop Mountain, Sinjoh Ruins). Flags from 2048 on are kept by Gen1Recomp's own save and left out of a cartridge save.
+  2100 to 2129 (islands), 2130 to 2159 (cities of Kanto), 2160 to 2189 (coast of Johto), 2190 to 2219 (Rugged Road,
+  Snowtop Mountain, Sinjoh Ruins) and 2220 to 2249 (Celadon University; 2220 to 2223 used). Flags from 2048 on are kept by Gen1Recomp's own save and left out of a cartridge save.
 - In-game trades 40, 41 and 42 (`save.tradeFlags`).
-- Landmarks 120 to 146 (141 to 146 are in Johto), map numbers 201 to 206, 221 to 255 and 101 to 147 (the next new
-  map gets 148; 207 to 219 stay free), map ids, trainer classes 201 to 211, trainer numbers from 201 and 221.
+- Landmarks 120 to 147 (141 to 147 are in Johto), map numbers 201 to 206, 221 to 255 and 101 to 173 (the next new
+  map gets 174; 207 to 219 stay free), map ids, trainer classes 201 to 214, trainer numbers from 201 and 221.
 - The first twelve columns of `LAIRS_SHAMOUTI_ISLAND`: they are the island of 1.0, and saves stand on them.
 - Save data under `polished_refresh`: `story_*` and `roams_<SPECIES>`. The first time it meets a save it copies the
   same keys from `silver_legends_10` and sets `carried`.
@@ -270,7 +321,8 @@ Never renumber or rename these, because saves hold them:
 For other mods: `mod.find("polished_refresh").exports.roamer(mapId)` returns the legendary roaming a map and its share
 (0.05), or nil. `exports.notes()` lists the open hints as `{ id, title, text, group }`, and `exports.lyra` has her sprite,
 class, member, `starter()` and `ready()` for rematches, and `exports.fossils()` returns the species that only fossils give,
-for Silver 251. Read both while the game runs. The hooks `encounter.roll` and `encounter.table` have priority 10000.
+for Silver 251. `exports.arena()` returns the pool of the Battle Tower and the Battle Factory (`pool`, `palmer`, `thorton`:
+rows of species, held item and moves; `who`: the trainers; `goods`: what the clerks sell). Read them while the game runs. The hooks `encounter.roll` and `encounter.table` have priority 10000.
 
 Tests are in `tests/`; the first line of each says what it needs. Traps:
 
@@ -290,3 +342,9 @@ Tests are in `tests/`; the first line of each says what it needs. Traps:
 - In the `port` tileset the brick walkway counts as a ladder: a warp on it takes the player away.
 - A neighbour in `north/south/east/west` of `src/places.lua` may be one of Silver's own maps; its side is added at
   `game.ready`.
+- `S.match` in `src/stage.lua` starts a battle in the game's own tower mode (`battleTower = true`), with any party
+  for the player. While it runs, a `trainer.party` hook of priority 100000 hands back the team unchanged, so no other
+  mod's hook is asked. The battles of `tests/arena.lua` are real; the test tips them (theirs at 1 HP, yours quick).
+- Entering an indoor map with the Pokémon Center's tileset makes the map outside the place to wake up after a lost
+  battle. The Battle Tower's lobby uses that tileset, so it is `like` a gatehouse instead.
+- A list from `S.choose` holds seven lines at most.

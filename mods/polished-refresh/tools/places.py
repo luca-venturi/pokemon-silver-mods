@@ -830,6 +830,128 @@ raw('LAIRS_EMBEDDED_TOWER','tower','''
 08 09 09 09 09 09 0a
 08 09 09 09 09 09 0a
 05 05 22 26 21 05 05''')
+# 1.7: Celadon University (mansion tileset: 03 carpet, 04 wall, 17 wall with a door in its top-right cell,
+# 06 stairs in the top-right cell, 0e exit mat, 2b bookshelves, 10 table, 08 white wall, 11/12/18 furniture).
+raw('LAIRS_UNI_1F','mansion','''
+00 00 00 00 00 00 04 17 04 00 00 00 00 00 00
+00 00 00 00 00 00 03 03 03 00 00 00 00 00 00
+04 17 04 04 17 04 03 03 03 04 17 04 04 17 04
+03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+03 03 10 03 03 03 03 03 03 03 03 03 10 03 03
+03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+04 17 04 04 03 03 03 03 03 03 17 04 06 2b 04
+03 03 03 03 03 03 03 03 03 03 03 03 03 03 03
+03 03 10 03 03 03 03 03 03 03 03 03 10 03 03
+03 03 03 03 03 03 03 0e 03 03 03 03 03 03 03''')
+raw('LAIRS_UNI_2F','mansion','''
+04 04 04 17 04 04 17 04 04 04 17 04 04
+03 03 03 03 03 03 03 03 03 03 03 03 03
+03 03 03 03 03 03 03 03 03 03 03 03 03
+03 03 03 03 03 03 03 03 03 03 03 03 03
+04 17 04 17 04 03 03 03 04 17 04 06 04
+03 03 03 03 03 03 03 03 03 03 03 03 03
+03 03 03 03 03 03 10 03 03 03 03 03 03''')
+raw('LAIRS_UNI_LIBRARY_1F','mansion','''
+04 04 04 06 04 04 04
+2b 2b 2b 03 03 2b 2b
+03 03 03 03 03 03 03
+2b 2b 2b 03 03 10 03
+03 03 03 03 03 03 03
+03 03 03 0e 03 03 03''')
+raw('LAIRS_UNI_LIBRARY_2F','mansion','''
+04 04 04 06 04 04 04
+2b 2b 2b 03 2b 2b 2b
+03 03 03 03 03 03 03
+10 03 10 03 2b 2b 2b
+03 03 03 03 03 03 03
+10 03 10 03 03 03 03''')
+raw('LAIRS_UNI_PRINCIPAL','mansion','''
+18 08 11
+03 03 03
+03 03 03
+03 0e 03''')
+raw('LAIRS_UNI_WESTWOOD','mansion','''
+11 08 2b
+03 03 03
+03 0e 03''')
+raw('LAIRS_UNI_WILLOW','mansion','''
+08 2b 12
+03 03 03
+03 0e 03''')
+raw('LAIRS_UNI_NURSE','mansion','''
+08 08 11 08
+03 03 03 03
+03 0e 03 03''')
+raw('LAIRS_UNI_LOUNGE','mansion','''
+08 08 08 11
+03 03 03 03
+03 10 10 03
+03 03 03 03
+03 10 03 2b
+03 03 0e 03''')
+raw('LAIRS_UNI_CAFETERIA','mansion','''
+08 08 08 08 08 08 08 08
+03 10 03 10 10 03 10 03
+03 03 03 03 03 03 03 03
+03 10 03 10 03 03 0e 03''')
+raw('LAIRS_UNI_TEST','mansion','''
+08 12 2b 2b
+03 03 03 03
+10 03 03 10
+03 03 03 03
+10 03 03 10
+03 0e 03 03''')
+# Battle Tower. Outside in the johto tileset; inside in the pokecenter tileset: 04 floor, 13 wall, 0a/15 wall
+# with a door in the top-right cell, 30 counter, 10/12 stairs in the bottom-left cell, 11+27 exit mat.
+sea('LAIRS_TOWER_OUTSIDE','''
+TTTT[08][09]TTTT
+TTTT[7e][7f]TTTT
+TT,,[7e][7f],,TT
+T,,,[7e][7f],,,T
+T,..[1a][11]..,T
+T,....[47].,T
+T,......,T
+T,,....,,T
+TT,....,TT
+TT,,..,,TT
+TTT,..,TTT
+TTTT..TTTT
+TTTT[0c][0d]TTTT''')
+raw('LAIRS_TOWER_1F','pokecenter','''
+13 13 13 13 13 0a 13 13 13 13 13
+04 04 04 04 04 04 04 04 04 04 04
+04 04 04 04 04 04 04 04 04 04 04
+10 04 04 04 30 30 30 04 30 30 04
+04 04 04 04 04 04 04 04 04 04 04
+04 04 2d 04 04 04 04 04 2d 04 04
+04 04 04 04 04 04 04 04 04 04 04
+04 04 04 04 11 27 04 04 04 04 04''')
+raw('LAIRS_TOWER_2F','pokecenter','''
+13 13 08 13 13 13 13 13 08 13 13
+12 04 04 04 04 04 04 04 04 04 04
+04 04 2d 04 04 2e 2f 04 04 2d 04
+04 04 04 04 04 04 04 04 04 04 04
+04 04 2d 04 04 04 04 04 2d 04 04''')
+raw('LAIRS_TOWER_HALLWAY','pokecenter','''
+13 13 0a 0a 0a 15 0a 0a 13 13 13
+04 04 04 04 04 04 04 04 04 04 04''')
+# Battle Factory in the facility tileset: 07 floor, 01 wall, 1d stairs in the top-right cell, 31 counter,
+# 0c exit mat, 02 machines, 0d/0e plants.
+raw('LAIRS_FACTORY_1F','facility','''
+01 01 01 01 01 01 1d 01 01 01 01 01 01
+07 07 07 07 07 07 07 07 07 07 07 07 07
+0d 07 07 07 07 31 31 31 07 31 31 07 0e
+07 07 07 07 07 07 07 07 07 07 07 07 07
+07 07 07 07 07 07 07 07 07 07 07 07 07
+07 07 07 07 07 07 0c 07 07 07 07 07 07''')
+raw('LAIRS_FACTORY_HALLWAY','facility','''
+01 01 1d 01 01
+02 07 07 07 02
+07 07 07 07 07
+02 07 07 07 02
+07 07 07 07 07
+02 07 07 07 02
+07 07 0c 07 07''')
 P.update(land.MAPS)
 FREE={'FLOOR','WATER','LADDER','WARP_CARPET_DOWN','DOOR','CAVE','STAIRCASE','ICE','TALL_GRASS'}
 def grid(n):

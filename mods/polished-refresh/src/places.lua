@@ -18,10 +18,12 @@ return function(kit)
     -- from 1.5
     GOLDENROD_HARBOR = 141, MAGNET_TUNNEL = 142, CHERRYGROVE_BAY = 143,
     -- from 1.6
-    RUGGED_ROAD = 144, SNOWTOP = 145, SINJOH = 146 }
+    RUGGED_ROAD = 144, SNOWTOP = 145, SINJOH = 146,
+    -- from 1.7
+    BATTLE_TOWER = 147 }
   -- Which of the new landmarks lie in JOHTO; every other one is on the KANTO side.
   kit.johtoMarks = { [127] = true, [128] = true, [129] = true, [141] = true, [142] = true, [143] = true,
-    [144] = true, [145] = true, [146] = true }
+    [144] = true, [145] = true, [146] = true, [147] = true }
   local NEW_MARKS = { CERULEAN_CAVE = { "CERULEAN\nCAVE", 96, 48 }, VOLCANO = { "VOLCANO\nDEPTHS", 52, 132 },
     MANSION = { "POKéMON\nMANSION", 52, 132 }, SHAMOUTI = { "SHAMOUTI\nISLAND", 100, 140 },
     FARAWAY = { "FARAWAY\nISLAND", 140, 140 }, ROUTE_47 = { "ROUTE 47", 20, 112 }, ROUTE_48 = { "ROUTE 48", 20, 108 },
@@ -34,12 +36,13 @@ return function(kit)
     SAFARI = { "SAFARI ZONE", 92, 108 },
     GOLDENROD_HARBOR = { "GOLDENROD\nHARBOR", 44, 92 }, MAGNET_TUNNEL = { "MAGNET\nTUNNEL", 68, 92 },
     CHERRYGROVE_BAY = { "CHERRYGROVE\nBAY", 92, 104 },
-    RUGGED_ROAD = { "RUGGED ROAD", 36, 40 }, SNOWTOP = { "SNOWTOP\nMOUNTAIN", 36, 32 }, SINJOH = { "SINJOH RUINS", 60, 28 } }
+    RUGGED_ROAD = { "RUGGED ROAD", 36, 40 }, SNOWTOP = { "SNOWTOP\nMOUNTAIN", 36, 32 }, SINJOH = { "SINJOH RUINS", 60, 28 },
+    BATTLE_TOWER = { "BATTLE TOWER", 28, 56 } }
   local BESIDE = { CERULEAN_CAVE = "CERULEAN_CITY", VOLCANO = "CINNABAR_ISLAND", MANSION = "CINNABAR_ISLAND",
     SHAMOUTI = "VERMILION_CITY", FARAWAY = "VERMILION_CITY",
     ROUTE_47 = "CIANWOOD_CITY", ROUTE_48 = "CIANWOOD_CITY", YELLOW_FOREST = "CIANWOOD_CITY", SAFARI = "FUCHSIA_CITY",
     GOLDENROD_HARBOR = "GOLDENROD_CITY", MAGNET_TUNNEL = "GOLDENROD_CITY", CHERRYGROVE_BAY = "CHERRYGROVE_CITY",
-    RUGGED_ROAD = "OLIVINE_CITY", SNOWTOP = "OLIVINE_CITY", SINJOH = "VIOLET_CITY" }
+    RUGGED_ROAD = "OLIVINE_CITY", SNOWTOP = "OLIVINE_CITY", SINJOH = "VIOLET_CITY", BATTLE_TOWER = "OLIVINE_CITY" }
   for id in pairs(NEW_MARKS) do BESIDE[id] = BESIDE[id] or "VERMILION_CITY" end
   for id, m in pairs(NEW_MARKS) do
     kit.marks[MARK[id]] = BESIDE[id]
@@ -254,6 +257,68 @@ return function(kit)
       warps = { warp(6, 19, "LAIRS_SINJOH_RUINS", 1), warp(7, 19, "LAIRS_SINJOH_RUINS", 1) } },
     EMBEDDED_TOWER = { like = "TIN_TOWER_1F", mark = "ROUTE_47", border = 1,
       warps = { warp(6, 23, "LAIRS_ROUTE_47", 3), warp(7, 23, "LAIRS_ROUTE_47", 3) } },
+    -- from 1.7: CELADON UNIVERSITY, the BATTLE TOWER behind ROUTE 40 and the BATTLE FACTORY in VERMILION CITY
+    UNI_1F = { like = "CELADON_MANSION_1F", markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(14, 19, "CELADON_CITY", "UNI"), warp(15, 19, "CELADON_CITY", "UNI"), warp(25, 12, "LAIRS_UNI_2F", 1),
+        warp(21, 12, "LAIRS_UNI_LIBRARY_1F", 1), warp(15, 0, "LAIRS_UNI_PRINCIPAL", 1), warp(3, 4, "LAIRS_UNI_CLASS_1", 1),
+        warp(9, 4, "LAIRS_UNI_CLASS_2", 1), warp(21, 4, "LAIRS_UNI_CLASS_3", 1), warp(27, 4, "LAIRS_UNI_CLASS_4", 1),
+        warp(3, 12, "LAIRS_UNI_LOUNGE", 1) } },
+    UNI_2F = { like = "CELADON_MANSION_1F", markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(23, 8, "LAIRS_UNI_1F", 3), warp(7, 0, "LAIRS_UNI_CAFETERIA", 1), warp(3, 8, "LAIRS_UNI_WILLOW", 1),
+        warp(13, 0, "LAIRS_UNI_TEST", 1), warp(19, 8, "LAIRS_UNI_WESTWOOD", 1), warp(21, 0, "LAIRS_UNI_POOL", 1),
+        warp(7, 8, "LAIRS_UNI_NURSE", 1) } },
+    UNI_LIBRARY_1F = { like = "CELADON_MANSION_1F", markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(6, 11, "LAIRS_UNI_1F", 4), warp(7, 11, "LAIRS_UNI_1F", 4), warp(7, 0, "LAIRS_UNI_LIBRARY_2F", 1) } },
+    UNI_LIBRARY_2F = { like = "CELADON_MANSION_1F", markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(7, 0, "LAIRS_UNI_LIBRARY_1F", 3) } },
+    UNI_PRINCIPAL = { like = "CELADON_MANSION_1F", markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(2, 7, "LAIRS_UNI_1F", 5), warp(3, 7, "LAIRS_UNI_1F", 5) } },
+    UNI_WESTWOOD = { like = "CELADON_MANSION_1F", markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(2, 5, "LAIRS_UNI_2F", 5), warp(3, 5, "LAIRS_UNI_2F", 5) } },
+    UNI_WILLOW = { like = "CELADON_MANSION_1F", markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(2, 5, "LAIRS_UNI_2F", 3), warp(3, 5, "LAIRS_UNI_2F", 3) } },
+    UNI_NURSE = { like = "CELADON_MANSION_1F", markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(2, 5, "LAIRS_UNI_2F", 7), warp(3, 5, "LAIRS_UNI_2F", 7) } },
+    UNI_LOUNGE = { like = "CELADON_MANSION_1F", markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(4, 11, "LAIRS_UNI_1F", 10), warp(5, 11, "LAIRS_UNI_1F", 10) } },
+    UNI_CAFETERIA = { like = "CELADON_MANSION_1F", markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(12, 7, "LAIRS_UNI_2F", 2), warp(13, 7, "LAIRS_UNI_2F", 2) } },
+    UNI_TEST = { like = "CELADON_MANSION_1F", markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(2, 11, "LAIRS_UNI_2F", 4), warp(3, 11, "LAIRS_UNI_2F", 4) } },
+    UNI_POOL = { like = "CERULEAN_GYM", own = true, markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(4, 15, "LAIRS_UNI_2F", 6), warp(5, 15, "LAIRS_UNI_2F", 6) } },
+    UNI_CLASS_1 = { like = "EARLS_POKEMON_ACADEMY", own = true, markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(3, 15, "LAIRS_UNI_1F", 6), warp(4, 15, "LAIRS_UNI_1F", 6) } },
+    UNI_CLASS_2 = { like = "EARLS_POKEMON_ACADEMY", own = true, markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(3, 15, "LAIRS_UNI_1F", 7), warp(4, 15, "LAIRS_UNI_1F", 7) } },
+    UNI_CLASS_3 = { like = "EARLS_POKEMON_ACADEMY", own = true, markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(3, 15, "LAIRS_UNI_1F", 8), warp(4, 15, "LAIRS_UNI_1F", 8) } },
+    UNI_CLASS_4 = { like = "EARLS_POKEMON_ACADEMY", own = true, markOf = "CELADON_CITY", border = 0, music = "CELADON_CITY",
+      warps = { warp(3, 15, "LAIRS_UNI_1F", 9), warp(4, 15, "LAIRS_UNI_1F", 9) } },
+    TOWER_GATE = { like = "ROUTE_29_ROUTE_46_GATE", own = true, mark = "BATTLE_TOWER", border = 0,
+      warps = { warp(4, 0, "LAIRS_TOWER_OUTSIDE", 2), warp(5, 0, "LAIRS_TOWER_OUTSIDE", 3),
+        warp(4, 7, "ROUTE_40", "TOWER"), warp(5, 7, "ROUTE_40", "TOWER") } },
+    TOWER_OUTSIDE = { like = "ROUTE_40", mark = "BATTLE_TOWER", border = 0x05, outside = true,
+      warps = { warp(9, 9, "LAIRS_TOWER_1F", 1), warp(9, 25, "LAIRS_TOWER_GATE", 1), warp(10, 25, "LAIRS_TOWER_GATE", 2) },
+      signs = { { 13, 11, "BATTLE TOWER\fSeven battles in a row, three POKéMON a side." } } },
+    TOWER_1F = { like = "ROUTE_29_ROUTE_46_GATE", set = "OLIVINE_POKECENTER_1F", mark = "BATTLE_TOWER", border = 0, music = "OLIVINE_LIGHTHOUSE_1F",
+      warps = { warp(9, 15, "LAIRS_TOWER_OUTSIDE", 1), warp(0, 7, "LAIRS_TOWER_2F", 1), warp(11, 0, "LAIRS_TOWER_ELEVATOR", 1),
+        warp(10, 15, "LAIRS_TOWER_OUTSIDE", 1) } },
+    TOWER_2F = { like = "ROUTE_29_ROUTE_46_GATE", set = "OLIVINE_POKECENTER_1F", mark = "BATTLE_TOWER", border = 0, music = "OLIVINE_LIGHTHOUSE_1F",
+      warps = { warp(0, 3, "LAIRS_TOWER_1F", 2) } },
+    TOWER_ELEVATOR = { like = "GOLDENROD_DEPT_STORE_ELEVATOR", own = true, mark = "BATTLE_TOWER", border = 0, music = "OLIVINE_LIGHTHOUSE_1F",
+      warps = { warp(1, 3, "LAIRS_TOWER_1F", 3), warp(2, 3, "LAIRS_TOWER_1F", 3) } },
+    TOWER_HALLWAY = { like = "ROUTE_29_ROUTE_46_GATE", set = "OLIVINE_POKECENTER_1F", mark = "BATTLE_TOWER", border = 0, music = "OLIVINE_LIGHTHOUSE_1F",
+      warps = { warp(11, 0, "LAIRS_TOWER_ELEVATOR", 1), warp(5, 0, "LAIRS_TOWER_ROOM", 1), warp(7, 0, "LAIRS_TOWER_ROOM", 1),
+        warp(9, 0, "LAIRS_TOWER_ROOM", 1), warp(13, 0, "LAIRS_TOWER_ROOM", 1), warp(15, 0, "LAIRS_TOWER_ROOM", 1) } },
+    TOWER_ROOM = { like = "COLOSSEUM", own = true, mark = "BATTLE_TOWER", border = 0, music = "OLIVINE_LIGHTHOUSE_1F",
+      warps = { warp(4, 7, "LAIRS_TOWER_HALLWAY", 4), warp(5, 7, "LAIRS_TOWER_HALLWAY", 4) } },
+    FACTORY_1F = { like = "TRAINER_HOUSE_B1F", markOf = "VERMILION_CITY", border = 0, music = "VERMILION_CITY",
+      warps = { warp(12, 11, "VERMILION_CITY", "FACTORY"), warp(13, 11, "VERMILION_CITY", "FACTORY"), warp(13, 0, "LAIRS_FACTORY_HALLWAY", 1) } },
+    FACTORY_HALLWAY = { like = "TRAINER_HOUSE_B1F", markOf = "VERMILION_CITY", border = 0, music = "VERMILION_CITY",
+      warps = { warp(4, 13, "LAIRS_FACTORY_1F", 3), warp(5, 13, "LAIRS_FACTORY_1F", 3), warp(5, 0, "LAIRS_FACTORY_ROOM", 1) } },
+    FACTORY_ROOM = { like = "TRAINER_HOUSE_B1F", own = true, markOf = "VERMILION_CITY", border = 0, music = "VERMILION_CITY",
+      warps = { warp(9, 4, "LAIRS_FACTORY_HALLWAY", 3) } },
     YELLOW_FOREST = { like = "ILEX_FOREST", mark = "YELLOW_FOREST", border = 5, warps = {
       warp(22, 35, "LAIRS_YELLOW_GATE", 1), warp(23, 35, "LAIRS_YELLOW_GATE", 2) },
       signs = { { 23, 31, "YELLOW FOREST\fHome of the PIKACHU. Please walk softly!" } } },
@@ -276,7 +341,12 @@ return function(kit)
     "HARBOR_GATE", "GOLDENROD_HARBOR", "MAGNET_WEST", "MAGNET_TUNNEL", "MAGNET_EAST", "CHERRYGROVE_BAY", "BAY_HOLLOW",
     -- from 1.6
     "RUGGED_GATE", "RUGGED_SOUTH", "RUGGED_NORTH", "SNOWTOP_INSIDE", "SNOWTOP_SUMMIT", "SNOWTOP_CENTER", "SINJOH_CHAMBER",
-    "SINJOH_RUINS", "SINJOH_HOUSE", "MYSTRI_STAGE", "EMBEDDED_TOWER" }
+    "SINJOH_RUINS", "SINJOH_HOUSE", "MYSTRI_STAGE", "EMBEDDED_TOWER",
+    -- from 1.7
+    "UNI_1F", "UNI_2F", "UNI_LIBRARY_1F", "UNI_LIBRARY_2F", "UNI_PRINCIPAL", "UNI_WESTWOOD", "UNI_WILLOW", "UNI_NURSE",
+    "UNI_LOUNGE", "UNI_CAFETERIA", "UNI_TEST", "UNI_POOL", "UNI_CLASS_1", "UNI_CLASS_2", "UNI_CLASS_3", "UNI_CLASS_4",
+    "TOWER_GATE", "TOWER_OUTSIDE", "TOWER_1F", "TOWER_2F", "TOWER_ELEVATOR", "TOWER_HALLWAY", "TOWER_ROOM",
+    "FACTORY_1F", "FACTORY_HALLWAY", "FACTORY_ROOM" }
   -- The number of a map in the save file. The first 35 places have 221 to 255; after that come 101 to 200,
   -- which no map of the game and no other mod of ours uses. Never renumber.
   local function numberOf(n) return n <= 35 and 220 + n or 65 + n end
@@ -368,6 +438,12 @@ return function(kit)
     { "ROUTE_39", "RUGGED", 13, 3, "LAIRS_RUGGED_GATE", 3,
       { { 6, 0, 0x05, 0x08 }, { 7, 0, 0x05, 0x09 }, { 6, 1, 0x05, 0x16 }, { 7, 1, 0x05, 0x1e } } },
     { "RUINS_OF_ALPH_OUTSIDE", "SINJOH", 12, 7, "LAIRS_SINJOH_CHAMBER", 1, { { 6, 3, 0x72, 0x73 } } },
+    -- from 1.7. A door in the house left of CELADON GYM, one in a house in the north of VERMILION CITY, and a
+    -- gatehouse against the cliff of ROUTE 40.
+    { "CELADON_CITY", "UNI", 3, 29, "LAIRS_UNI_1F", 1, { { 1, 14, 0x37, 0x7c } } },
+    { "VERMILION_CITY", "FACTORY", 19, 5, "LAIRS_FACTORY_1F", 1, { { 9, 2, 0x37, 0x7c } } },
+    { "ROUTE_40", "TOWER", 9, 5, "LAIRS_TOWER_GATE", 3,
+      { { 4, 1, 0x6f, 0x08 }, { 5, 1, 0x72, 0x09 }, { 4, 2, 0x6d, 0x16 }, { 5, 2, 0x0a, 0x1e } } },
   }
   local SIGNS = { { "CINNABAR_ISLAND", 7, 3, "Left: what's left of the POKéMON MANSION. Right: the VOLCANO.\fEnter at your own risk! BLAINE" } }
 
