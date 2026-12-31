@@ -116,6 +116,15 @@ return function(kit)
     b.said[hit.note.id] = { hit.line, b.count }
   end
 
+  -- Silver 251 can have Lapras in Union Cave every day.
+  local function daily(id)
+    local other = list.DAILY[id] and mod.find("silver_251")
+    local ask = other and other.exports and other.exports.daily
+    if type(ask) ~= "function" then return false end
+    local ok, yes = pcall(ask, id)
+    return ok and yes == true
+  end
+
   local function own(save, out)
     if type(save.comfortNotes) ~= "table" then return end
     local b, mine = book(save), {}
@@ -127,8 +136,10 @@ return function(kit)
           b.said[id] = nil
         end
       else
-        mine[#mine + 1] = { id = id, title = note.title, group = note.group,
-          text = note.lines[math.min(said[1], #note.lines)], order = said[2] }
+        local line = math.min(said[1], #note.lines)
+        local other = daily(id) and list.DAILY[id]
+        mine[#mine + 1] = { id = id, title = other and other[1] or note.title, group = note.group,
+          text = other and other[line + 1] or note.lines[line], order = said[2] }
       end
     end
     table.sort(mine, function(a, b2) return a.order > b2.order end)

@@ -1,6 +1,6 @@
 -- Notes from Polished Refresh and Silver Challenge in the notepad, a mod whose list
 -- is broken, and New Game Plus, which starts with an empty notepad.
--- Run with silver-comfort, polished-refresh and silver-challenge.
+-- Run with silver-comfort, polished-refresh and silver-challenge, and with silver-251 for its part.
 local U = require("tests.drivers.util")
 local Ser = require("src.core.SaveSerializer")
 local S = os.getenv("POKEPORT_SHOT_DIR")
@@ -38,6 +38,16 @@ return function(game)
   exports.polished_refresh.notes = function() error("broken") end check("a broken list does no harm", ids() == "", ids())
   exports.polished_refresh.notes = function() return "nonsense" end check("nor does nonsense", ids() == "", ids())
   exports.polished_refresh.notes = own
+
+  -- Silver 251, when it is in, has Lapras every day
+  local days = exports.silver_251 and exports.silver_251.daily
+  if days then
+    save.comfortNotes = { count = 1, said = { lapras = { 1, 1 } }, read = {} }
+    local n = open().notes[1] check("Lapras every day", days("lapras") and n.title == "ROARS IN A CAVE" and not n.text:find("Friday"), n.text) shot("3-lapras")
+    exports.silver_251.daily = function() return false end n = open().notes[1]
+    check("or on Fridays", n.title == "ROARS ON FRIDAY" and n.text:find("Friday") ~= nil) exports.silver_251.daily = days
+    save.comfortNotes = nil
+  end
 
   -- New Game Plus
   save.pokedex.caught.LAPRAS = true save.comfortNotes = { count = 1, said = { lapras = { 1, 1 } }, read = {} }

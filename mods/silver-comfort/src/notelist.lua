@@ -198,4 +198,10 @@ local LEGENDS = {
     { "EcruteakTinTowerEntranceWanderingSageText_GotRainbowWing", "A sage in ECRUTEAK: TIN TOWER shook. Its POKéMON must be back at the top." } },
 }
 
-return { STORY = STORY, RARE = RARE, LEGENDS = LEGENDS }
+-- Title and texts of a note while Silver 251 has made its weekday an every day.
+local DAILY = {
+  lapras = { "ROARS IN A CAVE", "LARRY in UNION CAVE: A POKéMON roars deep inside, any day you like.",
+    "EMMA in UNION CAVE: A strange roar comes from the lowest floor, where the water is." },
+}
+
+return { DAILY = DAILY, STORY = STORY, RARE = RARE, LEGENDS = LEGENDS }
