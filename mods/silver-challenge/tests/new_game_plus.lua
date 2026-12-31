@@ -27,6 +27,7 @@ return function(game)
   save.party[3] = Mon.new(data, "LUGIA", 70) save.party[3].item, save.party[3].otId = "NUGGET", save.player.id
   if OTHER then save.boxes[5] = { Mon.new(data, "GYARADOS", 40, { dvs = { attack = 9, defense = 9, speed = 9, special = 9 } }) } end
   save.boxes[3] = { Mon.new(data, "PIDGEY", 5) }
+  save.boxes[4] = { Mon.new(data, "ESPEON", 50, { nickname = "SUNNY", item = "TWISTEDSPOON" }), Mon.new(data, "PIKACHU", 40, { nickname = "PIKACHU" }) }
   save.boxNames[1] = "BEST"
   save.dayCare = { man = { mon = Mon.new(data, "DITTO", 30) }, lady = {} }
   save.inventory = { ULTRA_BALL = 40, HM_SURF = 1, BICYCLE = 1, TM_ICE_BEAM = 1, RARE_CANDY = 3 } save.pcItems = { MAX_REPEL = 5, RED_SCALE = 1 }
@@ -72,7 +73,12 @@ return function(game)
   for _, k in ipairs({ "inventory", "pcItems" }) do io.write(k, ": ") for id, n in pairs(s[k]) do io.write(id, "=", tostring(n), " ") end print() end
   io.write("caught: ") for id in pairs(s.pokedex.caught) do io.write(id, " ") end print()
   local come = names() for _, id in ipairs({ "ARTICUNO", "LUGIA", "GYARADOS@MAX" }) do assert(not come:find(id), id) end
-  assert((come:find("GYARADOS") ~= nil) == (OTHER ~= nil and not LATER), "ordinary Gyarados")
+  assert((come:find("5:MAGIKARP") ~= nil) == (OTHER ~= nil and not LATER), "ordinary Gyarados")
+  if not LATER then
+    assert(come:find("2:TOTODILE") and come:find("2:ABRA") and come:find("1:CHARMANDER") and come:find("4:EEVEE@TWISTEDSPOON") and come:find("4:PICHU"), "first stages")
+    for i = 1, 14 do for _, m in ipairs(s.boxes[i] or {}) do assert(m.level <= 8 and m.otId == s.player.id and m.otName == s.player.name and not m.traded, m.species) end end
+    assert(s.boxes[4][1].nickname == "SUNNY" and not s.boxes[4][2].nickname and s.pokedex.caught.PICHU and s.newGamePlus.kept.PICHU)
+  end
   if LATER then local w8 = {} for _, l in ipairs({ s.newGamePlus.waiting.party, unpack(s.newGamePlus.waiting.boxes) }) do for _, m in ipairs(l) do w8[#w8 + 1] = m.species end end w8 = table.concat(w8, " ") print("waiting", w8) assert(not w8:find("ARTICUNO") and not w8:find("LUGIA") and not w8:find("GYARADOS")) end
   assert(s.pcItems.LEFTOVERS == 1 and s.pcItems.NUGGET == 1 and s.pcItems.MAX_REPEL == 6, "held items")
   local listed = {} for _, id in ipairs(s.pcOrder) do listed[id] = true end assert(listed.LEFTOVERS and listed.NUGGET and listed.MAX_REPEL, "item PC order")
@@ -138,12 +144,13 @@ return function(game)
   -- obedience, then a third run out of the second
   do
     SaveData.setActiveSlot("silver", second) local x = Save.load(nil, data) game:continueGame(x) U.wait(30)
-    local m = x.boxes[1][1] assert(m.otId and m.otId ~= x.player.id, "ot")
+    local m = x.boxes[1][1] assert(m.otId and (m.otId ~= x.player.id) == (LATER ~= nil), "ot")
+    if not LATER then m = Mon.new(data, "FERALIGATR", 65) m.otId = x.player.id end -- grown up in this run
     local B = require("src.battle.gen2.Battle") local no = 0
     local fake = setmetatable({ player = m, enemy = m, save = x, emit = function() end, volatile = function() return {} end, useMove = function() end, confusionSelfHit = function() end, monName = function() return "X" end, romText = function() return "" end, moveDisabled = function() return false end, sideOf = function() return "player" end }, { __index = B })
     for _ = 1, 400 do if fake:checkObedience(m.moves[1].id) then no = no + 1 end end m.status = nil
     x.player.badges.RISING = true local all = 0 for _ = 1, 100 do if fake:checkObedience(m.moves[1].id) then all = all + 1 end end x.player.badges.RISING = nil
-    print("disobeys of 400", no, "with the 8th badge, of 100", all) assert(all == 0 and no > 250)
+    print("disobeys of 400", no, "with the 8th badge, of 100", all) assert(all == 0 and (LATER and no > 250 or not LATER and no == 0))
     x.party = { Mon.new(data, "CYNDAQUIL", 5), m } table.remove(x.boxes[1], 1)
     x.hallOfFame.count = 1 assert(game:writeSave()) local b2 = raw(second)
     game:showMainMenu() U.wait(20) pickRow("new_game_plus") tap("a", 20) for _ = 1, 9 do local t = top() if not t.rows[t.index].key then break end tap("down", 4) end tap("a") tap("a", 30)

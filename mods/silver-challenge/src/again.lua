@@ -7,6 +7,8 @@ return function(kit)
 
   local WAITING = "Your old POKéMON are waiting in BILL's PC!"
   local HELLO = {
+    young = "Your old POKéMON are in BILL's PC.\fThey are young again, and all of them listen to you.",
+    -- runs started with version 1.0
     pc = "Your old POKéMON are in BILL's PC.\fThe strong ones only listen to you once you have the BADGES.",
     later = "Your old POKéMON will come back when you beat the LEAGUE.",
   }
@@ -19,6 +21,10 @@ return function(kit)
   function World:stepBody(...)
     local save = mod.game and mod.game.save
     local run = save and save.newGamePlus
+    if type(run) == "table" and run.unsigned then
+      Carry.sign(save, require("src.core.gen2.Boxes"))
+      run.unsigned = nil
+    end
     if type(run) == "table" and (run.say or run.waiting) then
       if run.waiting and HallOfFame.hasEntered(save) then
         Carry.store(save, run.waiting, require("src.core.gen2.Boxes"))

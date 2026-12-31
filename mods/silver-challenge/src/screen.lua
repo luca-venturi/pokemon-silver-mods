@@ -6,13 +6,14 @@ return function(kit)
   local HallOfFame = require("src.core.gen2.HallOfFame")
   local Save = require("src.core.gen2.Save")
   local Mon = require("src.battle.gen2.Mon")
-  local lib = { isShiny = function(mon) return Mon.isShiny(mon.dvs) end, Boxes = require("src.core.gen2.Boxes"), Mail = require("src.core.gen2.Mail"),
+  local lib = { Mon = Mon, baseForm = require("src.core.gen2.Breeding").baseForm,
+    keptNickname = require("src.core.gen2.Evolution").keptNickname, isShiny = function(mon) return Mon.isShiny(mon.dvs) end, Boxes = require("src.core.gen2.Boxes"), Mail = require("src.core.gen2.Mail"),
     Bag = require("src.inventory.Bag") }
   local pending
 
   local ROWS = {
-    { key = "pokemon", label = "POKéMON", { "pc", "IN PC", "In BILL's PC, but", "not the legends." },
-      { "later", "LATER", "They come back when", "you beat the LEAGUE" }, { "none", "NONE", "Start without your", "old POKéMON." } },
+    { key = "pokemon", label = "POKéMON", { "young", "LV 8", "In the PC at LV 8,", "not the legends." },
+      { "later", "LATER", "At full strength", "after the LEAGUE." }, { "none", "NONE", "Start without your", "old POKéMON." } },
     { key = "money", label = "MONEY", { true, "KEEP", "Bring your money", "and coins." },
       { false, "NEW", "Start with the", "usual money." } },
     { key = "items", label = "ITEMS", { true, "KEEP", "All but KEY ITEMS", "and HMs." },

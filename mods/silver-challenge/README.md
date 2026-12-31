@@ -1,6 +1,6 @@
 # Silver Challenge
 
-For when Pokémon Silver gets too easy: stronger trainers, rematches and New Game Plus. Version 1.0.0.
+For when Pokémon Silver gets too easy: stronger trainers, rematches and New Game Plus. Version 1.1.0.
 
 **Download:** [silver-challenge.zip](../../dist/silver-challenge.zip). Do not unpack it. Import it as
 a mod for Silver and start the game again.
@@ -50,7 +50,7 @@ own. **Your old file is not changed.**
 
 | Line | Choices |
 | --- | --- |
-| POKéMON | IN PC: all but the legends wait in Bill's PC. LATER: they come when you beat the League again. NONE. |
+| POKéMON | LV 8: all but the legends wait in Bill's PC, young again. LATER: they come at full strength when you beat the League again. NONE. |
 | MONEY | KEEP (money, Mom's savings, coins) or NEW |
 | ITEMS | KEEP (items, balls, TMs) or NEW. Key items and HMs are always found again. |
 | POKéDEX | KEEP or NEW |
@@ -60,13 +60,19 @@ own. **Your old file is not changed.**
   Gyarados from the Lake of Rage. They stay in the old file, and their stories can be played again. The items they held
   come along, in the item storage of your PC.
 - **Pokédex:** kept as it was, with those set back to "seen". Gyarados stays "caught" if another one comes along.
-- **Obedience:** your old Pokémon count as somebody else's, as after a trade. Above level 10 they may ignore you, above 30
-  with the Hive Badge, 50 with the Fog Badge, 70 with the Storm Badge. With the Rising Badge they always obey.
+- **Young again (LV 8):** your old Pokémon start over at level 8 in the first stage of their family, so Pikachu becomes
+  Pichu and Espeon becomes Eevee. One below level 8 keeps its level. Nickname, gender, shininess, individual values, held
+  item and an Unown's letter stay. Moves are those the first stage knows at that level, and training and friendship start
+  over. They count as your own, so they always obey.
+- **At full strength (LATER):** these count as somebody else's, as after a trade. Without the right badge, strong ones may
+  ignore you.
 
 ### Good to know
 
 - The game does not note where a Pokémon was caught. The red Gyarados is known by its values, which are always the
   same. About one in eight other shiny Gyarados has the same values and stays behind too.
+- A run started with version 1.0 goes on as it was: its Pokémon keep their level and need the badges (level 10 without
+  one, 30 with the Hive Badge, 50 with the Fog Badge, 70 with the Storm Badge, any with the Rising Badge).
 - The Pokédex remembers Unown letters, so the scientist at the Ruins of Alph may turn up earlier in a new run.
 
 ## With other mods
@@ -97,6 +103,7 @@ Get them first by beating the League.
 | `tests/difficulty.lua` | every trainer team on every level, wild levels, the menu, save and reload |
 | `tests/rematches.lua` | a leader, then both rounds with rival, League and Red |
 | `tests/new_game_plus.lua` | a whole new run and a third one, save files, obedience |
+| `tests/young.lua` | all 240 that come along, one by one, and a run started with 1.0 |
 | `tests/switches.lua` | everything off, and choices taken over from earlier mods |
 
 `switches` expects choices that are already stored in the engine's options, under `modOptions`: every key of
@@ -111,6 +118,8 @@ The tests are drivers for the engine's `tools/run_driver.sh` and need your own c
   Renaming them loses progress.
 - `newGamePlus.kept[SPECIES]` is true for what the Pokédex brought along and this run has not caught yet. A mod that puts
   a one-time Pokémon back "until caught" has to look at it, or call `exports.caughtThisRun(save, species)`.
+- `newGamePlus.unsigned` is true until the young ones get the player's name, which is not known when the run begins.
+- `tests/young.lua` reads `src/carry.lua` itself: set `MOD_SRC` to the full path of `src/`.
 - Other exports: `levels`, `get(save)`, `set(save, id)` for the difficulty, `run(save)` for the number of the run, and
   `Rematch`. A mod that sets `exports.rematches = "silver_challenge"` tells this one that it leaves the rematches to it.
 - The title menu is wrapped at priority -3100, after file lists that replace the menu's `choose`.

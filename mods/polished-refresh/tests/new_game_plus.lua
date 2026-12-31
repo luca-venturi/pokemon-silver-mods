@@ -1,4 +1,4 @@
--- With New Game Plus 1.0: a new run starts the stories again.
+-- With New Game Plus 1.0 or Silver Challenge: a new run starts the stories again.
 local U = require("tests.drivers.util")
 local Mon = require("src.battle.gen2.Mon")
 local Save = require("src.core.gen2.Save")
@@ -97,12 +97,12 @@ return function(game)
   -- obedience, then a third run out of the second
   do
     SaveData.setActiveSlot("silver", second) local x = Save.load(nil, data) game:continueGame(x) U.wait(30)
-    local m = x.boxes[1][1] assert(m.otId and m.otId ~= x.player.id, "ot")
+    local m = x.boxes[1][1] assert(m.otId, "ot") local own = m.otId == x.player.id -- Silver Challenge 1.1: they are your own
     local B = require("src.battle.gen2.Battle") local no = 0
     local fake = setmetatable({ player = m, enemy = m, save = x, emit = function() end, volatile = function() return {} end, useMove = function() end, confusionSelfHit = function() end, monName = function() return "X" end, romText = function() return "" end, moveDisabled = function() return false end, sideOf = function() return "player" end }, { __index = B })
     for _ = 1, 400 do if fake:checkObedience(m.moves[1].id) then no = no + 1 end end m.status = nil
     x.player.badges.RISING = true local all = 0 for _ = 1, 100 do if fake:checkObedience(m.moves[1].id) then all = all + 1 end end x.player.badges.RISING = nil
-    print("disobeys of 400", no, "with the 8th badge, of 100", all) assert(all == 0 and no > 250)
+    print("disobeys of 400", no, "with the 8th badge, of 100", all) assert(all == 0 and (own and no == 0 or not own and no > 250))
     x.party = { Mon.new(data, "CYNDAQUIL", 5), m } table.remove(x.boxes[1], 1)
     x.hallOfFame.count = 1 assert(game:writeSave()) local b2 = raw(second)
     game:showMainMenu() U.wait(20) pickRow("new_game_plus") tap("a", 20) for _ = 1, 9 do local t = top() if not t.rows[t.index].key then break end tap("down", 4) end tap("a") tap("a", 30)

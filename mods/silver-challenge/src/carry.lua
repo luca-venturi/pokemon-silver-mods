@@ -90,6 +90,30 @@ local function everyone(old, data, lib)
   return parcel, left
 end
 
+-- Everybody starts over: the first stage of the family, level 8, that form's own
+-- moves, no training. Nickname, held item and the values it was born with (and
+-- with them gender, shininess and an Unown's letter) stay.
+local YOUNG = 8
+local function young(mon, data, lib)
+  if mon.isEgg then return mon end
+  local species, level = lib.baseForm(data, mon.species), math.min(YOUNG, tonumber(mon.level) or YOUNG)
+  if species == mon.species and level == mon.level then return mon end
+  return lib.Mon.new(data, species, level, { dvs = mon.dvs, item = mon.item, pokerus = mon.pokerus,
+    shiny = mon.shiny or nil, nickname = lib.keptNickname(data, mon) }) or mon
+end
+
+-- They belong to the new player, whose name is only known later (Carry.sign).
+local function adopt(mon, id)
+  mon.otId, mon.ot, mon.otName, mon.cartOt, mon.traded = id, nil, nil, nil, nil
+end
+function Carry.sign(save, Boxes)
+  for i = 0, Boxes.NUM_BOXES do
+    for _, mon in ipairs(i == 0 and save.party or i > 0 and Boxes.box(save, i) or {}) do
+      if mon.otId == save.player.id and not mon.ot then mon.ot, mon.otName = save.player.name, save.player.name end
+    end
+  end
+end
+
 -- Key items and HMs open the way through the story, so they are found again.
 function Carry.travels(id, data)
   local def = data.items and data.items[id]
@@ -114,12 +138,13 @@ local function items(new, old, data, bag, order, stacks)
   end
 end
 
--- picks: pokemon = "pc" | "later" | "none"; money, items, dex = true | false
+-- picks: pokemon = "young" | "later" | "none"; money, items, dex = true | false
 function Carry.apply(new, old, picks, data, lib)
   local before = type(old.newGamePlus) == "table" and old.newGamePlus or {}
   local run = { run = number(before.run) + 1 }
   new.newGamePlus = run
-  -- A new number makes the old mons outsiders: strong ones need the badges.
+  -- With a new number, mons that come back at full strength are outsiders: they
+  -- need the badges. The young ones are the player's own.
   if new.player.id == old.player.id then new.player.id = (new.player.id + 1) % 65536 end
 
   local parcel, left = everyone(old, data, lib)
@@ -127,11 +152,10 @@ function Carry.apply(new, old, picks, data, lib)
     new.boxNames = old.boxNames or new.boxNames
     new.sapphireWallpapers = old.sapphireWallpapers
     new.mail.box = lib.Mail.state(old).box
-    if picks.pokemon == "later" then run.waiting = parcel
-    else Carry.store(new, parcel, lib.Boxes) end
     run.say = picks.pokemon
     run.left = #left > 0 or nil
   end
+  if picks.pokemon == "later" then run.waiting = parcel end
   if picks.money then
     local saved = old.mom and old.mom.savedMoney
     new.player.money = math.max(new.player.money or 0,
@@ -186,6 +210,24 @@ function Carry.apply(new, old, picks, data, lib)
         new.modData[id] = { shinyDex = list }
       end
     end
+  end
+  -- Last, because the Pokedex looks at who they were.
+  if picks.pokemon == "young" then
+    for _, list in ipairs({ parcel.party, unpack(parcel.boxes) }) do
+      for i, mon in ipairs(list) do
+        mon = young(mon, data, lib)
+        adopt(mon, new.player.id)
+        list[i] = mon
+        if picks.dex and not mon.isEgg then
+          new.pokedex.seen[mon.species] = true
+          if not new.pokedex.caught[mon.species] then
+            new.pokedex.caught[mon.species], run.kept[mon.species] = true, true
+          end
+        end
+      end
+    end
+    run.unsigned = true
+    Carry.store(new, parcel, lib.Boxes)
   end
   return new
 end
