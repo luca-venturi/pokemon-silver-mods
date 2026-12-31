@@ -83,14 +83,33 @@ return function(kit)
         if not caught(one.species) or kept[one.species] then missing[#missing + 1] = S.name(one.species) end
       end
       if #have > 0 then
-        note("fossil", "FOSSIL LAB", "DR.CORA in VIOLET CITY can wake up what is in your " .. join(have) .. ".")
+        note("fossil", "DR.CORA", "DR.CORA in the RESEARCH CENTER of the RUINS OF ALPH can wake up what is in your " .. join(have) .. ".")
       elseif #missing > 0 then
-        note("fossil", "FOSSILS", "DR.CORA in VIOLET: Fossils lie in the dig under UNION CAVE. Not woken up yet: " .. join(missing) .. ".")
+        note("fossil", "FOSSILS", "DR.CORA at the RUINS OF ALPH: Fossils lie in the dig under UNION CAVE. Not woken up yet: " .. join(missing) .. ".")
       end
     end
     local trades = get("heardStudents") and kit.tradesLeft() or {}
     if #trades > 0 then
       note("students", "CIANWOOD TRADE", "Students of CHUCK in CIANWOOD CITY trade " .. join(trades) .. ".")
+    end
+    if get("stampCard") and not get("stampPrize") then
+      local beaches = kit.stampsLeft()
+      note("stamps", "STAMP CARD", #beaches > 0 and "GUIDE on SHAMOUTI ISLAND: Set foot on every beach for a prize. Still to visit: " .. join(beaches) .. "."
+        or "The STAMP CARD is full. The GUIDE in the TOURIST HOUSE of SHAMOUTI ISLAND has a prize for it.")
+    end
+    if (get("heardSong") or kit.orbs() > 0) and not get("songDone") then
+      local bowls = {}
+      for _, isle in ipairs(kit.ISLES) do if not get("orb" .. isle.key) then bowls[#bowls + 1] = isle.key:lower() end end
+      note("song", "SONG OF SHAMOUTI", #bowls == 0 and "You carry all three treasures. The shrine lies in the forest north of the town of SHAMOUTI."
+        or (get("heardSong") and "MARIS on WARM BEACH: " or "") .. "The three treasures of SHAMOUTI belong in the shrine in the forest. Still in a bowl on its island, south of the town: "
+          .. join(bowls) .. ".")
+    elseif get("heardIvy") and not get("songDone") then
+      note("song", "NAVEL ROCK", "PROF.IVY on VALENCIA: Every current bends around NAVEL ROCK. The way in is in a song of SHAMOUTI ISLAND.")
+    end
+    if get("tideChart") and not get("sailedNAVEL") then
+      note("navel", "TIDE CHART", "ELDER of SHAMOUTI: The ferry man can read the TIDE CHART. It shows the way to NAVEL ROCK.")
+    elseif get("sailedNAVEL") and not get("metLeaf") then
+      note("navel", "NAVEL ROCK", "ELDER of SHAMOUTI: Whatever waits at the top of NAVEL ROCK has waited long.")
     end
     if not kit.johtoOn then return end
     if get("lyraHello") and not get("lyraFirst") and not kit.flag(mod.game.world, "EVENT_GOT_MYSTERY_EGG_FROM_MR_POKEMON") then

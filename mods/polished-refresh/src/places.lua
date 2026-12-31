@@ -9,14 +9,25 @@ return function(kit)
   -- and keeps the cartridge's own LUGIA, HO-OH and stair sage out of the way.
   local AWAY = 1940
   local MARK = { SEAFOAM = 83, ROCK_TUNNEL = 65, CERULEAN_CAVE = 122, VOLCANO = 123, MANSION = 124, SHAMOUTI = 125,
-    FARAWAY = 126, VERMILION = 60, ROUTE_22 = 86, TOHJO = 92, CINNABAR = 84, NEW_BARK = 1, ROUTE_47 = 127, ROUTE_48 = 128, YELLOW_FOREST = 129 }
+    FARAWAY = 126, VERMILION = 60, ROUTE_22 = 86, TOHJO = 92, CINNABAR = 84, NEW_BARK = 1, ROUTE_47 = 127, ROUTE_48 = 128, YELLOW_FOREST = 129,
+    -- from 1.3
+    BEAUTIFUL_BEACH = 130, WARM_BEACH = 131, ROCKY_BEACH = 132, SHAMOUTI_COAST = 133, SHAMOUTI_TUNNEL = 134,
+    FIRE_ISLE = 135, ICE_ISLE = 136, LIGHTNING_ISLE = 137, VALENCIA = 138, NAVEL_ROCK = 139 }
+  -- Which of the new landmarks lie in JOHTO; every other one is on the KANTO side.
+  kit.johtoMarks = { [127] = true, [128] = true, [129] = true }
   local NEW_MARKS = { CERULEAN_CAVE = { "CERULEAN\nCAVE", 96, 48 }, VOLCANO = { "VOLCANO\nDEPTHS", 52, 132 },
     MANSION = { "POKéMON\nMANSION", 52, 132 }, SHAMOUTI = { "SHAMOUTI\nISLAND", 100, 140 },
     FARAWAY = { "FARAWAY\nISLAND", 140, 140 }, ROUTE_47 = { "ROUTE 47", 20, 112 }, ROUTE_48 = { "ROUTE 48", 20, 108 },
-    YELLOW_FOREST = { "YELLOW\nFOREST", 20, 104 } }
+    YELLOW_FOREST = { "YELLOW\nFOREST", 20, 104 },
+    BEAUTIFUL_BEACH = { "BEAUTIFUL\nBEACH", 108, 140 }, WARM_BEACH = { "WARM BEACH", 116, 140 },
+    ROCKY_BEACH = { "ROCKY BEACH", 92, 140 }, SHAMOUTI_COAST = { "SHAMOUTI\nCOAST", 100, 140 },
+    SHAMOUTI_TUNNEL = { "SHAMOUTI\nTUNNEL", 112, 136 }, FIRE_ISLE = { "FIRE ISLAND", 100, 140 },
+    ICE_ISLE = { "ICE ISLAND", 100, 140 }, LIGHTNING_ISLE = { "LIGHTNING\nISLAND", 100, 140 },
+    VALENCIA = { "VALENCIA\nISLAND", 124, 124 }, NAVEL_ROCK = { "NAVEL ROCK", 140, 128 } }
   local BESIDE = { CERULEAN_CAVE = "CERULEAN_CITY", VOLCANO = "CINNABAR_ISLAND", MANSION = "CINNABAR_ISLAND",
     SHAMOUTI = "VERMILION_CITY", FARAWAY = "VERMILION_CITY",
     ROUTE_47 = "CIANWOOD_CITY", ROUTE_48 = "CIANWOOD_CITY", YELLOW_FOREST = "CIANWOOD_CITY" }
+  for id in pairs(NEW_MARKS) do BESIDE[id] = BESIDE[id] or "VERMILION_CITY" end
   for id, m in pairs(NEW_MARKS) do
     kit.marks[MARK[id]] = BESIDE[id]
     mod.content.landmarks:register("LANDMARK_LAIRS_" .. id, { id = "LANDMARK_LAIRS_" .. id, index = MARK[id],
@@ -60,9 +71,14 @@ return function(kit)
     FERRY_SHAMOUTI = { like = "ROUTE_2_GATE", gate = true, mark = "SHAMOUTI", border = 0,
       warps = { warp(4, 7, "LAIRS_SHAMOUTI_ISLAND", 1), warp(5, 7, "LAIRS_SHAMOUTI_ISLAND", 1) } },
     SHAMOUTI_ISLAND = { like = "CIANWOOD_CITY", mark = "SHAMOUTI", border = 0x35, outside = true,
-      warps = { warp(9, 15, "LAIRS_FERRY_SHAMOUTI", 1), warp(8, 3, "LAIRS_NOISY_FOREST", 2) },
+      east = { "BEAUTIFUL_BEACH", 0 }, west = { "ROCKY_BEACH", 0 }, south = { "SHAMOUTI_COAST", 0 },
+      warps = { warp(9, 15, "LAIRS_FERRY_SHAMOUTI", 1), warp(8, 3, "LAIRS_NOISY_FOREST", 2),
+        warp(27, 9, "LAIRS_SHAMOUTI_HOTEL", 1), warp(33, 9, "LAIRS_SHAMOUTI_CENTER", 1),
+        warp(27, 15, "LAIRS_SHAMOUTI_TOURIST", 1), warp(33, 17, "LAIRS_SHAMOUTI_MERCHANT", 1) },
       signs = { { 13, 11, "SHAMOUTI ISLAND\fThe island at the edge of the sea" },
-        { 5, 11, "It's locked. A note says: \"Gone fishing.\"" }, { 17, 11, "It's locked. You can hear somebody snoring." } } },
+        { 5, 11, "It's locked. A note says: \"Gone fishing.\"" }, { 17, 11, "It's locked. You can hear somebody snoring." },
+        { 31, 9, "SHAMOUTI HOTEL\fThree islands in every window" },
+        { 31, 15, "TOURIST HOUSE\fMaps, tales and tea. East: BEAUTIFUL BEACH West: ROCKY BEACH" } } },
     NOISY_FOREST = { like = "ILEX_FOREST", mark = "SHAMOUTI", border = 5,
       warps = { warp(13, 7, "LAIRS_SHRINE_RUINS", 1), warp(10, 25, "LAIRS_SHAMOUTI_ISLAND", 2),
         warp(11, 25, "LAIRS_SHAMOUTI_ISLAND", 2) },
@@ -95,11 +111,50 @@ return function(kit)
       warp(4, 0, "LAIRS_YELLOW_FOREST", 1), warp(5, 0, "LAIRS_YELLOW_FOREST", 2), warp(4, 7, "LAIRS_ROUTE_48", 1),
       warp(5, 7, "LAIRS_ROUTE_48", 1) } },
     FOSSIL_DIG = { like = "UNION_CAVE_1F", markOf = "UNION_CAVE_1F", border = 9, warps = { warp(7, 5, "UNION_CAVE_1F", "DIG") } },
-    -- The game's own lab of the RUINS OF ALPH, read from the game.
-    FOSSIL_LAB = { like = "RUINS_OF_ALPH_RESEARCH_CENTER", own = true, markOf = "VIOLET_CITY", border = 0,
-      warps = { warp(2, 7, "VIOLET_CITY", "FOSSIL"), warp(3, 7, "VIOLET_CITY", "FOSSIL") },
-      signs = { { 3, 4, "A picture of a shell, turning slowly. The screen says: 62 percent awake." },
-        { 6, 5, "Books about the sea that was here before the land." } } },
+    -- The lab DR.CORA had in VIOLET CITY in 1.2. She works in the RESEARCH CENTER now; this copy of it
+    -- only stays so that a save made inside still loads, and its door leads to the RUINS OF ALPH.
+    FOSSIL_LAB = { like = "RUINS_OF_ALPH_RESEARCH_CENTER", own = true, markOf = "RUINS_OF_ALPH_OUTSIDE", border = 0,
+      warps = { warp(2, 7, "RUINS_OF_ALPH_OUTSIDE", 6), warp(3, 7, "RUINS_OF_ALPH_OUTSIDE", 6) } },
+    -- The rest of SHAMOUTI ISLAND, from 1.3. The beaches lie beside the town like routes beside a city.
+    BEAUTIFUL_BEACH = { like = "ROUTE_40", mark = "BEAUTIFUL_BEACH", border = 0x35, outside = true, west = { "SHAMOUTI_ISLAND", 0 },
+      warps = { warp(22, 3, "LAIRS_SHAMOUTI_TUNNEL", 1) },
+      signs = { { 21, 7, "It's locked. Through the window you can see a shelf full of sea shells, each with a label." } } },
+    SHAMOUTI_TUNNEL = { like = "UNION_CAVE_1F", mark = "SHAMOUTI_TUNNEL", border = 9,
+      warps = { warp(7, 15, "LAIRS_BEAUTIFUL_BEACH", 1), warp(33, 15, "LAIRS_WARM_BEACH", 1) } },
+    WARM_BEACH = { like = "ROUTE_40", mark = "WARM_BEACH", border = 0x35, outside = true,
+      warps = { warp(6, 3, "LAIRS_SHAMOUTI_TUNNEL", 2) },
+      signs = { { 13, 5, "BEACH HUT\fBack when the tide is. Help yourself to shade." } } },
+    ROCKY_BEACH = { like = "ROUTE_40", mark = "ROCKY_BEACH", border = 0x35, outside = true, east = { "SHAMOUTI_ISLAND", 0 },
+      warps = {}, signs = { { 11, 11, "Somebody scratched into the door: \"Out counting waves. Seven so far.\"" } } },
+    SHAMOUTI_COAST = { like = "ROUTE_41", mark = "SHAMOUTI_COAST", border = 0x35, outside = true, north = { "SHAMOUTI_ISLAND", 0 },
+      warps = { warp(4, 7, "LAIRS_FIRE_ISLE", 1), warp(34, 7, "LAIRS_LIGHTNING_ISLE", 1), warp(18, 17, "LAIRS_ICE_ISLE", 1) } },
+    FIRE_ISLE = { like = "BURNED_TOWER_B1F", mark = "FIRE_ISLE", border = 9, warps = { warp(11, 15, "LAIRS_SHAMOUTI_COAST", 1) } },
+    ICE_ISLE = { like = "ICE_PATH_1F", mark = "ICE_ISLE", border = 0x19, warps = { warp(10, 15, "LAIRS_SHAMOUTI_COAST", 3) } },
+    LIGHTNING_ISLE = { like = "ROCK_TUNNEL_1F", set = "UNION_CAVE_1F", mark = "LIGHTNING_ISLE", border = 9,
+      warps = { warp(9, 15, "LAIRS_SHAMOUTI_COAST", 2) } },
+    -- Rooms of the game's own, read from the game.
+    SHAMOUTI_CENTER = { like = "CIANWOOD_POKECENTER_1F", own = true, mark = "SHAMOUTI", border = 0,
+      warps = { warp(3, 7, "LAIRS_SHAMOUTI_ISLAND", 4), warp(4, 7, "LAIRS_SHAMOUTI_ISLAND", 4) } },
+    SHAMOUTI_HOTEL = { like = "CELADON_MANSION_1F", own = true, mark = "SHAMOUTI", border = 0,
+      warps = { warp(6, 9, "LAIRS_SHAMOUTI_ISLAND", 3), warp(7, 9, "LAIRS_SHAMOUTI_ISLAND", 3) } },
+    SHAMOUTI_TOURIST = { like = "MOUNT_MOON_GIFT_SHOP", own = true, mark = "SHAMOUTI", border = 0,
+      warps = { warp(3, 7, "LAIRS_SHAMOUTI_ISLAND", 5), warp(4, 7, "LAIRS_SHAMOUTI_ISLAND", 5) } },
+    SHAMOUTI_MERCHANT = { like = "CIANWOOD_PHARMACY", own = true, mark = "SHAMOUTI", border = 0,
+      warps = { warp(2, 7, "LAIRS_SHAMOUTI_ISLAND", 6), warp(3, 7, "LAIRS_SHAMOUTI_ISLAND", 6) } },
+    VALENCIA_ISLAND = { like = "CIANWOOD_CITY", mark = "VALENCIA", border = 0x35, outside = true,
+      warps = { warp(9, 7, "LAIRS_IVYS_LAB", 1), warp(7, 11, "LAIRS_VALENCIA_HOUSE", 1) },
+      signs = { { 13, 7, "PROF.IVY's LAB\fPOKéMON of the islands" }, { 13, 17, "VALENCIA ISLAND\fWhere every tide brings something new" },
+        { 15, 13, "It's locked. A sign says: \"At the LAB. Feed the BUTTERFREE if you pass by.\"" } } },
+    IVYS_LAB = { like = "OAKS_LAB", own = true, mark = "VALENCIA", border = 0,
+      warps = { warp(4, 11, "LAIRS_VALENCIA_ISLAND", 1), warp(5, 11, "LAIRS_VALENCIA_ISLAND", 1) } },
+    VALENCIA_HOUSE = { like = "CIANWOOD_LUGIA_SPEECH_HOUSE", own = true, mark = "VALENCIA", border = 0,
+      warps = { warp(2, 7, "LAIRS_VALENCIA_ISLAND", 2), warp(3, 7, "LAIRS_VALENCIA_ISLAND", 2) } },
+    NAVEL_ROCK = { like = "ROUTE_41", mark = "NAVEL_ROCK", border = 0x35, outside = true,
+      warps = { warp(10, 9, "LAIRS_NAVEL_CAVE", 2) } },
+    NAVEL_CAVE = { like = "MOUNT_MORTAR_1F_INSIDE", set = "UNION_CAVE_1F", mark = "NAVEL_ROCK", border = 9,
+      warps = { warp(7, 5, "LAIRS_NAVEL_PEAK", 1), warp(13, 25, "LAIRS_NAVEL_ROCK", 1) } },
+    NAVEL_PEAK = { like = "ROUTE_10_NORTH", mark = "NAVEL_ROCK", border = 0x0f, outside = true,
+      warps = { warp(6, 7, "LAIRS_NAVEL_CAVE", 1) } },
     YELLOW_FOREST = { like = "ILEX_FOREST", mark = "YELLOW_FOREST", border = 5, warps = {
       warp(22, 35, "LAIRS_YELLOW_GATE", 1), warp(23, 35, "LAIRS_YELLOW_GATE", 2) },
       signs = { { 23, 31, "YELLOW FOREST\fHome of the PIKACHU. Please walk softly!" } } },
@@ -110,7 +165,14 @@ return function(kit)
     "FARAWAY_JUNGLE", "PAST_ROUTE_22", "GIOVANNI_CAVE", "PAST_LAB",
     -- from 1.1
     "MANSION_2F", "LYRAS_ROOM", "CLIFF_CAVE", "ROUTE_47", "ROUTE_48", "YELLOW_GATE", "YELLOW_FOREST",
-    "FOSSIL_DIG", "FOSSIL_LAB" }
+    "FOSSIL_DIG", "FOSSIL_LAB",
+    -- from 1.3
+    "BEAUTIFUL_BEACH", "SHAMOUTI_TUNNEL", "WARM_BEACH", "ROCKY_BEACH", "SHAMOUTI_COAST", "FIRE_ISLE", "ICE_ISLE",
+    "LIGHTNING_ISLE", "SHAMOUTI_CENTER", "SHAMOUTI_HOTEL", "SHAMOUTI_TOURIST", "SHAMOUTI_MERCHANT", "VALENCIA_ISLAND",
+    "IVYS_LAB", "VALENCIA_HOUSE", "NAVEL_ROCK", "NAVEL_CAVE", "NAVEL_PEAK" }
+  -- The number of a map in the save file. The first 35 places have 221 to 255; after that come 101 to 200,
+  -- which no map of the game and no other mod of ours uses. Never renumber.
+  local function numberOf(n) return n <= 35 and 220 + n or 65 + n end
 
   local LATE = {}
   for number, id in ipairs(ORDER) do
@@ -142,12 +204,27 @@ return function(kit)
     local name = "LAIRS_" .. id
     P[id].id = name
     mod.content.maps:register(name, { id = name, index = 1220 + number, generation = 2, group = base.group,
-      map = 220 + number, width = ground.width, height = ground.height, blocks = ground.blocks, tileset = set.tileset,
+      map = numberOf(number), width = ground.width, height = ground.height, blocks = ground.blocks, tileset = set.tileset,
       tilesetId = set.tilesetId, borderBlock = place.border, environment = base.environment,
       environmentId = base.environmentId, landmark = MARK[place.mark] or place.markOf and mod.content.maps:get(place.markOf).landmark, music = base.music,
       palette = (place.outside or place.mark == "SEAFOAM") and base.palette or "PALETTE_DAY", phoneService = place.outside == true,
       fishGroup = base.fishGroup, warps = place.warps, objects = {}, bgEvents = signs, coordEvents = {}, callbacks = {},
       sceneScripts = {}, connections = {} })
+  end
+  -- Neighbours side by side: { place, how many blocks it starts further along the shared edge }.
+  for number, id in ipairs(ORDER) do
+    local place, links = P[id], {}
+    for _, side in ipairs({ "north", "south", "west", "east" }) do
+      local to = place[side]
+      if to then
+        local other, at = mod.content.maps:get("LAIRS_" .. to[1]), nil
+        for n, name in ipairs(ORDER) do if name == to[1] then at = n end end
+        links[side] = { mapId = "LAIRS_" .. to[1], map = numberOf(at), group = other.group, offset = to[2],
+          width = other.width, stripLength = (side == "north" or side == "south") and other.width or other.height,
+          xOffset = 0, yOffset = 0 }
+      end
+    end
+    if next(links) then mod.content.maps:patch("LAIRS_" .. id, { connections = links }) end
   end
 
   ----------------------------------------------------------------
@@ -166,11 +243,8 @@ return function(kit)
     { "CIANWOOD_CITY", "CLIFF", 12, 13, "LAIRS_CLIFF_CAVE", 1, { { 6, 6, 0x72, 0x73 } } },
     { "PLAYERS_NEIGHBORS_HOUSE", "LYRAS_ROOM", 6, 2, "LAIRS_LYRAS_ROOM", 1, { { 3, 1, 0x0f, 0x25 } } },
     { "UNION_CAVE_1F", "DIG", 15, 27, "LAIRS_FOSSIL_DIG", 1, { { 7, 13, 0x02, 0x1b } } },
-    { "VIOLET_CITY", "FOSSIL", 3, 7, "LAIRS_FOSSIL_LAB", 1,
-      { { 1, 2, 0x05, 0x2c }, { 2, 2, 0x05, 0x2d }, { 1, 3, 0x05, 0x2e }, { 2, 3, 0x05, 0x2f } } },
   }
-  local SIGNS = { { "CINNABAR_ISLAND", 7, 3, "Left: what's left of the POKéMON MANSION. Right: the VOLCANO.\fEnter at your own risk! BLAINE" },
-    { "VIOLET_CITY", 2, 7, "FOSSIL LAB\fOld stones, new life. Bring what you dig up!" } }
+  local SIGNS = { { "CINNABAR_ISLAND", 7, 3, "Left: what's left of the POKéMON MANSION. Right: the VOLCANO.\fEnter at your own risk! BLAINE" } }
 
   local STAIRS = { x = 5, y = 1, up = 0x20, floor = 0x09 }
 
@@ -228,6 +302,11 @@ return function(kit)
       end
     end
     for id, objects in pairs(MANSION) do kit.Road.place(maps["LAIRS_" .. id], objects) end
+    -- The old lab's door leads wherever the door of the real RESEARCH CENTER leads.
+    for i, w in ipairs(maps.LAIRS_FOSSIL_LAB.warps) do
+      local real = maps.RUINS_OF_ALPH_RESEARCH_CENTER.warps[i]
+      if real then w.destMap, w.destWarp = real.destMap, real.destWarp end
+    end
     for i, sign in ipairs(SIGNS) do
       local def, key = maps[sign[1]], "LAIRS_CITY_SIGN_" .. i
       local known
@@ -330,6 +409,18 @@ return function(kit)
     water["LAIRS_" .. id] = { map = "LAIRS_" .. id, rate = 10, slots = slots(list) }
   end
   mod.content.encounters:patch("water", water)
+  -- More of the same for the parts loaded later: { PLACE = "SPECIES level ..." } for grass and for water.
+  function kit.wild(onLand, inWater)
+    local land, sea = {}, {}
+    for id, list in pairs(onLand or {}) do
+      local map = "LAIRS_" .. id
+      land[map] = { map = map, rates = { MORN = 10, DAY = 10, NITE = 10 },
+        slots = { MORN = slots(list), DAY = slots(list), NITE = slots(list) } }
+    end
+    for id, list in pairs(inWater or {}) do sea["LAIRS_" .. id] = { map = "LAIRS_" .. id, rate = 10, slots = slots(list) } end
+    mod.content.encounters:patch("grass", land)
+    mod.content.encounters:patch("water", sea)
+  end
 
   return M
 end

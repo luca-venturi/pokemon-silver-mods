@@ -1,5 +1,6 @@
 -- Old stones and two old friends. Under UNION CAVE lie three kinds of fossils,
--- and DR.CORA in VIOLET CITY wakes them up: OMANYTE, KABUTO and AERODACTYL.
+-- and DR.CORA in the RESEARCH CENTER of the RUINS OF ALPH wakes them up, where
+-- Polished Crystal does it: OMANYTE, KABUTO and AERODACTYL.
 -- In CIANWOOD CITY two students of the GYM trade away a HITMONLEE and a HITMONCHAN.
 return function(kit)
   local mod, S, R = kit.mod, kit.Stage, kit.Road
@@ -32,7 +33,7 @@ return function(kit)
   local dig = {
     trainer { 12, 15, "SPRITE_POKEFAN_M", "down", 3, "HIKER", "BORIS", "GEODUDE 10,ONIX 12", F.DIG1,
       "Mind the ropes! Every stone down here has a number!", "You knocked over number forty!",
-      "DR.CORA pays us by the fossil. The spiral ones turn up right in this chamber.", later = LATER },
+      "DR.CORA at the RUINS OF ALPH pays us by the fossil. The spiral ones turn up right in this chamber.", later = LATER },
     trainer { 28, 19, "SPRITE_SUPER_NERD", "right", 4, "SUPER_NERD", "EDWIN", "SANDSHREW 11,CUBONE 11,GEODUDE 12", F.DIG2,
       "I read every book about the ancient sea. Ask me anything! Or battle me!", "That wasn't in the books!",
       "This cave was the bottom of a sea once. The round shells in the east wall prove it.", later = LATER },
@@ -58,13 +59,14 @@ return function(kit)
         wait(vm, 20)
         S.remove("FOSSIL_" .. one.key)
         received(vm, "{PLAYER} found " .. (one.key == "AMBER" and "an " or "a ") .. one.name .. "!")
-        say(vm, get("fossilLab") and "DR.CORA in VIOLET CITY will want to see this."
+        say(vm, get("fossilLab") and "DR.CORA at the RUINS OF ALPH will want to see this."
           or "Somebody who knows old stones should have a look at it.")
       end }
   end
 
   ----------------------------------------------------------------
-  -- The FOSSIL LAB in VIOLET CITY
+  -- DR.CORA's corner of the RESEARCH CENTER at the RUINS OF ALPH. In 1.2 she had
+  -- a lab of her own in VIOLET CITY; its map stays, so that a save made in it loads.
   ----------------------------------------------------------------
   local function revive(vm, one)
     local save = mod.game.save
@@ -88,12 +90,13 @@ return function(kit)
     say(vm, "DR.CORA: Look at it! The last time one of these opened its eyes, there were no people to see it.\fBe good to it. The world is new to it.")
     return true
   end
-  S.actor { id = "DR_CORA", map = "LAIRS_FOSSIL_LAB", x = 4, y = 5, sprite = "SCIENTIST", palette = "BLUE", stance = "down",
+  local CENTER = "RUINS_OF_ALPH_RESEARCH_CENTER"
+  S.actor { id = "DR_CORA", map = CENTER, x = 0, y = 2, sprite = "TEACHER", palette = "RED", stance = "right",
     when = function() return true end,
     talk = function(vm)
       if not get("fossilLab") then
         set("fossilLab")
-        say(vm, "Oh! A visitor! Welcome to the FOSSIL LAB. I'm DR.CORA.\fYou know the RUINS next door? Everybody studies the walls. I study what lies under the floor."
+        say(vm, "Oh! A visitor for my corner! I'm DR.CORA.\fEverybody in this house studies the walls of the RUINS. I study what lies under the floor."
           .. "\fLong ago all of this was sea. What swam in it turned to stone, and my machine can turn stone back into POKéMON!"
           .. "\fMy diggers found three kinds in the dig under UNION CAVE, south of here on ROUTE 32. The ladder is on the first floor, on the way to the south exit."
           .. "\fI can't leave the machine alone. If you bring me a fossil, what wakes up is yours!")
@@ -114,9 +117,20 @@ return function(kit)
           .. "\fThe rock gives up a new one every time, so come back as often as you like!")
       end
     end }
-  S.actor { id = "LAB_HELPER", map = "LAIRS_FOSSIL_LAB", x = 5, y = 2, sprite = "SUPER_NERD", palette = "GREEN", stance = "around",
-    when = function() return true end,
-    talk = function(vm) say(vm, "I carry the stones, she pulls the lever. Once I pulled it myself. We don't talk about that.") end }
+  -- Whoever saved in the old lab wakes up in the same spot of the real one.
+  S.trigger("LAIRS_FOSSIL_LAB", function(x, y)
+    return S.play(function(vm)
+      local w = world()
+      local def = mod.game.data.gen2Maps[CENTER]
+      local free = not (x == 0 and y == 2)
+      for _, object in ipairs(def.objects) do if object.x == x and object.y == y then free = false end end
+      S.dark(vm)
+      kit.warp(CENTER, free and x or 3, free and y or 6, w.player.facing or "up")
+      wait(vm, 20)
+      S.light(vm)
+      say(vm, "DR.CORA has moved her machine into the RESEARCH CENTER of the RUINS OF ALPH.")
+    end)
+  end)
 
   ----------------------------------------------------------------
   -- Two students of CHUCK

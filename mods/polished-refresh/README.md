@@ -1,7 +1,7 @@
 # Polished Refresh
 
 New places and new stories for **Pokémon Silver** in Gen1Recomp, after the ROM hack Polished Crystal:
-Lyra, the four Rocket Executives, Yellow Forest, fossils and the legendaries. Version 1.2.0.
+Lyra, the four Rocket Executives, Yellow Forest, fossils, the islands of the ferry and the legendaries. Version 1.3.0.
 
 **Credit.** The stories, meaning who appears, where, when and in what order, come from
 [Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. The dialogue,
@@ -66,14 +66,40 @@ In the forest wait Falkner's father Walker (Sharp Beak) and Yellow (Light Ball; 
 
 ## Fossils and two trades
 
-A new house in the northwest of Violet City is the **Fossil Lab**. Dr. Cora wakes up what you dig out: the
-Helix Fossil becomes Omanyte, the Dome Fossil Kabuto and the Old Amber Aerodactyl, each at level 15. The fossils
-lie in the **dig under Union Cave**: take the ladder on the first floor, on the way to the south exit. Each rock
-gives a new fossil whenever you don't carry its kind, so all three can be had in every save. The fossils are
-remembered by the mod and are not shown in the bag.
+**Dr. Cora** works in the Research Center at the Ruins of Alph, in the corner at the top left, as in Polished
+Crystal. She wakes up what you dig out: the Helix Fossil becomes Omanyte, the Dome Fossil Kabuto and the Old
+Amber Aerodactyl, each at level 15. The fossils lie in the **dig under Union Cave**: take the ladder on the first
+floor, on the way to the south exit. Each rock gives a new fossil whenever you don't carry its kind, so all three
+can be had in every save. The fossils are remembered by the mod and are not shown in the bag.
+
+In 1.2 she had a Fossil Lab of her own in Violet City. That house is gone. A save made inside it wakes up in the
+same spot of the Research Center, and fossils in hand stay in hand.
 
 In Cianwood City two students of Chuck stand between the Gym and the pharmacy. One trades a Hitmonlee for a Machop,
 the other a Hitmonchan for a Mankey, once each.
+
+## The islands of the ferry
+
+The Seagallop Ferry in the south of Vermilion City sails to three islands. They are meant for Champions:
+trainers there are at levels 45 to 52, and Leaf at 75 to 78.
+
+**Shamouti Island** is a whole island now. The town has a Pokémon Center, a hotel where you rest for free, a
+fruit seller with ten kinds of berries, and a Tourist House. Beautiful Beach lies east of the town and Rocky
+Beach west of it, side by side like routes; Shamouti Tunnel leads from Beautiful Beach to Warm Beach. South of
+the town, across water you surf on, lie Fire Island, Ice Island and Lightning Island.
+
+- **The stamp card.** The guide in the Tourist House gives you a card. Set foot on all three beaches and bring it
+  back for a Lucky Egg.
+- **The song of Shamouti.** Maris on Warm Beach plays it and tells you what it means. On each of the three small
+  islands a keeper battles you and a treasure lies in a stone bowl. Carry all three to the elder at the shrine
+  ruins behind Noisy Forest. He gives you the Tide Chart.
+- **Valencia Island** is a stop of the ferry from the start. Prof. Ivy battles you once in her lab and gives you
+  Leftovers.
+- **Navel Rock** is a stop once you have the Tide Chart. Inside lie a Master Ball and the Sacred Ash. At the top
+  waits Leaf, who heals your Pokémon and battles as often as you like.
+
+The stamp card, the three treasures and the Tide Chart are remembered by the mod and are not shown in the bag.
+If you lose a battle after a visit to the Pokémon Center of Shamouti, you wake up in front of it.
 
 ## Viridian Forest, the volcano and the mansion
 
@@ -108,8 +134,8 @@ Not tested on a real iPhone, or beside encounter mods made by other people.
 ## Before you remove it
 
 Leave the new places, save outside of them, and then remove the mod. A cartridge save (.sav) can only be
-exported outside of them, too. The Clear Bell, Orange Ticket, Old Sea Map and GS Ball are remembered by the mod
-and are not shown in the bag; the two wings are real items.
+exported outside of them, too. The Clear Bell, Orange Ticket, Old Sea Map, GS Ball, fossils, stamp card, the three
+treasures and the Tide Chart are remembered by the mod and are not shown in the bag; the two wings are real items.
 
 ## For developers
 
@@ -120,7 +146,8 @@ and are not shown in the bag; the two wings are real items.
 | `src/rockets.lua` | the Executives, Routes 47 and 48, Yellow Forest |
 | `src/kanto.lua` | Viridian Forest, the volcano and the old lab |
 | `src/people.lua` | new faces, drawn by `tools/people.py` |
-| `src/fossils.lua` | the dig, the Fossil Lab and the two traders |
+| `src/fossils.lua` | the dig, Dr. Cora and the two traders |
+| `src/islands.lua` | Shamouti Island's town, beaches, tunnel and isles, Valencia Island, Navel Rock |
 | `src/notes.lua` | the hints for a notepad |
 | `src/road.lua` | map helpers: trainers, items, signs and their scripts |
 | `src/places.lua` | the legendaries' maps, doors in Silver's maps, changed gifts, wild lists |
@@ -135,10 +162,12 @@ UNREACHED on purpose: the way leads over 2F.
 Never renumber or rename these, because saves hold them:
 
 - Event flags 1960 to 1998 (forest, volcano, lab; some only in saves of 1.0), 1940 (always set; hides Silver's own
-  Lugia, Ho-Oh and a sage), 1941 to 1951 (mansion), 2000 to 2023 (Routes 47 and 48, Yellow Forest) and 2024 to 2028 (dig).
+  Lugia, Ho-Oh and a sage), 1941 to 1951 (mansion), 2000 to 2023 (Routes 47 and 48, Yellow Forest), 2024 to 2028 (dig)
+  and 2100 to 2129 (islands). Flags from 2048 on are kept by Gen1Recomp's own save and left out of a cartridge save.
 - In-game trades 40 and 41 (`save.tradeFlags`).
-- Landmarks 120 to 129, map numbers 201 to 206 and 221 to 252, map ids, trainer classes 201 and 202, trainer numbers
-  from 201 and 221.
+- Landmarks 120 to 139, map numbers 201 to 206, 221 to 255 and 101 to 115 (the next new map gets 116; 207 to 219
+  stay free), map ids, trainer classes 201 to 204, trainer numbers from 201 and 221.
+- The first twelve columns of `LAIRS_SHAMOUTI_ISLAND`: they are the island of 1.0, and saves stand on them.
 - Save data under `polished_refresh`: `story_*` and `roams_<SPECIES>`. The first time it meets a save it copies the
   same keys from `silver_legends_10` and sets `carried`.
 
@@ -153,5 +182,8 @@ Tests are in `tests/`; the first line of each says what it needs. Traps:
 - `rockets` and `legends` play with one test Pokémon. Weezing knows Destiny Bond, so `rockets` tries a lost battle again.
 - In `legends` with REAL=1 the test can lose to Lawrence. Then "silver wing", "lugia" and "FARAWAY_LAWRENCE" fail
   together. Run it again.
+- Maps that lie side by side (`east = { "PLACE", offset }` in `src/places.lua`) need a cliff or trees along the
+  shared edge wherever the neighbour has none; in the `johto` blocks, 0x71 and the upper half of 0x72 can be walked on.
+- The fruit seller borrows mart list 1 while her shop is open, because the game knows only 34 marts.
 - `destWarp` must be a number when a map is registered, so doors to other mods' maps are filled in at `game.ready`.
 - Doors in Silver's maps are made at `game.ready` with priority -10000, after other mods changed those maps.

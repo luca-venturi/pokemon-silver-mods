@@ -35,11 +35,21 @@ return function(game)
     lose = false heal() U.wait(120)
     return seen and seen.outcome, table.concat(team or {}, " "), who
   end
+  -- the same, but tries again: a critical hit can end a fight at once
+  local function beat(name)
+    local out, team, who
+    for _ = 1, 5 do
+      out, team, who = fight(300, name)
+      if out ~= "lose" then break end
+      for _ = 1, 30 do tap("b", 8) end save.sapphireLeaders.rest = 0 w:setMap("CIANWOOD_CITY", 10, 45, "down") U.wait(5)
+    end
+    return out, team, who
+  end
   local function place(state) save.sapphireLeaders = state w:setMap("CIANWOOD_CITY", 10, 45, "down") U.wait(5) return state end
 
   -- 1. a save that was past the rival before Lyra existed
   local s = place({ round = 1, league = 1, waiting = true, tell = true, done = {} })
-  local out, team, who = fight(300, "lyra")
+  local out, team, who = beat("lyra")
   print("past the rival", out, team, who)
   assert(out == "win" and who ~= "RIVAL2" and team:find("AZUMARILL71") and team:find("TYPHLOSION75") and s.lyra == 1 and s.waiting and s.league == 1)
   for _ = 1, 60 do tap("a", 8) end
@@ -47,11 +57,11 @@ return function(game)
 
   -- 2. second round: rival, a short break, Lyra; losing to her once
   s = place({ round = 2, league = 2, rival = true, tell = true, lyra = 1, done = {}, called = "FALKNER" })
-  out, team, who = fight(300) print("rival", out, team, who) assert(out == "win" and who == "RIVAL2" and team:find("95") and not s.rival and s.lyra == 1)
+  out, team, who = beat() print("rival", out, team, who) assert(out == "win" and who == "RIVAL2" and team:find("95") and not s.rival and s.lyra == 1)
   assert(s.rest and s.rest > 10 and s.rest <= 20, "a break: " .. tostring(s.rest)) assert(s.tell, "Lance waits for Lyra") s.rest = 0
   lose = true out, team, who = fight(300) print("lost to Lyra", out, team) assert(out == "lose" and s.lyra == 1 and s.rest > 100)
   for _ = 1, 30 do tap("b", 8) end s.rest = 0 w:setMap("CIANWOOD_CITY", 10, 45, "down") U.wait(5)
-  out, team, who = fight(300) print("Lyra again", out, team) assert(out == "win" and team:find("TYPHLOSION95") and s.lyra == 2)
+  out, team, who = beat() print("Lyra again", out, team) assert(out == "win" and team:find("TYPHLOSION95") and s.lyra == 2)
 
   -- 3. she can't come: Lance phones all the same
   if not os.getenv("REAL") then

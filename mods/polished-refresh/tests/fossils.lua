@@ -50,11 +50,18 @@ return function(game)
   save.player.badges = save.player.badges or {} save.player.kantoBadges = save.player.kantoBadges or {}
   local function finish() print(fails == 0 and "ALL OK" or "FAILS " .. fails) love.event.quit(fails == 0 and 0 or 1) end
   local function grid(x0, y0, x1, y1) for y = y0, y1 do local s = "" for x = x0, x1 do s = s .. (w:npcAtCell(x, y) and "N" or w.map:warpAt(x, y) and "W" or w.map:isWalkable(x, y) and "." or "#") end print(s) end end
-  -- the lab in VIOLET CITY
-  at("VIOLET_CITY", 3, 9, "up") shot("house") step("up") step("up") U.wait(60) expect("lab", w.map.id == "LAIRS_FOSSIL_LAB") print(where()) shot("lab") grid(0, 0, 7, 7)
-  expect("doctor", beside("DR_CORA")) talk("cora") expect("met", st("fossilLab")) talk("cora2")
-  at("LAIRS_FOSSIL_LAB", 2, 6, "down") step("down") step("down") U.wait(60) expect("back in VIOLET", w.map.id == "VIOLET_CITY") print(where())
-  at("VIOLET_CITY", 2, 8, "up") talk("sign")
+  -- VIOLET CITY has no lab any more; DR.CORA works in the RESEARCH CENTER
+  local C = "RUINS_OF_ALPH_RESEARCH_CENTER"
+  at("VIOLET_CITY", 3, 9, "up") shot("violet") step("up") step("up") U.wait(60) expect("no house in VIOLET", w.map.id == "VIOLET_CITY" and w.player.cellY >= 8) print(where())
+  local v = data.gen2Maps.VIOLET_CITY expect("trees again", v.blocks[2 * v.width + 1 + 1] == 0x05 and v.blocks[3 * v.width + 2 + 1] == 0x05)
+  local doors = 0 for _, wp in ipairs(v.warps) do if wp.destMap == "LAIRS_FOSSIL_LAB" then doors = doors + 1 end end expect("no door", doors == 0)
+  at("RUINS_OF_ALPH_OUTSIDE", 17, 12, "up") U.wait(10) local ro = data.gen2Maps.RUINS_OF_ALPH_OUTSIDE.warps[6] at("RUINS_OF_ALPH_OUTSIDE", ro.x, ro.y + 1, "up") step("up") U.wait(60) expect("research center", w.map.id == C) shot("center") grid(0, 0, 7, 7)
+  expect("doctor", beside("DR_CORA")) shot("cora") talk("cora") expect("met", st("fossilLab")) talk("cora2")
+  -- a save made in the lab of 1.2
+  at("LAIRS_FOSSIL_LAB", 4, 6, "left") run("moved") expect("moved into the real center", where() == C .. " 4,6") print(where()) shot("moved")
+  at("LAIRS_FOSSIL_LAB", 4, 5, "left") run("moved2") expect("not into somebody", where() == C .. " 3,6") print(where())
+  local lw = data.gen2Maps.LAIRS_FOSSIL_LAB.warps[1] expect("old door leads to the RUINS", lw.destMap == "RUINS_OF_ALPH_OUTSIDE" and lw.destWarp == 6)
+  at(C, 2, 6, "down") step("down") step("down") U.wait(60) expect("out to the RUINS", w.map.id == "RUINS_OF_ALPH_OUTSIDE") print(where())
   -- the dig
   at("UNION_CAVE_1F", 14, 27, "right") shot("ladder") step("right") U.wait(60) expect("dig", w.map.id == "LAIRS_FOSSIL_DIG") print(where()) shot("dig")
   step("left") step("right") U.wait(60) expect("back up", w.map.id == "UNION_CAVE_1F") print(where())
@@ -69,7 +76,7 @@ return function(game)
   expect("note: bring", note():find("HELIX FOSSIL"))
   -- waking them up
   for i = 2, 6 do save.party[i] = Mon.new(data, "RATTATA", 5, {}) end
-  at("LAIRS_FOSSIL_LAB", 2, 6, "up") beside("DR_CORA") talk("full") expect("full party keeps the fossil", st("fossilHELIX") and #save.party == 6)
+  at(C, 2, 6, "up") beside("DR_CORA") talk("full") expect("full party keeps the fossil", st("fossilHELIX") and #save.party == 6)
   for i = 6, 2, -1 do save.party[i] = nil end
   beside("DR_CORA") talk("wake") shot("woke")
   local got = {} for _, m in ipairs(save.party) do got[m.species] = m.level end

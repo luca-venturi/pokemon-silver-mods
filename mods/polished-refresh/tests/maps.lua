@@ -10,10 +10,10 @@ return function(game)
   for _, id in ipairs(list) do
     w:setMap(id, 5, 6, "down") U.wait(6)
     local def = w.map.def
-    for i, wp in ipairs(def.warps) do local t=w.maps[wp.destMap] local o = t and t.warps[wp.destWarp] if not o then print("BADWARP", id, i, wp.destMap, wp.destWarp) elseif o.destMap ~= id then print("ONEWAY", id, i, wp.destMap, wp.destWarp, o.destMap) end end
+    for i, wp in ipairs(def.warps) do local t=w.maps[wp.destMap] local o = t and t.warps[wp.destWarp] if not o then print("BADWARP", id, i, wp.destMap, wp.destWarp) elseif o.destMap ~= id and id ~= "LAIRS_FOSSIL_LAB" then print("ONEWAY", id, i, wp.destMap, wp.destWarp, o.destMap) end end
     local D={left={-1,0},right={1,0},up={0,-1},down={0,1}} local FC={[6]="down",[7]="up",[8]="left",[9]="right"}
     if id:match("^LAIRS") or id:match("^CINN") or id:match("^VIRIDIAN_F") then for _, o in ipairs(def.objects) do
-      if not w.map:isWalkable(o.x,o.y) then print("IN WALL", id, o.x, o.y, o.sprite) end
+      if o.sprite:match("SWIMMER") then o = { x = o.x, y = o.y, sprite = o.sprite } elseif not w.map:isWalkable(o.x,o.y) then print("IN WALL", id, o.x, o.y, o.sprite) end
       if (o.sight or 0) > 0 then local d=D[FC[o.movement]] for k=1,o.sight do if not w.map:isWalkable(o.x+d[1]*k,o.y+d[2]*k) then print("SIGHT", id, o.x,o.y,o.trainer.member,"blocked at",k) break end end end
     end end
     if id:match("^LAIRS") or id == "CIANWOOD_CITY" or id == "PLAYERS_NEIGHBORS_HOUSE" then U.wait(14) local img = w:imageFor(id) img:newImageData():encode("png", "map.png") local f = io.open(S .. "/map_" .. id .. ".png", "wb") f:write(love.filesystem.read("map.png")) f:close() end

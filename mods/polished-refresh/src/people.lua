@@ -14,14 +14,19 @@ return function(kit)
   end
   class("LYRA", 201, "COOLTRAINERF", "FRIEND", art .. "lyra_battle.png")
   class("YELLOW", 202, "PICNICKER", "TRAINER")
-  -- Until YELLOW has a portrait, another class lends one.
+  class("IVY", 203, "TEACHER", "PROF.")
+  class("LEAF", 204, "COOLTRAINERF", "<PK><MN> TRAINER")
+  -- Until they have portraits of their own, another class lends one.
+  local LENDS = { YELLOW = "PICNICKER", IVY = "TEACHER", LEAF = "COOLTRAINERF" }
   function kit.portraits(data)
     local hud = data.gen2MenuGfx and data.gen2MenuGfx.battleHud
-    local class = data.gen2Trainers.classes.YELLOW
-    if class and not class.pic and hud and hud.trainerPics then
-      class.pic = hud.trainerPics.PICNICKER
-      local colors = data.gen2Palettes and data.gen2Palettes.trainers
-      if colors and not colors.YELLOW then colors.YELLOW = colors.PICNICKER end
+    for id, like in pairs(LENDS) do
+      local class = data.gen2Trainers.classes[id]
+      if class and not class.pic and hud and hud.trainerPics then
+        class.pic = hud.trainerPics[like]
+        local colors = data.gen2Palettes and data.gen2Palettes.trainers
+        if colors and not colors[id] then colors[id] = colors[like] end
+      end
     end
   end
 end

@@ -7,7 +7,8 @@
 --   people.lua   new faces, drawn by tools/people.py
 --   places.lua   the places of the legendaries, and doors in the game's own maps
 --   legends.lua  the scenes of the legendary story
---   fossils.lua  the dig under UNION CAVE, the FOSSIL LAB, two traders in CIANWOOD
+--   fossils.lua  the dig under UNION CAVE, DR.CORA in the RUINS OF ALPH, two traders in CIANWOOD
+--   islands.lua  all of SHAMOUTI ISLAND, VALENCIA ISLAND and NAVEL ROCK
 --   notes.lua    the hints you have been given, for a notepad
 --   stage.lua    what a scene needs: people, words, battles
 --   road.lua     what a map needs: trainers, items, signs and their scripts
@@ -292,6 +293,7 @@ return function(mod)
   part("lyra.lua")(kit)
   kit.Stage.on = true
   local fossils = part("fossils.lua")(kit)
+  local islands = part("islands.lua")(kit)
   part("notes.lua")(kit)
   function kit.sync()
     places.sync(mod.game and mod.game.world, recall("story_rainbowWing") or kit.isMet("HO_OH"))
@@ -384,7 +386,7 @@ return function(mod)
   end
   local regionOf = Nests.regionOf
   function Nests.regionOf(landmark, data)
-    if kit.marks[landmark] then return landmark >= 127 and "johto" or "kanto" end
+    if kit.marks[landmark] then return kit.johtoMarks[landmark] and "johto" or "kanto" end
     return regionOf(landmark, data)
   end
   -- The map cursor walks the cartridge's own places in order, so it leaves a new
@@ -421,6 +423,7 @@ return function(mod)
       places.build(game.data)
       rockets.build(game.data)
       fossils.build(game.data)
+      islands.build(game.data)
       if kit.neighbours then kit.neighbours(game.data) end
       kit.Road.build(game.data)
       if legendsOn then kit.shrine(game.data) end

@@ -156,8 +156,11 @@ return function(kit)
     end }
 
   S.actor { id = "SHRINE_ELDER", map = "LAIRS_SHRINE_RUINS", x = 7, y = 9, sprite = "GRAMPS", palette = "BROWN", stance = "right",
-    when = always, talk = function(vm) say(vm, "Our shrine stood here for a thousand years. One storm, and it was gone."
-      .. "\fThe guardian would have kept the storm away, as it always did. I wonder where it went.") end }
+    when = always, talk = function(vm)
+      if kit.elderTalk and kit.elderTalk(vm) then return end
+      say(vm, "Our shrine stood here for a thousand years. One storm, and it was gone."
+        .. "\fThe guardian would have kept the storm away, as it always did. I wonder where it went.")
+    end }
   S.actor { id = "SHRINE_LADY", map = "LAIRS_SHRINE_RUINS", x = 15, y = 12, sprite = "BEAUTY", palette = "RED", stance = "left",
     when = always, talk = function(vm) say(vm, "I came for the beach, and then I heard it: a POKéMON that talks like you and me!"
       .. "\fIt told me to mind the steps.") end }
@@ -195,12 +198,14 @@ return function(kit)
         key(vm, "ORANGE TICKET")
       end
       for _, stop in ipairs(STOPS) do
-        if stop.id ~= here and (not stop.secret or get("seaMap")) then
+        if stop.id ~= here and (not stop.secret or get("seaMap")) and (not stop.when or stop.when()) then
           if stop.secret and not get("sailedFaraway") then
             say(vm, "SAILOR: What's that you've got? An OLD SEA MAP! I don't know that island. It's on none of my charts!")
           end
+          if stop.first and not get("sailed" .. stop.id) then say(vm, stop.first) end
           if ask(vm, "SAILOR: Sail to " .. stop.name .. "?") then
             if stop.secret then set("sailedFaraway") end
+            if stop.first then set("sailed" .. stop.id) end
             say(vm, "SAILOR: All aboard!")
             return sail(vm, stop)
           end
@@ -209,6 +214,7 @@ return function(kit)
       say(vm, here == "FARAWAY" and "SAILOR: No hurry. Not a soul here but us." or "SAILOR: Come back when the sea calls you!")
     end
   end
+  kit.STOPS, kit.ferry = STOPS, ferry
   S.actor { id = "SAILOR_VERMILION", map = "LAIRS_FERRY_VERMILION", x = 4, y = 2, sprite = "SAILOR", palette = "BLUE", when = always, talk = ferry("VERMILION") }
   S.actor { id = "SAILOR_SHAMOUTI", map = "LAIRS_FERRY_SHAMOUTI", x = 4, y = 2, sprite = "SAILOR", palette = "BLUE", when = always, talk = ferry("SHAMOUTI") }
   S.actor { id = "SAILOR_FARAWAY", map = "LAIRS_FARAWAY_ISLAND", x = 9, y = 14, sprite = "SAILOR", palette = "BLUE", stance = "up", when = always, talk = ferry("FARAWAY") }
