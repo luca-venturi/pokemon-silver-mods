@@ -51,9 +51,16 @@ return function(game)
     local ex for _, h in pairs({ Runtime.loader, game.mods, game.modLoader }) do ex = ex or type(h) == "table" and h.exports and h.exports.silver_challenge end
     for _, entered in ipairs({ false, true }) do
       save.hallOfFame = { count = 0, teams = {} } if entered then require("src.core.gen2.HallOfFame").record(save).entered = true end
-      for at, place in pairs({ [130] = "kanto", [140] = "kanto", [141] = "early", [142] = "early", [143] = "early", [144] = "kanto" }) do
+      for at, place in pairs({ [130] = "kanto", [140] = "kanto", [141] = "early", [142] = "early", [143] = "early", [144] = "early", [145] = "early", [146] = "kanto", [250] = "kanto" }) do
         assert(ex.placeOf({ id = "X", def = { landmark = at } }) == place, at)
       end
+    end
+    local other = (Runtime.loader or game.mods).exports.polished_refresh
+    if other then
+      local was = other.difficultyPlaces
+      other.difficultyPlaces = { [250] = "late", [251] = "nonsense" }
+      assert(ex.placeOf({ id = "X", def = { landmark = 250 } }) == "late" and ex.placeOf({ id = "X", def = { landmark = 251 } }) == "kanto", "named places")
+      other.difficultyPlaces = was print("NAMED FINE")
     end
     save.hallOfFame = { count = 0, teams = {} }
   end

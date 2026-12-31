@@ -1,6 +1,6 @@
 # Silver Challenge
 
-For when Pokémon Silver gets too easy: stronger trainers, rematches and New Game Plus. Version 1.2.1.
+For when Pokémon Silver gets too easy: stronger trainers, rematches and New Game Plus. Version 1.2.2.
 
 **Download:** [silver-challenge.zip](../../dist/silver-challenge.zip). Do not unpack it. Import it as
 a mod for Silver and start the game again.
@@ -85,7 +85,7 @@ own. **Your old file is not changed.**
   done here. Progress is the same either way.
 - **Polished Refresh:** its stories start again in a new run. Its trainers follow the difficulty like all others; Routes
   47 and 48 and Yellow Forest count as early Johto until you have beaten the League, and
-  Goldenrod Harbor, Magnet Tunnel and Cherrygrove Bay always do.
+  Goldenrod Harbor, Magnet Tunnel, Cherrygrove Bay, Rugged Road and Snowtop Mountain always do.
 - **Silver 251:** use 1.0.1 or later with New Game Plus, or a Snorlax or Sudowoodo that got away does not come back in a
   new run with a kept Pokédex.
 - **Silver Comfort:** its SAVE FILES list switches between the runs. Without such a list, the title menu has OTHER FILE.
@@ -123,6 +123,8 @@ The tests are drivers for the engine's `tools/run_driver.sh` and need your own c
   the older mods list Sapphire Look, so listing either would make a loop. It looks for them while the game runs.
 - In the save: `silverTougherTrainers.level`, `sapphireLeaders` and `newGamePlus`. The names come from the earlier mods.
   Renaming them loses progress.
+- A landmark after the cartridge's counts as Kanto for the difficulty, unless `difficulty.lua` lists it or Polished Refresh
+  names it: `exports.difficultyPlaces = { [landmark] = "early" }`, with "early", "late", "kanto", "silver" or "ship".
 - Lyra comes from `mod.find("polished_refresh").exports.lyra`: `sprite`, `class`, `member`, and optionally `ready(save)`,
   `winText` and `starter(save)`. It is read while the game runs. `sapphireLeaders.lyra` is the League level she last
   lost at; she is due while it is lower than `league`.

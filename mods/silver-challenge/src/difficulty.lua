@@ -67,17 +67,26 @@ return function(kit)
 
   -- Landmark numbers are the cartridge's (constants/landmark_constants.asm);
   -- places added by other mods come after them and lie in Kanto, except these of
-  -- Polished Refresh: Goldenrod Harbor, Magnet Tunnel and Cherrygrove Bay, and Routes 47
+  -- Polished Refresh: Goldenrod Harbor, Magnet Tunnel, Cherrygrove Bay, Rugged Road
+  -- and Snowtop Mountain, and Routes 47
   -- and 48 and Yellow Forest. The last three are next to Cianwood, open
   -- early, and have stronger trainers once the League is beaten.
   local BY_CIANWOOD = { [127] = true, [128] = true, [129] = true }
-  local EARLY = { [141] = true, [142] = true, [143] = true }
+  local EARLY = { [141] = true, [142] = true, [143] = true, [144] = true, [145] = true }
+  -- A mod can name its own: exports.difficultyPlaces = { [landmark] = "early" }.
+  local function named(at)
+    local other = mod.find("polished_refresh")
+    local list = other and type(other.exports) == "table" and other.exports.difficultyPlaces
+    local place = type(list) == "table" and list[at]
+    return CURVES[place or 0] and place or nil
+  end
   local ROCKETS = { RADIO_TOWER_1F = true, RADIO_TOWER_2F = true, RADIO_TOWER_3F = true,
     RADIO_TOWER_4F = true, RADIO_TOWER_5F = true, GOLDENROD_UNDERGROUND_WAREHOUSE = true,
     GOLDENROD_UNDERGROUND_SWITCH_ROOM_ENTRANCES = true, GOLDENROD_DEPT_STORE_B1F = true }
   local function placeOf(map)
     local at = map and map.def and tonumber(map.def.landmark) or 0
     if ROCKETS[map and map.id] then return "late" end
+    if at > 94 and named(at) then return named(at) end
     if EARLY[at] then return "early" end
     if BY_CIANWOOD[at] then
       local save = game and game.save
