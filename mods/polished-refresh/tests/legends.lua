@@ -121,7 +121,7 @@ return function(game)
     local asked, was = 0, false for f = 1, 3000 do local s = game.stack:top() local q = w.choicebox and true or false if q and not was then asked = asked + 1 U.wait(12) U.tap(game, asked == 1 and "b" or "a") U.wait(12) end was = q
       if not q and f % 5 == 0 and not idle() then U.tap(game, "a") end U.wait(1) if w.map.id == "LAIRS_FARAWAY_ISLAND" and idle() then break end end end
   expect("faraway", w.map.id == "LAIRS_FARAWAY_ISLAND") shot("faraway") by("FARAWAY_LAWRENCE") at("LAIRS_FARAWAY_ISLAND", 9, 12, "down") by("SAILOR_FARAWAY", "sailor3", "no")
-  at("LAIRS_FARAWAY_JUNGLE", 13, 12, "up") shot("jungle") by("MEW") expect("mew 30", fights.MEW == 30)
+  at("LAIRS_FARAWAY_JUNGLE", 13, 12, "up") shot("jungle") for _ = 1, 5 do if not fights.MEW then by("MEW") end end expect("mew 30", fights.MEW == 30)
   -- celebi
   at("GOLDENROD_POKECENTER_1F", 7, 5, "up") U.wait(5) shot("teala") by("TEALA") expect("gs ball", st("gsBall") == 1)
   at("KURTS_HOUSE", 3, 3, "up") talk("kurt1") expect("kurt has it", st("gsBall") == 2) talk("kurt2") expect("still", st("gsBall") == 2)

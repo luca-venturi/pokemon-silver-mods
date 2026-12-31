@@ -1,7 +1,7 @@
 {
   "id": "silver_comfort",
   "name": "Silver Comfort",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "api": 2,
   "priority": 2300,
   "entry": "main.lua",

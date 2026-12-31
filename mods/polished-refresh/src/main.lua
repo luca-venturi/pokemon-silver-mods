@@ -1,16 +1,21 @@
 -- Polished Refresh, for Pokemon Silver in Gen1Recomp: new places and new stories.
 --
 --   main.lua     the legendaries that got away, the save, and what ties it together
---   rocket.lua   Viridian Forest, the dig under Cinnabar and the last of TEAM ROCKET
+--   lyra.lua     LYRA, your friend from NEW BARK TOWN
+--   rockets.lua  the four who lead TEAM ROCKET, ROUTES 47 and 48 and YELLOW FOREST
+--   kanto.lua    VIRIDIAN FOREST and the old lab under CINNABAR
+--   people.lua   new faces, drawn by tools/people.py
 --   places.lua   the places of the legendaries, and doors in the game's own maps
 --   legends.lua  the scenes of the legendary story
+--   notes.lua    the hints you have been given, for a notepad
 --   stage.lua    what a scene needs: people, words, battles
+--   road.lua     what a map needs: trainers, items, signs and their scripts
 --   land.lua     the ground of the new places, made by tools/
 --
--- The legendary story (who, where and in what order) comes from the ROM hack
--- Polished Crystal by Rangi42 and contributors, github.com/Rangi42/polishedcrystal.
--- The words, the maps and the ROCKET story are this mod's own, and nothing of
--- that project's files is in here. It is not an official part of it.
+-- The stories (who, where and in what order) come from the ROM hack Polished
+-- Crystal by Rangi42 and contributors, github.com/Rangi42/polishedcrystal.
+-- The words, the pictures and the maps are this mod's own, and nothing of that
+-- project's files is in here. It is not an official part of it.
 --
 -- It continues saves made with two earlier mods: New Places & Rocket Story
 -- (silver_new_places) and Legendary Lairs (silver_legends_10).
@@ -55,11 +60,12 @@ return function(mod)
   local World = require("src.world.gen2.World")
 
   mod.options:define({
-    { key = "rocket", type = "toggle", label = "ROCKET STORY", default = true },
+    { key = "johto", type = "toggle", label = "LYRA (RESTART)", default = true },
     { key = "legends", type = "toggle", label = "LEGENDS (RESTART)", default = true },
   })
   -- Read once: it changes the game's own maps and scripts.
   local legendsOn = mod.options:get("legends") ~= false
+  local johtoOn = mod.options:get("johto") ~= false
 
   local function save() return mod.game and mod.game.save end
 
@@ -236,7 +242,7 @@ return function(mod)
   local texts = 0
 
   local kit = { mod = mod, legends = LEGENDS, isCaught = isCaught, wrap = wrap, Land = part("land.lua"),
-    legendsOn = legendsOn, recall = recall, remember = remember,
+    legendsOn = legendsOn, johtoOn = johtoOn, recall = recall, remember = remember,
     -- number of a new place name -> the game's own place beside it on the map
     marks = {} }
   function kit.isMet(species) return isCaught(species) or recall("roams_" .. species) end
@@ -251,14 +257,45 @@ return function(mod)
     local id = FlagIds.events(mod.game.data.gen2Constants)[name]
     return id ~= nil and world.events:get(id) or false
   end
-  function kit.badge(name) return FieldMoves.hasBadge(save(), name) end
+  function kit.setFlag(name, value)
+    local id = type(name) == "number" and name or FlagIds.events(mod.game.data.gen2Constants)[name]
+    local events = mod.game.world and mod.game.world.events
+    if id and events and events:get(id) ~= value then events:set(id, value) end
+  end
+  function kit.eventSet(id)
+    local events = mod.game.world and mod.game.world.events
+    return events and events:get(id) or false
+  end
+  function kit.champion()
+    return save() and require("src.core.gen2.HallOfFame").hasEntered(save()) or false
+  end
+  function kit.badge(name)
+    if FieldMoves.hasBadge(save(), name) then return true end
+    local kanto = save().player and save().player.kantoBadges or {}
+    for index, id in ipairs(FieldMoves.KANTO_BADGES) do
+      if id == name then return kanto[name] or kanto[index] or false end
+    end
+    return false
+  end
   function kit.warp(map, x, y, dir) return mod.world:warpTo(map, x, y, dir) end
   kit.Stage = part("stage.lua")(kit)
+  part("people.lua")(kit)
+  kit.Road = part("road.lua")(kit)
   local places = part("places.lua")(kit)
+  kit.Stage.on = legendsOn
   part("legends.lua")(kit)
-  local rocket = part("rocket.lua")(kit)
+  kit.Stage.on = true
+  local kanto = part("kanto.lua")(kit)
+  kit.Stage.on = johtoOn
+  local rockets = part("rockets.lua")(kit)
+  part("lyra.lua")(kit)
+  kit.Stage.on = true
+  part("notes.lua")(kit)
   function kit.sync()
     places.sync(mod.game and mod.game.world, recall("story_rainbowWing") or kit.isMet("HO_OH"))
+    kanto.sync()
+    rockets.sync()
+    kit.Road.sync()
   end
 
   -- Before a map is built, so that it is built right.
@@ -266,7 +303,6 @@ return function(mod)
   function World:setMap(...)
     if self.events and save() then
       kit.sync()
-      rocket.sync()
     end
     return setMap(self, ...)
   end
@@ -303,7 +339,6 @@ return function(mod)
     local world = mod.world:overworld()
     if not world then return end
     kit.sync()
-    rocket.sync()
     rescue()
     kit.Stage.refresh()
   end)
@@ -346,12 +381,23 @@ return function(mod)
   end
   local regionOf = Nests.regionOf
   function Nests.regionOf(landmark, data)
-    if kit.marks[landmark] then return "kanto" end
+    if kit.marks[landmark] then return landmark >= 127 and "johto" or "kanto" end
     return regionOf(landmark, data)
   end
   -- The map cursor walks the cartridge's own places in order, so it leaves a new
   -- place from the one beside it instead of through a gap in the list.
   local Gear = require("src.ui.gen2.Pokegear")
+  local gearRegion, worldRegion = Gear.region, World.region
+  function Gear:region()
+    local current = self.landmarks and self.landmarks.landmarks and self.landmarks.landmarks[self.currentLandmark]
+    if current and kit.marks[current.index] then return Nests.regionOf(current.index) end
+    return gearRegion(self)
+  end
+  function World:region()
+    local mark = self.map and self.map.def and self.map.def.landmark
+    if kit.marks[mark] then return Nests.regionOf(mark) end
+    return worldRegion(self)
+  end
   local step = Gear.stepMapCursor
   function Gear:stepMapCursor(delta)
     local beside = kit.marks[self:mapCursorIndex()]
@@ -368,8 +414,11 @@ return function(mod)
     if encounters and legendsOn then clearTables(encounters) end
     if game and game.data then
       -- The dig comes first: it is the second door on CINNABAR ISLAND.
-      rocket.build(game.data)
+      kanto.build(game.data)
       places.build(game.data)
+      rockets.build(game.data)
+      if kit.neighbours then kit.neighbours(game.data) end
+      kit.Road.build(game.data)
       if legendsOn then kit.shrine(game.data) end
       for _, one in ipairs(kit.Stage.teams) do
         game.data.gen2Trainers.classes[one.class].trainers[one.member] = one.record
@@ -377,7 +426,6 @@ return function(mod)
     end
     if mod.world:overworld() and save() then
       kit.sync()
-      rocket.sync()
       kit.Stage.refresh()
     end
   end, -10000)

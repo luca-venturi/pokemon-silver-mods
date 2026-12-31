@@ -6,12 +6,14 @@ return function(game)
   local function people() local t = {} for _, p in ipairs(w.npcs) do t[p.def.name or p.def.sprite] = true end return t end
   local Runtime = require("src.mods.Runtime") local E = game.data.gen2Encounters
   local function roll(species, map) return Runtime.call("encounter.roll", function() return { species = species, level = 9, slot = 1 } end, E, { kind = "wild", mapId = map, terrain = "grass", daytime = "DAY", rng = math.random }) end
-  game.save.player.kantoBadges = { EARTH = true }
-  w:setMap("VIRIDIAN_FOREST", 14, 6, "down") U.wait(20)
   local on = not os.getenv("NOOPT")
-  expect("rockets " .. tostring(on), (people().SPRITE_ROCKET or false) == on)
-  w.events:set(1984, true) w:setMap("CINNABAR_ISLAND", 8, 8, "up") U.wait(20)
-  expect("guard " .. tostring(on), (people().SPRITE_ROCKET or false) == on)
+  game.save.modData.polished_refresh = { story_lyraHello = true }
+  w:setMap("ELMS_LAB", 4, 7, "up") U.wait(20) expect("Lyra " .. tostring(on), (people().LAIRS_LYRA_LAB or false) == on)
+  local names = game.data.trainers.classes.EXECUTIVEM.trainers expect("Executives " .. tostring(on), (names[1].name == "ARCHER") == on)
+  w:setMap("LAIRS_ROUTE_48", 9, 8, "up") U.wait(20) expect("Archer " .. tostring(on), (people().LAIRS_ARCHER or false) == on)
+  w:setMap("LAIRS_YELLOW_FOREST", 22, 30, "up") U.wait(20) print("in Yellow Forest", w.map.id)
+  game.save.player.kantoBadges = { VOLCANO = true }
+  w:setMap("CINNABAR_ISLAND", 8, 8, "up") U.wait(20) expect("Blaine is there either way", people().SPRITE_BLAINE)
   w.events:set(28, true)
   w:setMap("LAIRS_SEAFOAM_LAIR", 13, 14, "up") U.wait(20) expect("Articuno " .. tostring(on), (people().LAIRS_ARTICUNO or false) == on)
   w:setMap("LAIRS_SHAMOUTI_ISLAND", 10, 12, "down") U.wait(20) Runtime.emit("save.loaded", { save = game.save }) U.wait(60)

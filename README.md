@@ -8,9 +8,9 @@ Nintendo game in this repository.
 
 | Mod | In short | Status |
 | --- | --- | --- |
-| [Silver Comfort](mods/silver-comfort) | Small things that make playing easier. | [Download 1.2.2](dist/silver-comfort.zip) |
+| [Silver Comfort](mods/silver-comfort) | Small things that make playing easier. | [Download 1.2.3](dist/silver-comfort.zip) |
 | [Silver 251](mods/silver-251) | All 251 Pokémon in one game, without trading. | [Download 1.1.0](dist/silver-251.zip) |
-| [Polished Refresh](mods/polished-refresh) | New places and stories. | [Download 1.0.0](dist/polished-refresh.zip) |
+| [Polished Refresh](mods/polished-refresh) | New places and stories. | [Download 1.1.0](dist/polished-refresh.zip) |
 | [Silver Challenge](mods/silver-challenge) | For when the game gets too easy. | [Download 1.1.0](dist/silver-challenge.zip) |
 
 All four are out and work together. You can also use any of them alone.
@@ -50,13 +50,17 @@ The 11 legendaries come with Polished Refresh. With both mods on, all 251 can be
 New places and stories.
 
 - All 11 legendaries, each with a place and a story: from Lawrence the collector to Celebi's journey into the past
-- Places to explore: Faraway Island, Shamouti Island, Seafoam Islands, Cerulean Cave, the Pokémon Mansion and more
-- Viridian Forest, and a Team Rocket story after you beat Blue
 - A legendary that gets away roams until you catch it
+- Lyra, who starts out from New Bark Town with you, battles you and later goes for the badges herself
+- Team Rocket's four Executives with names and new lines, and Jessie, James and Meowth
+- Routes 47 and 48 and Yellow Forest
+- More to explore: Viridian Forest, Faraway Island, Shamouti Island, Seafoam Islands, Cerulean Cave, the Pokémon
+  Mansion, and the old lab under Cinnabar's volcano
 
-The story of the legendary Pokémon is taken from [Polished Crystal](https://github.com/Rangi42/polishedcrystal)
-by Rangi42 and contributors. Polished Refresh is a separate fan mod. It is not an official part of that
-project, and its authors have not reviewed or endorsed it.
+The stories and places, not only those of the legendary Pokémon, follow
+[Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. The texts, maps and
+pictures are our own. Polished Refresh is a separate fan mod. It is not an official part of that project, and its
+authors have not reviewed or endorsed it.
 
 ### [Silver Challenge](mods/silver-challenge)
 
@@ -91,7 +95,7 @@ docs/DEVELOPMENT.md    how to set up, test, release, and what to watch out for
 Based on the Pokemon Gen 1 Recompilation Project by BOIS CLUB GAMES, LLC
 (https://github.com/bryanthaboi/gen1recomp).
 
-The legendary story in Polished Refresh is taken from
+The stories and places in Polished Refresh follow
 [Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. Other ideas in these
 mods come from it too. This is not an official part of that project.
 

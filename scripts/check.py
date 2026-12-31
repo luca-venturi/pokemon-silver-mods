@@ -6,7 +6,8 @@ NAMES=re.compile(r'\.(gb|gbc|gba|sav|srm|bps|ips|ups|blk|bin)$|(^|/)(trainers\.p
 LOGO=bytes.fromhex('ceed6666cc0d000b03730083000c000d')      # in every Game Boy ROM
 GBA=bytes.fromhex('24ffae51699aa2213d84820a84e409ad')       # in every Game Boy Advance ROM
 MAIL=re.compile(rb'[\w.+-]+@[\w-]+\.[a-z]{2,}',re.I)
-PICTURES=set()   # our own drawings outside src/sprites/
+# our own drawings outside src/sprites/, made by mods/polished-refresh/tools/people.py
+PICTURES={f'mods/polished-refresh/src/art/{n}.png' for n in ('lyra','lyra_battle','yellow')}
 bad=[]
 def look(name,data,inside=''):
     full=inside+name

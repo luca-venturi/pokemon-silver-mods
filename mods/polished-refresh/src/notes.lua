@@ -1,0 +1,111 @@
+-- What somebody has told you and what hasn't happened yet, for a notepad.
+-- `mod.exports.notes()` gives a list of { id, title, text, group }; a hint is in it
+-- from the moment it was said until its event is over. Nothing here changes the save.
+return function(kit)
+  local mod, S = kit.mod, kit.Stage
+  local get, met, caught, recall = S.get, kit.isMet, kit.isCaught, kit.recall
+  local BEASTS = { "RAIKOU", "ENTEI", "SUICUNE" }
+  local ORDER = { "RAIKOU", "ENTEI", "SUICUNE", "ARTICUNO", "ZAPDOS", "MOLTRES", "LUGIA", "HO_OH", "MEWTWO", "MEW", "CELEBI" }
+
+  local function left(list, test)
+    local out = {}
+    for _, id in ipairs(list) do if not test(id) then out[#out + 1] = S.name(id) end end
+    return out
+  end
+  local function join(names)
+    if #names < 2 then return names[1] or "" end
+    return table.concat(names, ", ", 1, #names - 1) .. " and " .. names[#names]
+  end
+
+  local function legends(note)
+    local function flag(name) return kit.flag(mod.game.world, name) end
+    for _, id in ipairs(ORDER) do
+      if recall("roams_" .. id) and not caught(id) then
+        note("roams_" .. id, S.name(id), S.name(id) .. " got away. It roams " .. kit.legends[id].near .. " now.")
+      end
+    end
+    if get("heardBell") and not flag("EVENT_CLEARED_RADIO_TOWER") then
+      note("bell", "TIN TOWER", "SAGE in ECRUTEAK: The TIN TOWER opens only for the sound of a CLEAR BELL.")
+    end
+    local waiting = left(BEASTS, met)
+    if get("sawBeasts") and #waiting > 0 then
+      note("beasts", "TIN TOWER", "The CLEAR BELL rang. On the ground floor of the TIN TOWER wait " .. join(waiting) .. ".")
+    end
+    if get("heardHoOh") and not get("rainbowWing") and not met("HO_OH") then
+      local missing = left(BEASTS, caught)
+      note("trust", "HO-OH", #missing > 0 and "SAGE in the TIN TOWER: It comes to somebody whom all three trust. Still to catch: " .. join(missing) .. "."
+        or kit.champion() and "SAGE in the TIN TOWER: All three trust you. Come back to us."
+        or "SAGE in the TIN TOWER: Beat the ELITE FOUR, then come back to us.")
+    end
+    if get("rainbowWing") and not met("HO_OH") then
+      note("hooh", "HO-OH", "SAGE in the TIN TOWER: It's waiting for you on the roof.")
+    end
+    if get("metLawrence") and not get("orangeTicket") then
+      note("ferry", "SHAMOUTI ISLAND", "LAWRENCE in VERMILION: The SEAGALLOP FERRY sails to SHAMOUTI ISLAND. A legend was said to live there.")
+    end
+    if get("lawrenceZapdos") and not met("ZAPDOS") then
+      note("zapdos", "ZAPDOS", "LAWRENCE on ROUTE 10: It's on the roof of ROCK TUNNEL. The way up is inside.")
+    end
+    if get("lawrenceAngry") and not get("silverWing") then
+      note("shrine", "LAWRENCE", "LAWRENCE waits behind the forest of SHAMOUTI ISLAND, by the broken shrine. The ferry leaves from VERMILION CITY.")
+    end
+    if get("silverWing") and not met("LUGIA") then
+      note("lugia", "LUGIA", "LAWRENCE on SHAMOUTI ISLAND: Take the SILVER WING to the chamber under a waterfall in the WHIRL ISLANDS.")
+    end
+    if get("seaMap") and not get("sailedFaraway") then
+      note("seamap", "OLD SEA MAP", "Written on the map: \"It wants to play.\" A sailor of the SEAGALLOP FERRY in VERMILION might read it.")
+    elseif get("sailedFaraway") and not met("MEW") then
+      note("mew", "FARAWAY ISLAND", "On the OLD SEA MAP: \"It wants to play.\" Look in the jungle of FARAWAY ISLAND.")
+    end
+    if not mod.find("gmarcs_gen2_celebi_time_travel") and not met("CELEBI") then
+      local ball = get("gsBall") or 0
+      if ball == 1 then
+        note("gsball", "GS BALL", "TEALA in GOLDENROD: Somebody who makes BALLS can tell you more. KURT lives in AZALEA TOWN.")
+      elseif ball == 2 then
+        note("gsball", "GS BALL", "KURT in AZALEA TOWN: Let me have a good look at the GS BALL. Come back tomorrow.")
+      elseif ball == 3 then
+        note("gsball", "GS BALL", "KURT in AZALEA TOWN: ILEX FOREST is restless. There's only trees in there, and that little shrine.")
+      end
+    end
+  end
+
+  local function story(note)
+    if get("heardBlaine") and not kit.eventSet(kit.LAB_DONE) then
+      note("lab", "CINNABAR LAB", "BLAINE on CINNABAR: Something still hums in the cellar under the volcano. The way in is by the sign.")
+    elseif get("heardBlaine") and not kit.eventSet(kit.LAB_REWARD) then
+      note("lab", "BLAINE", "The hum under CINNABAR has stopped. BLAINE is waiting outside.")
+    end
+    if not kit.johtoOn then return end
+    if get("lyraHello") and not get("lyraFirst") and not kit.flag(mod.game.world, "EVENT_GOT_MYSTERY_EGG_FROM_MR_POKEMON") then
+      note("elm", "PROF.ELM", "LYRA in NEW BARK TOWN: PROF.ELM wants to see us both. The lab is the big house.")
+    end
+    if get("lyraWarning") and not kit.flag(mod.game.world, "EVENT_CLEARED_SLOWPOKE_WELL") then
+      note("slowpoke", "SLOWPOKE", "LYRA on ROUTE 32: There isn't one SLOWPOKE left in AZALEA TOWN, and somebody in black is behind it.")
+    end
+    if get("lyraCoin") and not get("petrelGate") then
+      note("yellow", "YELLOW FOREST", "LYRA in OLIVINE: A cave in the cliffs north of CIANWOOD leads to a forest full of PIKACHU. People in black closed it.")
+    end
+    if get("lyraMortar") and not kit.badge("GLACIER") then
+      note("mahogany", "MAHOGANY TOWN", "LYRA on ROUTE 42: The next GYM is in MAHOGANY TOWN. In the shop there everybody whispers.")
+    end
+    if get("lyraGoodbye") and not kit.champion() then
+      note("league", "THE LEAGUE", "LYRA in NEW BARK TOWN: Beyond the water is the road to the LEAGUE. Go and become the CHAMPION!")
+    end
+    if get("lyraSetsOut") and not get("lyraChampion") then
+      local stop = kit.tour()
+      note("lyra", "LYRA", stop and "LYRA: I'm off to win all eight BADGES. Come and see me at the GYM in " .. stop .. "!"
+        or "LYRA: Eight BADGES for me, too! Next stop: INDIGO PLATEAU. Will you come?")
+    end
+  end
+
+  function mod.exports.notes()
+    local out = {}
+    if not (mod.game and mod.game.save and mod.game.world) then return out end
+    local function into(group)
+      return function(id, title, text) out[#out + 1] = { id = id, title = title, text = text, group = group } end
+    end
+    if kit.legendsOn then legends(into("LEGENDS")) end
+    story(into("STORY"))
+    return out
+  end
+end

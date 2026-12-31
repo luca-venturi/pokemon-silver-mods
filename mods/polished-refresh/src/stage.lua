@@ -206,19 +206,22 @@ return function(kit)
   end
 
   local classes = {}
-  for class in pairs({ GENTLEMAN = 1, EXECUTIVEM = 1 }) do classes[class] = assert(mod.content.trainers:get(class)).index end
   S.teams = {}
   local used = 220
   function S.team(class, name, list)
     used = used + 1
+    classes[class] = classes[class] or assert(mod.content.trainers:get(class), class).index
     local party = {}
     for species, level, moves in list:gmatch("([%u%d_]+) (%d+)([^,]*)") do
-      local row = { species = species, level = tonumber(level), moves = {} }
-      for move in moves:gmatch("[%u_%d]+") do row.moves[#row.moves + 1] = move end
+      local row = { species = species, level = tonumber(level) }
+      for move in moves:gmatch("[%u_%d]+") do
+        row.moves = row.moves or {}
+        row.moves[#row.moves + 1] = move
+      end
       party[#party + 1] = row
     end
     S.teams[#S.teams + 1] = { class = class, member = used, record = { id = "LAIRS_" .. name .. used, index = used,
-      name = name, party = party, trainerType = "TRAINERTYPE_MOVES" } }
+      name = name, party = party, trainerType = party[1].moves and "TRAINERTYPE_MOVES" or "TRAINERTYPE_NORMAL" } }
     return { classes[class], used }
   end
   function S.duel(vm, team, lost)
@@ -229,29 +232,57 @@ return function(kit)
     settle(vm)
     return true
   end
+  -- A battle between friends: losing it costs nothing, and both teams are well
+  -- again after it. Returns whether you won.
+  local BATTLE_TYPE, CAN_LOSE = 3, 1
+  function S.spar(vm, team, lost, won)
+    vm.writeVarFn(BATTLE_TYPE, CAN_LOSE)
+    vm.winLossArmed, vm.winTextOverride, vm.lossTextOverride = true, lost, won
+    local outcome = coroutine.yield({ kind = "battle", trainer = vm:lookupTrainer(team[1], team[2]) })
+    vm.winLossArmed, vm.winTextOverride, vm.lossTextOverride = nil, nil, nil
+    settle(vm)
+    world():healParty()
+    return outcome == "win"
+  end
+
+  -- Hands over an ordinary item. False when the bag is full.
+  function S.give(vm, id, count)
+    count = count or 1
+    local data = mod.game.data
+    if not require("src.inventory.Bag").add(mod.game.save, id, count, data) then
+      S.say(vm, "Your bag is full!")
+      return false
+    end
+    S.sfx("Sfx_Item")
+    local name = data.items[id].name
+    S.say(vm, "{PLAYER} received " .. (count > 1 and count .. " " .. name .. "S" or name) .. "!")
+    return true
+  end
 
   ----------------------------------------------------------------
   -- Who stands where, and what starts by itself
   ----------------------------------------------------------------
   local actors, byMap, triggers = {}, {}, {}
+  -- Whether the part of the story being set up is switched on in the options.
+  S.on = true
   -- { id, map, x, y, sprite, palette, stance, when = function, talk = function(vm, npc) }
   function S.actor(one)
-    one.sprite = "SPRITE_" .. one.sprite
+    one.sprite, one.on = "SPRITE_" .. one.sprite, S.on
     actors[one.id] = one
     byMap[one.map] = byMap[one.map] or {}
     table.insert(byMap[one.map], one)
   end
   -- fn() is asked on `map` whenever the player stands still; it may S.play.
   function S.trigger(map, fn)
+    if not S.on then return end
     triggers[map] = triggers[map] or {}
     table.insert(triggers[map], fn)
   end
   function S.visit(mapId)
-    if not kit.legendsOn then return end
     local w = world()
     if not (w and w.events and mod.game.save) then return end
     for _, one in ipairs(byMap[mapId] or {}) do
-      if one.when() then
+      if one.on and one.when() then
         S.put(one.id, one.sprite, one.palette, one.x, one.y, one.stance, mapId)
       else
         S.remove(one.id, mapId)
@@ -263,7 +294,7 @@ return function(kit)
   local tickFrameClocks = World.tickFrameClocks
   function World:tickFrameClocks(...)
     local result = tickFrameClocks(self, ...)
-    local list = kit.legendsOn and self.map and triggers[self.map.id]
+    local list = self.map and triggers[self.map.id]
     if list and S.idle() then
       for _, fn in ipairs(list) do if fn(self.player.cellX, self.player.cellY) then break end end
     end

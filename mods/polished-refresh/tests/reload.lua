@@ -13,7 +13,7 @@ return function(game)
     print("export", tag, ok, type(a) == "string" and #a > 100 and "bytes" or type(a) == "table" and "table" or a, b)
     if ok and a then local ok2, d = pcall(G2.decode, a, "silver", require("src.save_convert.SaveConvert").importSav and data) print("  back", ok2, ok2 and d and d.position and d.position.map or d) end
   end
-  for _, m in ipairs { {"LAIRS_SEAFOAM_LAIR",13,12},{"LAIRS_ROCK_TUNNEL_ROOF",13,11},{"LAIRS_SHAMOUTI_ISLAND",10,12},{"LAIRS_FARAWAY_JUNGLE",13,12},{"LAIRS_CERULEAN_LAIR",15,9},{"TIN_TOWER_1F",9,14},{"LAIRS_PAST_LAB",11,13},{"VERMILION_CITY",23,24} } do
+  for _, m in ipairs { {"LAIRS_SEAFOAM_LAIR",13,12},{"LAIRS_ROCK_TUNNEL_ROOF",13,11},{"LAIRS_SHAMOUTI_ISLAND",10,12},{"LAIRS_FARAWAY_JUNGLE",13,12},{"LAIRS_CERULEAN_LAIR",15,9},{"TIN_TOWER_1F",9,14},{"LAIRS_PAST_LAB",11,13},{"LAIRS_YELLOW_FOREST",22,30},{"LAIRS_ROUTE_48",9,8},{"LAIRS_LYRAS_ROOM",5,4},{"VERMILION_CITY",23,24} } do
     game.world:setMap(m[1], m[2], m[3], "down") U.wait(40)
     print("write", m[1], pcall(game.writeSave, game), game.save.position and game.save.position.map)
     if m[1] == "VERMILION_CITY" then export(m[1]) end

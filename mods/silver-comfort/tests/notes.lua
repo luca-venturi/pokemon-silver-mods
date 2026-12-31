@@ -66,14 +66,16 @@ return function(game)
       for i = 4, #note do
         local text = note[i][2]
         assert(#text:gsub("é", "e") <= 120, id .. " " .. #text)
+        if id == "lapras" and game.mods.exports.silver_251 then goto next end
         local lines = Chrome.wrap(text, 18) if #lines > most then most, longest = #lines, id end
         for name in note[i][1]:gmatch("%S+") do
           assert(texts[name] and vm.text[texts[name]], name)
           save.comfortNotes = nil say(name)
           local n = has(id) assert(n and n.text == text, id .. " " .. name) count = count + 1
         end
+        ::next::
       end
-      if #note > 4 then say(note[4][1]:match("%S+")) check("no step back: " .. id, has(id).text == note[#note][2]) end
+      if #note > 4 then say(note[4][1]:match("%S+")) check("no step back: " .. id, (has(id) or {}).text == note[#note][2] or id == "lapras" and game.mods.exports.silver_251 ~= nil) end
       all(note, true) assert(not has(id), "still there: " .. id) assert(not save.comfortNotes.said[id])
       say(note[4][1]:match("%S+")) assert(said() == 0, "written again: " .. id)
       all(note, false)

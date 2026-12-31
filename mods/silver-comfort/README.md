@@ -1,6 +1,6 @@
 # Silver Comfort
 
-Small things that make Pokémon Silver easier to play. Version 1.2.2.
+Small things that make Pokémon Silver easier to play. Version 1.2.3.
 
 **Download:** [silver-comfort.zip](../../dist/silver-comfort.zip). Do not unpack it. Import it as a mod
 for Silver and start the game again.
@@ -100,6 +100,7 @@ dot marks what you haven't opened yet. A opens a note, and LEFT and RIGHT turn t
 
 ## Versions
 
+- 1.2.3: notes on the same matter from two mods no longer share one red dot.
 - 1.2.2: with Silver 251, the note about Lapras no longer says Friday while Lapras is there every day.
 - 1.2.1: a few notes worded differently.
 - 1.2.0: the notepad.

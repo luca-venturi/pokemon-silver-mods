@@ -11,10 +11,7 @@ return function(kit)
 
   local function all(list, test) for _, id in ipairs(list) do if not test(id) then return false end end return true end
   local function flag(name) return kit.flag(world(), name) end
-  local function champion()
-    local hall = mod.game.save.hallOfFame
-    return hall and (hall.count or 0) > 0 or false
-  end
+  local champion = kit.champion
   local function key(vm, name)
     sfx("Sfx_KeyItem")
     say(vm, "{PLAYER} received the " .. name .. "!")
@@ -313,6 +310,7 @@ return function(kit)
     if ready() then return giveWing(vm) end
     if met("HO_OH") then return say(vm, "SAGE: The bells are ringing again. I had almost forgotten the sound.") end
     if get("rainbowWing") then return say(vm, "SAGE: Climb to the roof. The bird of many colors is waiting for you.") end
+    set("heardHoOh")
     if not all(BEASTS, caught) then
       return say(vm, "SAGE: Three POKéMON died in the fire. The bird of many colors gave them life again: RAIKOU, ENTEI and SUICUNE."
         .. "\fIt will show itself to somebody whom all three of them trust.")
@@ -376,7 +374,7 @@ return function(kit)
         local p = world().player
         return not bell() and kit.badge("FOG") and p and p.cellY > 7
       end,
-      talk = function(vm) say(vm, "SAGE: MORTY sent word that you're a fine trainer.\fBut the TIN TOWER opens only for the sound of a CLEAR BELL. Do you carry one? No? Then I'm sorry.") end }
+      talk = function(vm) set("heardBell") say(vm, "SAGE: MORTY sent word that you're a fine trainer.\fBut the TIN TOWER opens only for the sound of a CLEAR BELL. Do you carry one? No? Then I'm sorry.") end }
   end
 
   ----------------------------------------------------------------
@@ -396,7 +394,7 @@ return function(kit)
     talk = function(vm) say(vm, "A diary, scorched at the edges:\f\"Summer. Our guide led us to a clearing in the jungle. It was there, pink and small, and it laughed at us.\f\"We have a name for it now: MEW.\"") end }
   S.actor { id = "DIARY2", map = "LAIRS_MANSION_B1F", x = 14, y = 8, sprite = "PAPER", palette = "BROWN", stance = "still", when = always,
     talk = function(vm) say(vm, "A diary, scorched at the edges:\f\"Winter. MEW has a child, if you can call it that. We wrote MEWTWO on the tank.\f\"Autumn. It broke the third door today. None of us can hold it, and it knows...\"") end }
-  S.actor { id = "MEW", map = "LAIRS_FARAWAY_JUNGLE", x = 13, y = 9, sprite = "FAIRY", palette = "PINK", stance = "wander",
+  S.actor { id = "MEW", map = "LAIRS_FARAWAY_JUNGLE", x = 11, y = 9, sprite = "FAIRY", palette = "PINK", stance = "wander",
     when = function() return not met("MEW") end,
     talk = function(vm, npc)
       S.cry("MEW")
@@ -532,7 +530,7 @@ return function(kit)
     S.cry("CELEBI")
     S.hop(vm, celebi, 3)
     say(vm, "CELEBI came out of its BALL! It's dancing around the shrine!")
-    local lyra = S.arrive(vm, "LYRA", "SPRITE_LASS", "RED")
+    local lyra = S.arrive(vm, "LYRA", "SPRITE_LYRA", "RED")
     say(vm, "LYRA: {PLAYER}? It's me, LYRA, from NEW BARK TOWN! Is that... CELEBI?"
       .. "\fThere's a legend about this shrine. They say CELEBI can cross time here, and take along the people it likes.")
     S.cry("CELEBI")
@@ -542,7 +540,7 @@ return function(kit)
 
     -- Three years ago, on the way to VICTORY ROAD.
     leap(vm, "LAIRS_PAST_ROUTE_22", 22, 5, "right")
-    lyra = S.put("LYRA", "SPRITE_LASS", "RED", 21, 5, "right")
+    lyra = S.put("LYRA", "SPRITE_LYRA", "RED", 21, 5, "right")
     say(vm, "LYRA: Where are we? This looks like ROUTE 22, but it's so quiet. Shh! Somebody's there!")
     local boss = S.put("BOSS", "SPRITE_ROCKET", "BROWN", 27, 4, "right")
     local son = S.put("SON", "SPRITE_RIVAL", "RED", 26, 4, "right")
@@ -625,7 +623,7 @@ return function(kit)
     set("timeTravel")
     leap(vm, SHRINE, home.x, home.y, home.dir)
 
-    lyra = S.arrive(vm, "LYRA", "SPRITE_LASS", "RED")
+    lyra = S.arrive(vm, "LYRA", "SPRITE_LYRA", "RED")
     say(vm, "LYRA: {PLAYER}! You're back! CELEBI brought me home, and then you were gone, and I was so worried!"
       .. "\fGIOVANNI, MEWTWO, the lab... So that's how it all began.\fThe past can't be changed. But we know it now, and that's worth something."
       .. "\fI should get home, too. Grandpa must be looking for me. Take care of CELEBI!")

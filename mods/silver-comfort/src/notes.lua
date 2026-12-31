@@ -5,7 +5,8 @@
 --
 -- In the save: comfortNotes = {
 --   said = { id = { line, order } }   the notes, as line numbers in notelist.lua
---   read = { id = text }              the texts that were opened
+--   read = { id = text }              the texts that were opened; "mod:id" for
+--                                     a note of another mod
 --   count                             for the order }
 return function(kit)
   local mod = kit.mod
@@ -159,7 +160,7 @@ return function(kit)
         end
         for _, note in ipairs(ok and type(given) == "table" and given or {}) do
           if type(note) == "table" and note.id and note.title and note.text then
-            out[#out + 1] = { id = tostring(note.id), title = tostring(note.title),
+            out[#out + 1] = { id = id .. ":" .. tostring(note.id), title = tostring(note.title),
               text = tostring(note.text), group = note.group }
           end
         end

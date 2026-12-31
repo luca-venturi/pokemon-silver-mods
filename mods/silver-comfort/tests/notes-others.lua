@@ -24,7 +24,7 @@ return function(game)
     save.player.kantoBadges = {} for _, b in ipairs(FM.KANTO_BADGES) do save.player.kantoBadges[b] = true end
     require("src.core.gen2.HallOfFame").record(save).entered = true
     save.sapphireLeaders = { round = 1, done = {}, league = 0, called = "FALKNER" }
-    check("a leader asks", ids() == "REMATCH/challenge_leader", ids()) shot("1-challenge") U.tap(game, "a") U.wait(5) shot("2-challenge-note")
+    check("a leader asks", ids() == "REMATCH/silver_challenge:challenge_leader", ids()) shot("1-challenge") U.tap(game, "a") U.wait(5) shot("2-challenge-note")
     save.sapphireLeaders.done.FALKNER = true check("and is beaten", ids() == "", ids())
   end
 
@@ -32,9 +32,13 @@ return function(game)
   local own = exports.polished_refresh.notes print("T", "ok", "polished_refresh has notes", own ~= nil)
   local given = { { id = "a", title = "ONE", text = "First.", group = "LEGENDS" }, { id = "b", title = "TWO", text = "Second.", group = "ODD" }, { id = "c" } }
   exports.polished_refresh.notes = function() return given end
-  check("groups", ids() == "STORY/b LEGENDS/a", ids())
-  U.tap(game, "a") U.wait(5) check("read is kept", save.comfortNotes.read.b == "Second.")
-  given = { given[1] } check("gone when the other mod says so", ids() == "LEGENDS/a" and save.comfortNotes.read.b == nil, ids())
+  check("groups", ids() == "STORY/polished_refresh:b LEGENDS/polished_refresh:a", ids())
+  U.tap(game, "a") U.wait(5) check("read is kept", save.comfortNotes.read["polished_refresh:b"] == "Second.")
+  save.comfortNotes = { count = 1, said = { slowpoke = { 1, 1 } }, read = {} } given[2].id = "slowpoke"
+  local both = open() U.tap(game, "a") U.wait(3) U.tap(game, "right") U.wait(3) both = open().notes
+  check("the same id twice, read apart", #both == 3 and not both[1].fresh and not both[2].fresh, #both) given[2].id = "b"
+  save.comfortNotes = { read = { ["polished_refresh:b"] = "Second." } }
+  given = { given[1] } check("gone when the other mod says so", ids() == "LEGENDS/polished_refresh:a" and save.comfortNotes.read["polished_refresh:b"] == nil, ids())
   exports.polished_refresh.notes = function() error("broken") end check("a broken list does no harm", ids() == "", ids())
   exports.polished_refresh.notes = function() return "nonsense" end check("nor does nonsense", ids() == "", ids())
   exports.polished_refresh.notes = own

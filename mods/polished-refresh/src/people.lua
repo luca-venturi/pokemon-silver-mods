@@ -1,0 +1,27 @@
+-- The new faces: walking pictures and battle portraits, all drawn for this mod.
+return function(kit)
+  local mod = kit.mod
+  local art = mod.path .. "/art/"
+  for id, name in pairs({ SPRITE_LYRA = "lyra", SPRITE_YELLOW = "yellow" }) do
+    mod.content.sprites:register(id, { id = id, image = art .. name .. ".png", frames = 6, walker = true,
+      spriteType = "WALKING_SPRITE", palette = "PAL_OW_RED", paletteId = 0 })
+  end
+  -- Trainer classes of their own. The cartridge numbers its classes up to 66.
+  local function class(id, index, like, name, pic)
+    local base = assert(mod.content.trainers:get(like), like)
+    mod.content.trainers:register(id, { id = id, index = index, name = name, pic = pic, trueColor = pic and true or nil,
+      baseMoney = base.baseMoney, encounterMusic = base.encounterMusic, items = {}, attributes = base.attributes, trainers = {} })
+  end
+  class("LYRA", 201, "COOLTRAINERF", "FRIEND", art .. "lyra_battle.png")
+  class("YELLOW", 202, "PICNICKER", "TRAINER")
+  -- Until YELLOW has a portrait, another class lends one.
+  function kit.portraits(data)
+    local hud = data.gen2MenuGfx and data.gen2MenuGfx.battleHud
+    local class = data.gen2Trainers.classes.YELLOW
+    if class and not class.pic and hud and hud.trainerPics then
+      class.pic = hud.trainerPics.PICNICKER
+      local colors = data.gen2Palettes and data.gen2Palettes.trainers
+      if colors and not colors.YELLOW then colors.YELLOW = colors.PICNICKER end
+    end
+  end
+end

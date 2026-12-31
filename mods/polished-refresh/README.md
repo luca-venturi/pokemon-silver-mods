@@ -1,12 +1,12 @@
 # Polished Refresh
 
-New places and new stories for **Pokémon Silver** in Gen1Recomp: the legendary story of Polished
-Crystal, and the last of Team Rocket. Version 1.0.0.
+New places and new stories for **Pokémon Silver** in Gen1Recomp, after the ROM hack Polished Crystal:
+Lyra, the four Rocket Executives, Yellow Forest and the legendaries. Version 1.1.0.
 
-**Credit.** The legendary story, meaning who appears, where, when and in what order, comes from
+**Credit.** The stories, meaning who appears, where, when and in what order, come from
 [Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. The dialogue,
-the maps and the Team Rocket story are our own. No files of Polished Crystal are in this mod, and it is
-not an official part of that project.
+the maps and the pictures are our own. No files of Polished Crystal are in this mod, and it is not an
+official part of that project.
 
 There are no new Pokémon. The Pokédex stays at 251.
 
@@ -48,26 +48,46 @@ If you run, faint it or lose, it roams its area as 5% of the encounters until yo
   it to Kurt, come back the next day, follow him outside and go to the shrine.
 - **Celebi's journey**: stand at the shrine with Celebi in your party. Two hard battles wait in the past.
 
-## Team Rocket's last plan
+## Lyra
 
-Viridian Forest is back between Viridian and Pewter, with two gatehouses on Route 2. After you beat Blue,
-Team Rocket hides there. What they stole leads to a dig under Cinnabar Island and an old lab. The rewards are a
-Max Revive from the ranger and a Master Ball from Blaine.
+She lives next door in New Bark Town and takes the third Pokémon from Professor Elm's table. She turns up on
+Routes 29, 32, 34 and 42 and in the Olivine café, helps out with items, and battles you four times before the
+League. Losing to her costs nothing. Once you are Champion, meet her in Elm's lab: she goes for the badges
+herself. Find her beside each Johto Gym in order, and then at the Indigo Plateau. After that she is there on
+Tuesdays, Thursdays and Saturdays, and at home on the other days.
+
+## Team Rocket
+
+The Executives have names and new lines: Proton in the Slowpoke Well, Petrel and Ariana in Mahogany, and all of
+them with Archer in the Radio Tower. A cave in the cliff north of Cianwood leads to Routes 47 and 48 and to
+**Yellow Forest**, which Team Rocket has closed. Jessie, James and Meowth are there, too. If you get there after the
+Radio Tower, Archer has another story to tell. After the League everybody there is at levels 58 to 67.
+In the forest wait Falkner's father Walker (Sharp Beak) and Yellow (Light Ball; she battles again any time).
+
+## Viridian Forest, the volcano and the mansion
+
+Viridian Forest is back between Viridian and Pewter. With the Volcano Badge the cliff on Cinnabar Island is open:
+Blaine tells you about the old lab under the volcano. Come back to him when the hum has stopped, for a Master Ball.
+The Pokémon Mansion on Cinnabar has a second floor, trainers and more items.
+
+The Rocket story after the League of version 1.0 is gone. A save in the middle of it can go straight to the lab. The
+Master Ball is given once, also in saves that finished the old story.
 
 ## Switches
 
-In the mod's options:
+In the mod's options, both work after a restart:
 
 | Switch | Off means |
 | --- | --- |
-| ROCKET STORY | Team Rocket and Blaine stay away. The forest stays open. Your progress is kept. |
-| LEGENDS (RESTART) | Silver's own Lugia, Ho-Oh and roaming beasts are back. Works after a restart. The new places stay, but nobody is in them. |
+| LYRA (RESTART) | No Lyra, no new lines for Team Rocket. Routes 47 and 48 and Yellow Forest stay open and are peaceful. |
+| LEGENDS (RESTART) | Silver's own Lugia, Ho-Oh and roaming beasts are back. The new places stay, but nobody is in them. |
 
 ## Works with
 
 - **Silver 251**: it sets the odds of ordinary Pokémon, this mod those of the legendaries.
-- **New Game Plus**: a new run starts both stories again.
-- **Sapphire Look 1.9 or newer** and **Tougher Trainers**. Sapphire Look 1.8 already contains the Rocket story, so
+- **Silver Challenge**: New Game Plus starts all stories again, and Lyra takes part in its rematches.
+- **Silver Comfort** 1.2 or newer: its notepad keeps the hints of this mod until they are done.
+- **Sapphire Look 1.9 or newer**. Sapphire Look 1.8 already contains the Rocket story, so
   this mod does not start beside it.
 - **Gmarc's Gen 2 Celebi Through Time**: while it is on, Celebi's part here waits. Turn it off for ours.
 
@@ -84,7 +104,12 @@ and are not shown in the bag; the two wings are real items.
 | File | What it does |
 | --- | --- |
 | `src/main.lua` | roaming, what the mod remembers, taking over old saves, place names, load order |
-| `src/rocket.lua` | the forest, the dig, the lab and the Rocket story |
+| `src/lyra.lua` | Lyra's scenes, battles and house |
+| `src/rockets.lua` | the Executives, Routes 47 and 48, Yellow Forest |
+| `src/kanto.lua` | Viridian Forest, the volcano and the old lab |
+| `src/people.lua` | new faces, drawn by `tools/people.py` |
+| `src/notes.lua` | the hints for a notepad |
+| `src/road.lua` | map helpers: trainers, items, signs and their scripts |
 | `src/places.lua` | the legendaries' maps, doors in Silver's maps, changed gifts, wild lists |
 | `src/legends.lua` | the scenes of the legendary story |
 | `src/stage.lua` | scene helpers: people, walking, texts, battles, triggers |
@@ -96,17 +121,21 @@ UNREACHED on purpose: the way leads over 2F.
 
 Never renumber or rename these, because saves hold them:
 
-- Event flags 1960 to 1998 (Rocket story) and 1940 (always set; hides Silver's own Lugia, Ho-Oh and a sage).
-- Landmarks 120 to 126, map numbers 201 to 206 and 221 to 243, map ids, trainer numbers from 201 and 221.
+- Event flags 1960 to 1998 (forest, volcano, lab; some only in saves of 1.0), 1940 (always set; hides Silver's own
+  Lugia, Ho-Oh and a sage), 1941 to 1951 (mansion) and 2000 to 2023 (Routes 47 and 48, Yellow Forest).
+- Landmarks 120 to 129, map numbers 201 to 206 and 221 to 250, map ids, trainer classes 201 and 202, trainer numbers
+  from 201 and 221.
 - Save data under `polished_refresh`: `story_*` and `roams_<SPECIES>`. The first time it meets a save it copies the
   same keys from `silver_legends_10` and sets `carried`.
 
 For other mods: `mod.find("polished_refresh").exports.roamer(mapId)` returns the legendary roaming a map and its share
-(0.05), or nil. The hooks `encounter.roll` and `encounter.table` have priority 10000.
+(0.05), or nil. `exports.notes()` lists the open hints as `{ id, title, text, group }`, and `exports.lyra` has her sprite,
+class, member, `starter()` and `ready()` for rematches. Read both while the game runs. The hooks `encounter.roll` and `encounter.table` have priority 10000.
 
 Tests are in `tests/`; the first line of each says what it needs. Traps:
 
 - `carry_old` and `carry_new` need the same save folder without clearing `saves/` in between: run the second with `KEEP=1`.
+- `rockets` and `legends` play with one test Pokémon. Weezing knows Destiny Bond, so `rockets` tries a lost battle again.
 - In `legends` with REAL=1 the test can lose to Lawrence. Then "silver wing", "lugia" and "FARAWAY_LAWRENCE" fail
   together. Run it again.
 - `destWarp` must be a number when a map is registered, so doors to other mods' maps are filled in at `game.ready`.

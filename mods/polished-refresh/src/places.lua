@@ -9,12 +9,14 @@ return function(kit)
   -- and keeps the cartridge's own LUGIA, HO-OH and stair sage out of the way.
   local AWAY = 1940
   local MARK = { SEAFOAM = 83, ROCK_TUNNEL = 65, CERULEAN_CAVE = 122, VOLCANO = 123, MANSION = 124, SHAMOUTI = 125,
-    FARAWAY = 126, VERMILION = 60, ROUTE_22 = 86, TOHJO = 92, CINNABAR = 84 }
+    FARAWAY = 126, VERMILION = 60, ROUTE_22 = 86, TOHJO = 92, CINNABAR = 84, NEW_BARK = 1, ROUTE_47 = 127, ROUTE_48 = 128, YELLOW_FOREST = 129 }
   local NEW_MARKS = { CERULEAN_CAVE = { "CERULEAN\nCAVE", 96, 48 }, VOLCANO = { "VOLCANO\nDEPTHS", 52, 132 },
     MANSION = { "POKéMON\nMANSION", 52, 132 }, SHAMOUTI = { "SHAMOUTI\nISLAND", 100, 140 },
-    FARAWAY = { "FARAWAY\nISLAND", 140, 140 } }
+    FARAWAY = { "FARAWAY\nISLAND", 140, 140 }, ROUTE_47 = { "ROUTE 47", 20, 112 }, ROUTE_48 = { "ROUTE 48", 20, 108 },
+    YELLOW_FOREST = { "YELLOW\nFOREST", 20, 104 } }
   local BESIDE = { CERULEAN_CAVE = "CERULEAN_CITY", VOLCANO = "CINNABAR_ISLAND", MANSION = "CINNABAR_ISLAND",
-    SHAMOUTI = "VERMILION_CITY", FARAWAY = "VERMILION_CITY" }
+    SHAMOUTI = "VERMILION_CITY", FARAWAY = "VERMILION_CITY",
+    ROUTE_47 = "CIANWOOD_CITY", ROUTE_48 = "CIANWOOD_CITY", YELLOW_FOREST = "CIANWOOD_CITY" }
   for id, m in pairs(NEW_MARKS) do
     kit.marks[MARK[id]] = BESIDE[id]
     mod.content.landmarks:register("LANDMARK_LAIRS_" .. id, { id = "LANDMARK_LAIRS_" .. id, index = MARK[id],
@@ -43,7 +45,7 @@ return function(kit)
       warps = { warp(7, 5, "LAIRS_VOLCANO_1F", 2) } },
     MANSION_1F = { like = "TEAM_ROCKET_BASE_B2F", mark = "MANSION", border = 0,
       warps = { warp(6, 13, "CINNABAR_ISLAND", "MANSION"), warp(7, 13, "CINNABAR_ISLAND", "MANSION"),
-        warp(11, 8, "LAIRS_MANSION_B1F", 1) } },
+        warp(11, 8, "LAIRS_MANSION_B1F", 1), warp(3, 2, "LAIRS_MANSION_2F", 1) } },
     MANSION_B1F = { like = "TEAM_ROCKET_BASE_B2F", mark = "MANSION", border = 0,
       warps = { warp(3, 2, "LAIRS_MANSION_1F", 3) } },
     CERULEAN_CAVE_1F = { like = "UNION_CAVE_1F", mark = "CERULEAN_CAVE", border = 9,
@@ -53,9 +55,9 @@ return function(kit)
       warps = { warp(7, 5, "LAIRS_CERULEAN_CAVE_1F", 3), warp(25, 17, "LAIRS_CERULEAN_CAVE_1F", 2) } },
     CERULEAN_LAIR = { like = "UNION_CAVE_1F", mark = "CERULEAN_CAVE", border = 9,
       warps = { warp(13, 19, "LAIRS_CERULEAN_CAVE_1F", 4) } },
-    FERRY_VERMILION = { like = "ROUTE_2_GATE", land = "FERRY_GATE", mark = "VERMILION", border = 0,
+    FERRY_VERMILION = { like = "ROUTE_2_GATE", gate = true, mark = "VERMILION", border = 0,
       warps = { warp(4, 7, "VERMILION_CITY", "FERRY"), warp(5, 7, "VERMILION_CITY", "FERRY") } },
-    FERRY_SHAMOUTI = { like = "ROUTE_2_GATE", land = "FERRY_GATE", mark = "SHAMOUTI", border = 0,
+    FERRY_SHAMOUTI = { like = "ROUTE_2_GATE", gate = true, mark = "SHAMOUTI", border = 0,
       warps = { warp(4, 7, "LAIRS_SHAMOUTI_ISLAND", 1), warp(5, 7, "LAIRS_SHAMOUTI_ISLAND", 1) } },
     SHAMOUTI_ISLAND = { like = "CIANWOOD_CITY", mark = "SHAMOUTI", border = 0x35, outside = true,
       warps = { warp(9, 15, "LAIRS_FERRY_SHAMOUTI", 1), warp(8, 3, "LAIRS_NOISY_FOREST", 2) },
@@ -77,11 +79,31 @@ return function(kit)
     PAST_ROUTE_22 = { like = "ROUTE_22", own = true, mark = "ROUTE_22", border = 0x2c, outside = true, warps = {} },
     GIOVANNI_CAVE = { like = "TOHJO_FALLS", mark = "TOHJO", border = 9, warps = {} },
     PAST_LAB = { like = "TEAM_ROCKET_BASE_B2F", mark = "CINNABAR", border = 0, warps = {} },
+    MANSION_2F = { like = "TEAM_ROCKET_BASE_B2F", mark = "MANSION", border = 0, warps = { warp(5, 2, "LAIRS_MANSION_1F", 4) } },
+    LYRAS_ROOM = { like = "PLAYERS_HOUSE_2F", mark = "NEW_BARK", border = 0, warps = { warp(7, 0, "PLAYERS_NEIGHBORS_HOUSE", "LYRAS_ROOM") },
+      signs = { { 2, 1, "Better not touch somebody else's PC." }, { 4, 1, "It's a game with a hat on the box." },
+        { 5, 1, "Books on raising POKéMON. Every page has a note on it." } } },
+    CLIFF_CAVE = { like = "UNION_CAVE_1F", mark = "ROUTE_47", border = 9, warps = { warp(7, 15, "CIANWOOD_CITY", "CLIFF"),
+      warp(13, 15, "LAIRS_ROUTE_47", 2), warp(25, 15, "LAIRS_ROUTE_47", 1), warp(31, 15, "LAIRS_ROUTE_48", 2) } },
+    ROUTE_47 = { like = "ROUTE_40", mark = "ROUTE_47", border = 0x35, outside = true,
+      warps = { warp(4, 3, "LAIRS_CLIFF_CAVE", 3), warp(36, 3, "LAIRS_CLIFF_CAVE", 2) },
+      signs = { { 39, 7, "ROUTE 47\fWest: YELLOW FOREST East: CIANWOOD CITY" } } },
+    ROUTE_48 = { like = "ROUTE_29", mark = "ROUTE_48", border = 5, outside = true,
+      warps = { warp(9, 3, "LAIRS_YELLOW_GATE", 3), warp(22, 3, "LAIRS_CLIFF_CAVE", 4) },
+      signs = { { 17, 13, "ROUTE 48\fNorth: YELLOW FOREST East: ROUTE 47" } } },
+    YELLOW_GATE = { like = "ROUTE_2_GATE", gate = true, through = true, mark = "ROUTE_48", border = 0, warps = {
+      warp(4, 0, "LAIRS_YELLOW_FOREST", 1), warp(5, 0, "LAIRS_YELLOW_FOREST", 2), warp(4, 7, "LAIRS_ROUTE_48", 1),
+      warp(5, 7, "LAIRS_ROUTE_48", 1) } },
+    YELLOW_FOREST = { like = "ILEX_FOREST", mark = "YELLOW_FOREST", border = 5, warps = {
+      warp(22, 35, "LAIRS_YELLOW_GATE", 1), warp(23, 35, "LAIRS_YELLOW_GATE", 2) },
+      signs = { { 23, 31, "YELLOW FOREST\fHome of the PIKACHU. Please walk softly!" } } },
   }
   local ORDER = { "ROCK_TUNNEL_2F", "ROCK_TUNNEL_ROOF", "SEAFOAM_1F", "SEAFOAM_B1F", "SEAFOAM_B2F", "SEAFOAM_LAIR",
     "VOLCANO_1F", "VOLCANO_LAIR", "MANSION_1F", "MANSION_B1F", "CERULEAN_CAVE_1F", "CERULEAN_CAVE_2F", "CERULEAN_LAIR",
     "FERRY_VERMILION", "FERRY_SHAMOUTI", "SHAMOUTI_ISLAND", "NOISY_FOREST", "SHRINE_RUINS", "FARAWAY_ISLAND",
-    "FARAWAY_JUNGLE", "PAST_ROUTE_22", "GIOVANNI_CAVE", "PAST_LAB" }
+    "FARAWAY_JUNGLE", "PAST_ROUTE_22", "GIOVANNI_CAVE", "PAST_LAB",
+    -- from 1.1
+    "MANSION_2F", "LYRAS_ROOM", "CLIFF_CAVE", "ROUTE_47", "ROUTE_48", "YELLOW_GATE", "YELLOW_FOREST" }
 
   local LATE = {}
   for number, id in ipairs(ORDER) do
@@ -95,7 +117,12 @@ return function(kit)
     local base = mod.content.maps:get(place.like)
     local set = place.set and mod.content.maps:get(place.set) or base
     -- The past is the game's own ROUTE 22, read from the game.
-    local ground = place.own and base or Land["LAIRS_" .. (place.land or id)]
+    local ground = place.own and base or Land["LAIRS_" .. id]
+    if place.gate then
+      -- The game's own gatehouse, with a plain wall where a gate has no second door.
+      ground = { width = base.width, height = base.height, blocks = {} }
+      for i, block in ipairs(base.blocks) do ground.blocks[i] = (i <= 5 and not place.through) and 2 or block end
+    end
     assert(ground, id)
     local signs = {}
     for i, sign in ipairs(place.signs or {}) do
@@ -129,10 +156,35 @@ return function(kit)
     { "CINNABAR_ISLAND", "VOLCANO", 8, 1, "LAIRS_VOLCANO_1F", 1, { { 4, 0, 0x51, 0x06 } } },
     { "CERULEAN_CITY", "CAVE", 6, 3, "LAIRS_CERULEAN_CAVE_1F", 1, { { 3, 1, 0x57, 0x06 } } },
     { "VERMILION_CITY", "FERRY", 23, 23, "LAIRS_FERRY_VERMILION", 1, { { 11, 11, nil, 0x02 }, { 12, 11, nil, 0x03 } } },
+    { "CIANWOOD_CITY", "CLIFF", 12, 13, "LAIRS_CLIFF_CAVE", 1, { { 6, 6, 0x72, 0x73 } } },
+    { "PLAYERS_NEIGHBORS_HOUSE", "LYRAS_ROOM", 6, 2, "LAIRS_LYRAS_ROOM", 1, { { 3, 1, 0x0f, 0x25 } } },
   }
   local SIGNS = { { "CINNABAR_ISLAND", 7, 3, "Left: what's left of the POKéMON MANSION. Right: the VOLCANO.\fEnter at your own risk! BLAINE" } }
 
   local STAIRS = { x = 5, y = 1, up = 0x20, floor = 0x09 }
+
+  -- Who and what is left in the POKéMON MANSION. Flags 1941 to 1952; never renumber them.
+  local trainer, ball = kit.Road.trainer, kit.Road.ball
+  local MANSION = {
+    MANSION_1F = {
+      trainer { 9, 5, "SPRITE_PHARMACIST", "left", 3, "BURGLAR", "NICK", "GROWLITHE 46,RATICATE 47,KOFFING 48", 1941,
+        "Rich people lived here. Rich people leave things behind!", "And you leave me with nothing!",
+        "There's a ladder in the corner. The good rooms are always upstairs." },
+      ball(11, 3, "MOON_STONE", 1944), ball(2, 11, "PROTEIN", 1945) },
+    MANSION_2F = {
+      trainer { 14, 10, "SPRITE_PHARMACIST", "left", 5, "BURGLAR", "LOU", "HOUNDOUR 47,VULPIX 47,HOUNDOOM 50", 1942,
+        "Hands off! I was here before you!", "Fine, take the plants!",
+        "Every drawer up here is full of ash. Every single one." },
+      trainer { 7, 3, "SPRITE_SCIENTIST", "right", 4, "SCIENTIST", "BRANT", "MAGNEMITE 48,DITTO 49,ELECTRODE 50", 1943,
+        "Careful! These papers fall apart when you breathe on them!", "You took my breath away!",
+        "They wrote down everything here. What it ate, how it slept, what it dreamed. Then somebody tore out the last pages." },
+      ball(17, 3, "IRON", 1946), ball(3, 13, "CALCIUM", 1947), ball(17, 10, "MAX_REVIVE", 1948) },
+    MANSION_B1F = {
+      trainer { 11, 10, "SPRITE_SCIENTIST", "left", 4, "SCIENTIST", "BRAD", "PORYGON 48,KADABRA 49,MAGNETON 50", 1949,
+        "You can hear it, too? Somebody laughing, far away?", "It laughs at me!",
+        "The one they looked for wasn't in the tank. It was watching from outside, all along." },
+      ball(13, 12, "CARBOS", 1950), ball(15, 4, "HP_UP", 1951) },
+  }
 
   function M.build(data)
     local maps, tilesets = data.gen2Maps, data.gen2Tilesets
@@ -164,6 +216,7 @@ return function(kit)
         if late.map == door[5] and late.door == door[2] then mine.warps[late.warp].destWarp = number end
       end
     end
+    for id, objects in pairs(MANSION) do kit.Road.place(maps["LAIRS_" .. id], objects) end
     for i, sign in ipairs(SIGNS) do
       local def, key = maps[sign[1]], "LAIRS_CITY_SIGN_" .. i
       local known
@@ -246,6 +299,12 @@ return function(kit)
     NOISY_FOREST = "BUTTERFREE 40 BEEDRILL 40 EXEGGCUTE 41 YANMA 41 TANGELA 42 ARIADOS 41 HERACROSS 43",
     FARAWAY_JUNGLE = "BELLOSSOM 42 VENOMOTH 42 PARASECT 42 LICKITUNG 43 TANGELA 43 AIPOM 42 CHANSEY 44",
   }
+  -- Beyond CIANWOOD, at the pace of the third to fifth badge.
+  for id, list in pairs({ MANSION_2F = "RATICATE 37 KOFFING 36 GRIMER 36 GROWLITHE 37 VULPIX 37 WEEZING 39 MAGMAR 39",
+      CLIFF_CAVE = "ZUBAT 20 GEODUDE 20 MACHOP 21 ONIX 22 PARAS 20 GOLBAT 23 MISDREAVUS 22",
+      ROUTE_47 = "RATICATE 21 PIDGEOTTO 21 MILTANK 22 TAUROS 22 FARFETCH_D 21 DODUO 21 SKIPLOOM 22",
+      ROUTE_48 = "HOPPIP 20 GLOOM 21 GROWLITHE 22 VULPIX 22 TAUROS 22 GIRAFARIG 22 ABRA 20",
+      YELLOW_FOREST = "PIKACHU 20 PIKACHU 21 BUTTERFREE 21 ODDISH 20 HOOTHOOT 20 PIKACHU 23 JIGGLYPUFF 22" }) do GRASS[id] = list end
   local grass = {}
   for id, list in pairs(GRASS) do
     local map = "LAIRS_" .. id
@@ -254,7 +313,8 @@ return function(kit)
   end
   mod.content.encounters:patch("grass", grass)
   local water = {}
-  for id, list in pairs({ SHAMOUTI_ISLAND = "TENTACOOL 35 TENTACRUEL 38 MANTINE 40", FARAWAY_ISLAND = "TENTACOOL 35 TENTACRUEL 38 LAPRAS 40" }) do
+  for id, list in pairs({ SHAMOUTI_ISLAND = "TENTACOOL 35 TENTACRUEL 38 MANTINE 40", FARAWAY_ISLAND = "TENTACOOL 35 TENTACRUEL 38 LAPRAS 40",
+      ROUTE_47 = "TENTACOOL 20 CHINCHOU 22 MANTINE 23", YELLOW_FOREST = "POLIWAG 20 POLIWHIRL 22 GOLDUCK 24" }) do
     water["LAIRS_" .. id] = { map = "LAIRS_" .. id, rate = 10, slots = slots(list) }
   end
   mod.content.encounters:patch("water", water)

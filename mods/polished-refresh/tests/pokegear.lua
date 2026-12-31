@@ -10,12 +10,12 @@ return function(game)
   for _, f in ipairs({"ENGINE_POKEDEX","ENGINE_POKEGEAR","ENGINE_MAP_CARD"}) do save.engineFlags[require("src.core.gen2.EngineFlags").id(f)] = true end
   local function tap(k) U.tap(game, k) U.wait(12) end
   local function shot(n) U.shot(game, S .. "/" .. n .. ".png") end
-  for _, m in ipairs({ {"LAIRS_SHAMOUTI_ISLAND",10,12},{"LAIRS_CERULEAN_LAIR",15,9} }) do
+  for _, m in ipairs({ {"LAIRS_ROUTE_47",30,5},{"LAIRS_ROUTE_48",9,8},{"LAIRS_YELLOW_FOREST",22,30},{"LAIRS_SHAMOUTI_ISLAND",10,12},{"LAIRS_CERULEAN_LAIR",15,9} }) do
     game.world:setMap(m[1], m[2], m[3], "down") U.wait(100)
     game:pushStartMenuItem("pokegear") U.wait(40) local t = game.stack:top()
     for _ = 1, 3 do if t:card().id ~= "map" then tap("right") end end
     shot("gear_" .. m[1]) tap("a") local a = t:mapLandmark() tap("up") local b = t:mapLandmark() tap("down") local c = t:mapLandmark()
-    print("gear", t:region(), a and a.id, b and b.id, c and c.id) shot("gear2_" .. m[1])
+    print("gear", t:region(), game.world:region(), a and a.id, b and b.id, c and c.id) shot("gear2_" .. m[1])
     game.stack:pop() U.wait(20)
     game:pushStartMenuItem("pokedex") U.wait(40) t = game.stack:top()
     for i, r in ipairs(t.rows) do if r.species == (m[1]:find("SHA") and "ARTICUNO" or "MEWTWO") then t.index = i t:ensureVisible() end end

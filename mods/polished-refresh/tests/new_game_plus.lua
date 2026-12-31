@@ -29,7 +29,7 @@ return function(game)
   save.pokedex.seen = { ARTICUNO = true, PIDGEY = true } save.pokedex.caught = { ARTICUNO = true, PIDGEY = true }
   save.sapphireLeaders = { round = 2, done = { FALKNER = true }, league = 1 }
   save.modData = save.modData or {} save.modData.silver_legends_10 = { beatRed = true, roams_MEW = true } save.modData.polished_refresh = { carried = true, story_gsBall = 4, story_rainbowWing = true, roams_MEW = true }
-  w.events:set(1987, true) w.events:set(1984, true)
+  w.events:set(1987, true) w.events:set(1984, true) w.events:set(1941, true) w.events:set(2002, true) save.modData.polished_refresh.story_lyraChampion = true
   save.modData.modern_ui_suite = { shinyDex = { DITTO = true } }
   w.events:set(1998, true) w.events:set(30, true)
   local before = save
@@ -66,7 +66,7 @@ return function(game)
   io.write("caught: ") for id in pairs(s.pokedex.caught) do io.write(id, " ") end print()
   assert(s.player.id ~= before.player.id) assert(s.hallOfFame.count == 0) assert(next(s.player.badges) == nil)
   assert(not game.world.events:get(1998) and not game.world.events:get(30), "story flags")
-  for k in pairs(s.modData.polished_refresh or {}) do assert(k == "carried", k) end assert(not game.world.events:get(1987) and not game.world.events:get(1984), "rocket story") print("STORIES RESTARTED")
+  for k in pairs(s.modData.polished_refresh or {}) do assert(k == "carried", k) end assert(not game.world.events:get(1987) and not game.world.events:get(1984) and not game.world.events:get(1941) and not game.world.events:get(2002), "event flags") print("STORIES RESTARTED")
   assert(not (s.modData.silver_legends_10 or {}).beatRed and not (s.modData.silver_legends_10 or {}).roams_MEW)
   assert(not s.sapphireLeaders or (s.sapphireLeaders.round == 1 and not s.sapphireLeaders.done.FALKNER))
   assert(not s.inventory.HM_SURF and not s.inventory.BICYCLE and not s.pcItems.RED_SCALE and s.inventory.ULTRA_BALL == 40)

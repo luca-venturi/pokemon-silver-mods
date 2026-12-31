@@ -11,10 +11,10 @@ return function(game)
   print("at", w.map.id, w.player.cellX, w.player.cellY, "walkable", w.map:isWalkable(w.player.cellX, w.player.cellY))
   local mine = md.polished_refresh
   for k, v in pairs(md.silver_legends_10) do expect("kept " .. k, mine and mine[k] == v) end
-  expect("rocket story kept", w.events:get(1984) and w.events:get(1985) and not w.events:get(1987))
+  expect("what was beaten is kept", w.events:get(1984) and w.events:get(1985) and not w.events:get(1987))
   local roamer = game.mods.exports.polished_refresh.roamer
   expect("Moltres roams", roamer("BURNED_TOWER_1F") == "MOLTRES") expect("others don't", roamer("ROUTE_38") == nil)
-  w:setMap("CINNABAR_ISLAND", 8, 6, "up") U.wait(40) U.hold(game, "up", 14) U.wait(80) expect("the dig is open", w.map.id == "CINNABAR_VOLCANO_1F")
+  w:setMap("CINNABAR_ISLAND", 8, 6, "up") U.wait(40) U.hold(game, "up", 14) U.wait(80) expect("the old lab is open", w.map.id == "CINNABAR_VOLCANO_1F")
   w:setMap("LAIRS_FERRY_VERMILION", 4, 4, "up") U.wait(30)
   local people = {} for _, p in ipairs(w.npcs) do people[p.def.name or "?"] = true end expect("sailor there", people.LAIRS_SAILOR_VERMILION)
   mine.story_gsBall = 3 pcall(game.writeSave, game)
