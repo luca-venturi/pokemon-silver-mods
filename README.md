@@ -9,12 +9,11 @@ Nintendo game in this repository.
 | Mod | In short | Status |
 | --- | --- | --- |
 | [Silver Comfort](mods/silver-comfort) | Small things that make playing easier. | Being made |
-| [Silver 251](mods/silver-251) | All 251 Pokémon in one game, without trading. | Being made |
+| [Silver 251](mods/silver-251) | All 251 Pokémon in one game, without trading. | [Download 1.0.0](dist/silver-251-v1.0.0.zip) |
 | [Polished Refresh](mods/polished-refresh) | New places and stories. | Being made |
 | [Silver Challenge](mods/silver-challenge) | For when the game gets too easy. | Being made |
 
-**None of them is out yet.** When one is, its download appears in this table. The lists below say what
-each mod is planned to do.
+**Silver 251 is out.** The other three are still being made, so their lists below say what is planned.
 
 ### [Silver Comfort](mods/silver-comfort)
 
@@ -33,11 +32,15 @@ Small things that make playing easier.
 
 ### [Silver 251](mods/silver-251)
 
-All 251 Pokémon in one game, without trading.
+All 251 Pokémon in one game, without trading. Each part has its own switch.
 
-- Every Pokémon obtainable in Silver
+- Every ordinary Pokémon that Silver lacks lives somewhere in the wild
 - Every ordinary wild Pokémon appears at least 10% of the time where it lives
-- Pokémon that evolved by trading evolve at level 36
+- Pokémon that evolved by trading evolve at level 36, or with a stone
+- Snorlax and Sudowoodo come back until you have caught them
+
+The 11 legendaries come with Polished Refresh. Until that is out, [the mod's page](mods/silver-251) says which
+other mods to keep for them.
 
 ### [Polished Refresh](mods/polished-refresh)
 
@@ -62,10 +65,8 @@ For when the game gets too easy.
 
 ## Install
 
-Once a mod is out:
-
 1. Export a backup of your save.
-2. Download the .zip of the mod. Do not unpack it.
+2. Download the .zip of the mod: open its link above and press the download button. Do not unpack it.
 3. Import it as a mod for Silver, then start the game again.
 
 To update, import the new .zip in place of the old one and keep only one version of each mod on.
