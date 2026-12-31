@@ -10,7 +10,7 @@ Nintendo game in this repository.
 | --- | --- | --- |
 | [Silver Comfort](mods/silver-comfort) | Small things that make playing easier. | [Download 1.2.3](dist/silver-comfort.zip) |
 | [Silver 251](mods/silver-251) | All 251 Pokémon in one game, without trading. | [Download 1.1.0](dist/silver-251.zip) |
-| [Polished Refresh](mods/polished-refresh) | New places and stories. | [Download 1.1.0](dist/polished-refresh.zip) |
+| [Polished Refresh](mods/polished-refresh) | New places and stories. | [Download 1.2.0](dist/polished-refresh.zip) |
 | [Silver Challenge](mods/silver-challenge) | For when the game gets too easy. | [Download 1.2.0](dist/silver-challenge.zip) |
 
 All four are out and work together. You can also use any of them alone.
@@ -54,6 +54,8 @@ New places and stories.
 - Lyra, who starts out from New Bark Town with you, battles you and later goes for the badges herself
 - Team Rocket's four Executives with names and new lines, and Jessie, James and Meowth
 - Routes 47 and 48 and Yellow Forest
+- A Fossil Lab in Violet City and a dig under Union Cave, for Omanyte, Kabuto and Aerodactyl
+- Two traders in Cianwood City, for Hitmonlee and Hitmonchan
 - More to explore: Viridian Forest, Faraway Island, Shamouti Island, Seafoam Islands, Cerulean Cave, the Pokémon
   Mansion, and the old lab under Cinnabar's volcano
 

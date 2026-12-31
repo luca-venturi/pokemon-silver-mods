@@ -1,7 +1,7 @@
 # Polished Refresh
 
 New places and new stories for **Pokémon Silver** in Gen1Recomp, after the ROM hack Polished Crystal:
-Lyra, the four Rocket Executives, Yellow Forest and the legendaries. Version 1.1.0.
+Lyra, the four Rocket Executives, Yellow Forest, fossils and the legendaries. Version 1.2.0.
 
 **Credit.** The stories, meaning who appears, where, when and in what order, come from
 [Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. The dialogue,
@@ -64,6 +64,17 @@ them with Archer in the Radio Tower. A cave in the cliff north of Cianwood leads
 Radio Tower, Archer has another story to tell. After the League everybody there is at levels 58 to 67.
 In the forest wait Falkner's father Walker (Sharp Beak) and Yellow (Light Ball; she battles again any time).
 
+## Fossils and two trades
+
+A new house in the northwest of Violet City is the **Fossil Lab**. Dr. Cora wakes up what you dig out: the
+Helix Fossil becomes Omanyte, the Dome Fossil Kabuto and the Old Amber Aerodactyl, each at level 15. The fossils
+lie in the **dig under Union Cave**: take the ladder on the first floor, on the way to the south exit. Each rock
+gives a new fossil whenever you don't carry its kind, so all three can be had in every save. The fossils are
+remembered by the mod and are not shown in the bag.
+
+In Cianwood City two students of Chuck stand between the Gym and the pharmacy. One trades a Hitmonlee for a Machop,
+the other a Hitmonchan for a Mankey, once each.
+
 ## Viridian Forest, the volcano and the mansion
 
 Viridian Forest is back between Viridian and Pewter. With the Volcano Badge the cliff on Cinnabar Island is open:
@@ -84,7 +95,8 @@ In the mod's options, both work after a restart:
 
 ## Works with
 
-- **Silver 251**: it sets the odds of ordinary Pokémon, this mod those of the legendaries.
+- **Silver 251**: it sets the odds of ordinary Pokémon, this mod those of the legendaries. From 1.1 it takes the three
+  fossil Pokémon out of the wild while this mod is on.
 - **Silver Challenge**: New Game Plus starts all stories again, and Lyra takes part in its rematches.
 - **Silver Comfort** 1.2 or newer: its notepad keeps the hints of this mod until they are done.
 - **Sapphire Look 1.9 or newer**. Sapphire Look 1.8 already contains the Rocket story, so
@@ -108,6 +120,7 @@ and are not shown in the bag; the two wings are real items.
 | `src/rockets.lua` | the Executives, Routes 47 and 48, Yellow Forest |
 | `src/kanto.lua` | Viridian Forest, the volcano and the old lab |
 | `src/people.lua` | new faces, drawn by `tools/people.py` |
+| `src/fossils.lua` | the dig, the Fossil Lab and the two traders |
 | `src/notes.lua` | the hints for a notepad |
 | `src/road.lua` | map helpers: trainers, items, signs and their scripts |
 | `src/places.lua` | the legendaries' maps, doors in Silver's maps, changed gifts, wild lists |
@@ -122,15 +135,17 @@ UNREACHED on purpose: the way leads over 2F.
 Never renumber or rename these, because saves hold them:
 
 - Event flags 1960 to 1998 (forest, volcano, lab; some only in saves of 1.0), 1940 (always set; hides Silver's own
-  Lugia, Ho-Oh and a sage), 1941 to 1951 (mansion) and 2000 to 2023 (Routes 47 and 48, Yellow Forest).
-- Landmarks 120 to 129, map numbers 201 to 206 and 221 to 250, map ids, trainer classes 201 and 202, trainer numbers
+  Lugia, Ho-Oh and a sage), 1941 to 1951 (mansion), 2000 to 2023 (Routes 47 and 48, Yellow Forest) and 2024 to 2028 (dig).
+- In-game trades 40 and 41 (`save.tradeFlags`).
+- Landmarks 120 to 129, map numbers 201 to 206 and 221 to 252, map ids, trainer classes 201 and 202, trainer numbers
   from 201 and 221.
 - Save data under `polished_refresh`: `story_*` and `roams_<SPECIES>`. The first time it meets a save it copies the
   same keys from `silver_legends_10` and sets `carried`.
 
 For other mods: `mod.find("polished_refresh").exports.roamer(mapId)` returns the legendary roaming a map and its share
 (0.05), or nil. `exports.notes()` lists the open hints as `{ id, title, text, group }`, and `exports.lyra` has her sprite,
-class, member, `starter()` and `ready()` for rematches. Read both while the game runs. The hooks `encounter.roll` and `encounter.table` have priority 10000.
+class, member, `starter()` and `ready()` for rematches, and `exports.fossils()` returns the species that only fossils give,
+for Silver 251. Read both while the game runs. The hooks `encounter.roll` and `encounter.table` have priority 10000.
 
 Tests are in `tests/`; the first line of each says what it needs. Traps:
 

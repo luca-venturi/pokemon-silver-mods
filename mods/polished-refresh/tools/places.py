@@ -326,6 +326,20 @@ raw('LAIRS_LYRAS_ROOM','players_room','''
 04 01 03 02
 1d 05 05 05
 20 05 07 05''')
+# Under UNION CAVE: four chambers where the fossils lie.
+cave('LAIRS_FOSSIL_DIG','''
+######################
+##r....R#####r.....R##
+##.U....#####.......##
+##......#####.......##
+##q....Q#####q.....Q##
+###..##########..#####
+###..##########..#####
+##r....R#####r.....R##
+##..................##
+##......#####.......##
+##q....Q#####q.....Q##
+######################''')
 P.update(land.MAPS)
 FREE={'FLOOR','LADDER','WARP_CARPET_DOWN','DOOR','CAVE','STAIRCASE','ICE','TALL_GRASS'}
 def grid(n):

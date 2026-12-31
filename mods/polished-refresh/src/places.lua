@@ -94,6 +94,12 @@ return function(kit)
     YELLOW_GATE = { like = "ROUTE_2_GATE", gate = true, through = true, mark = "ROUTE_48", border = 0, warps = {
       warp(4, 0, "LAIRS_YELLOW_FOREST", 1), warp(5, 0, "LAIRS_YELLOW_FOREST", 2), warp(4, 7, "LAIRS_ROUTE_48", 1),
       warp(5, 7, "LAIRS_ROUTE_48", 1) } },
+    FOSSIL_DIG = { like = "UNION_CAVE_1F", markOf = "UNION_CAVE_1F", border = 9, warps = { warp(7, 5, "UNION_CAVE_1F", "DIG") } },
+    -- The game's own lab of the RUINS OF ALPH, read from the game.
+    FOSSIL_LAB = { like = "RUINS_OF_ALPH_RESEARCH_CENTER", own = true, markOf = "VIOLET_CITY", border = 0,
+      warps = { warp(2, 7, "VIOLET_CITY", "FOSSIL"), warp(3, 7, "VIOLET_CITY", "FOSSIL") },
+      signs = { { 3, 4, "A picture of a shell, turning slowly. The screen says: 62 percent awake." },
+        { 6, 5, "Books about the sea that was here before the land." } } },
     YELLOW_FOREST = { like = "ILEX_FOREST", mark = "YELLOW_FOREST", border = 5, warps = {
       warp(22, 35, "LAIRS_YELLOW_GATE", 1), warp(23, 35, "LAIRS_YELLOW_GATE", 2) },
       signs = { { 23, 31, "YELLOW FOREST\fHome of the PIKACHU. Please walk softly!" } } },
@@ -103,7 +109,8 @@ return function(kit)
     "FERRY_VERMILION", "FERRY_SHAMOUTI", "SHAMOUTI_ISLAND", "NOISY_FOREST", "SHRINE_RUINS", "FARAWAY_ISLAND",
     "FARAWAY_JUNGLE", "PAST_ROUTE_22", "GIOVANNI_CAVE", "PAST_LAB",
     -- from 1.1
-    "MANSION_2F", "LYRAS_ROOM", "CLIFF_CAVE", "ROUTE_47", "ROUTE_48", "YELLOW_GATE", "YELLOW_FOREST" }
+    "MANSION_2F", "LYRAS_ROOM", "CLIFF_CAVE", "ROUTE_47", "ROUTE_48", "YELLOW_GATE", "YELLOW_FOREST",
+    "FOSSIL_DIG", "FOSSIL_LAB" }
 
   local LATE = {}
   for number, id in ipairs(ORDER) do
@@ -137,7 +144,7 @@ return function(kit)
     mod.content.maps:register(name, { id = name, index = 1220 + number, generation = 2, group = base.group,
       map = 220 + number, width = ground.width, height = ground.height, blocks = ground.blocks, tileset = set.tileset,
       tilesetId = set.tilesetId, borderBlock = place.border, environment = base.environment,
-      environmentId = base.environmentId, landmark = MARK[place.mark], music = base.music,
+      environmentId = base.environmentId, landmark = MARK[place.mark] or place.markOf and mod.content.maps:get(place.markOf).landmark, music = base.music,
       palette = (place.outside or place.mark == "SEAFOAM") and base.palette or "PALETTE_DAY", phoneService = place.outside == true,
       fishGroup = base.fishGroup, warps = place.warps, objects = {}, bgEvents = signs, coordEvents = {}, callbacks = {},
       sceneScripts = {}, connections = {} })
@@ -158,8 +165,12 @@ return function(kit)
     { "VERMILION_CITY", "FERRY", 23, 23, "LAIRS_FERRY_VERMILION", 1, { { 11, 11, nil, 0x02 }, { 12, 11, nil, 0x03 } } },
     { "CIANWOOD_CITY", "CLIFF", 12, 13, "LAIRS_CLIFF_CAVE", 1, { { 6, 6, 0x72, 0x73 } } },
     { "PLAYERS_NEIGHBORS_HOUSE", "LYRAS_ROOM", 6, 2, "LAIRS_LYRAS_ROOM", 1, { { 3, 1, 0x0f, 0x25 } } },
+    { "UNION_CAVE_1F", "DIG", 15, 27, "LAIRS_FOSSIL_DIG", 1, { { 7, 13, 0x02, 0x1b } } },
+    { "VIOLET_CITY", "FOSSIL", 3, 7, "LAIRS_FOSSIL_LAB", 1,
+      { { 1, 2, 0x05, 0x2c }, { 2, 2, 0x05, 0x2d }, { 1, 3, 0x05, 0x2e }, { 2, 3, 0x05, 0x2f } } },
   }
-  local SIGNS = { { "CINNABAR_ISLAND", 7, 3, "Left: what's left of the POKéMON MANSION. Right: the VOLCANO.\fEnter at your own risk! BLAINE" } }
+  local SIGNS = { { "CINNABAR_ISLAND", 7, 3, "Left: what's left of the POKéMON MANSION. Right: the VOLCANO.\fEnter at your own risk! BLAINE" },
+    { "VIOLET_CITY", 2, 7, "FOSSIL LAB\fOld stones, new life. Bring what you dig up!" } }
 
   local STAIRS = { x = 5, y = 1, up = 0x20, floor = 0x09 }
 
@@ -304,6 +315,7 @@ return function(kit)
       CLIFF_CAVE = "ZUBAT 20 GEODUDE 20 MACHOP 21 ONIX 22 PARAS 20 GOLBAT 23 MISDREAVUS 22",
       ROUTE_47 = "RATICATE 21 PIDGEOTTO 21 MILTANK 22 TAUROS 22 FARFETCH_D 21 DODUO 21 SKIPLOOM 22",
       ROUTE_48 = "HOPPIP 20 GLOOM 21 GROWLITHE 22 VULPIX 22 TAUROS 22 GIRAFARIG 22 ABRA 20",
+      FOSSIL_DIG = "GEODUDE 8 ZUBAT 7 SANDSHREW 8 ONIX 9 ZUBAT 8 GEODUDE 9 ONIX 10",
       YELLOW_FOREST = "PIKACHU 20 PIKACHU 21 BUTTERFREE 21 ODDISH 20 HOOTHOOT 20 PIKACHU 23 JIGGLYPUFF 22" }) do GRASS[id] = list end
   local grass = {}
   for id, list in pairs(GRASS) do

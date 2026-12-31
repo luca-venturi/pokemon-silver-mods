@@ -1,7 +1,7 @@
 {
   "id": "polished_refresh",
   "name": "Polished Refresh",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "api": 2,
   "priority": 2200,
   "entry": "main.lua",

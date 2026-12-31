@@ -75,6 +75,23 @@ return function(kit)
     elseif get("heardBlaine") and not kit.eventSet(kit.LAB_REWARD) then
       note("lab", "BLAINE", "The hum under CINNABAR has stopped. BLAINE is waiting outside.")
     end
+    if get("fossilLab") then
+      local kept = mod.game.save.newGamePlus and mod.game.save.newGamePlus.kept or {}
+      local have, missing = {}, {}
+      for _, one in ipairs(kit.FOSSILS) do
+        if get("fossil" .. one.key) then have[#have + 1] = one.name end
+        if not caught(one.species) or kept[one.species] then missing[#missing + 1] = S.name(one.species) end
+      end
+      if #have > 0 then
+        note("fossil", "FOSSIL LAB", "DR.CORA in VIOLET CITY can wake up what is in your " .. join(have) .. ".")
+      elseif #missing > 0 then
+        note("fossil", "FOSSILS", "DR.CORA in VIOLET: Fossils lie in the dig under UNION CAVE. Not woken up yet: " .. join(missing) .. ".")
+      end
+    end
+    local trades = get("heardStudents") and kit.tradesLeft() or {}
+    if #trades > 0 then
+      note("students", "CIANWOOD TRADE", "Students of CHUCK in CIANWOOD CITY trade " .. join(trades) .. ".")
+    end
     if not kit.johtoOn then return end
     if get("lyraHello") and not get("lyraFirst") and not kit.flag(mod.game.world, "EVENT_GOT_MYSTERY_EGG_FROM_MR_POKEMON") then
       note("elm", "PROF.ELM", "LYRA in NEW BARK TOWN: PROF.ELM wants to see us both. The lab is the big house.")

@@ -289,7 +289,7 @@ return function(kit)
   end
   local function giveWing(vm)
     say(vm, "SAGE: RAIKOU, ENTEI and SUICUNE walk beside you, and you stood at the top of the LEAGUE without losing yourself."
-      .. "\fFor this day we kept what fell from the sky when the tower in the west burned down.")
+      .. "\fFor this day we kept what fell from the sky when the western tower went up in flames.")
     set("rainbowWing")
     item("RAINBOW_WING", "EVENT_GOT_RAINBOW_WING")
     key(vm, "RAINBOW WING")

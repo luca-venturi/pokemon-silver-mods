@@ -7,6 +7,7 @@
 --   people.lua   new faces, drawn by tools/people.py
 --   places.lua   the places of the legendaries, and doors in the game's own maps
 --   legends.lua  the scenes of the legendary story
+--   fossils.lua  the dig under UNION CAVE, the FOSSIL LAB, two traders in CIANWOOD
 --   notes.lua    the hints you have been given, for a notepad
 --   stage.lua    what a scene needs: people, words, battles
 --   road.lua     what a map needs: trainers, items, signs and their scripts
@@ -290,11 +291,13 @@ return function(mod)
   local rockets = part("rockets.lua")(kit)
   part("lyra.lua")(kit)
   kit.Stage.on = true
+  local fossils = part("fossils.lua")(kit)
   part("notes.lua")(kit)
   function kit.sync()
     places.sync(mod.game and mod.game.world, recall("story_rainbowWing") or kit.isMet("HO_OH"))
     kanto.sync()
     rockets.sync()
+    fossils.sync()
     kit.Road.sync()
   end
 
@@ -417,6 +420,7 @@ return function(mod)
       kanto.build(game.data)
       places.build(game.data)
       rockets.build(game.data)
+      fossils.build(game.data)
       if kit.neighbours then kit.neighbours(game.data) end
       kit.Road.build(game.data)
       if legendsOn then kit.shrine(game.data) end
