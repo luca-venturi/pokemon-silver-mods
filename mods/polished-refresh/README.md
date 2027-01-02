@@ -3,7 +3,7 @@
 New places and new stories for **Pokémon Silver** in Gen1Recomp, after the ROM hack Polished Crystal:
 Lyra, the four Rocket Executives, Yellow Forest, fossils, the islands of the ferry, the Safari Zone, the old
 Rocket Hideout, Goldenrod Harbor, Magnet Tunnel, Cherrygrove Bay, Snowtop Mountain, the Sinjoh Ruins, the
-Embedded Tower, Celadon University, the Battle Tower, the Battle Factory and the legendaries. Version 1.7.2.
+Embedded Tower, Celadon University, the Battle Tower, the Battle Factory and the legendaries. Version 1.7.3.
 
 **Credit.** The stories, meaning who appears, where, when and in what order, come from
 [Polished Crystal](https://github.com/Rangi42/polishedcrystal) by Rangi42 and contributors. The dialogue,
@@ -286,7 +286,7 @@ treasures and the Tide Chart are remembered by the mod and are not shown in the 
 | `src/lyra.lua` | Lyra's scenes, battles and house |
 | `src/rockets.lua` | the Executives, Routes 47 and 48, Yellow Forest |
 | `src/kanto.lua` | Viridian Forest, the volcano and the old lab |
-| `src/people.lua` | new faces, drawn by `tools/people.py`. LYRA's battle portrait is one drawing in two files: `lyra_battle.png` in the four tones of the game's trainers (her two colours are set in `kit.portraits`), and `lyra_battle_color.png`, which a wrap of `BattleState.trainerArt` hands out while the Sapphire Look mod is on. If that mod exports `trainerColors()`, its answer decides |
+| `src/people.lua` | new faces: walking pictures drawn by `tools/people.py`; in battle every new class shows a picture of the game's own (`LENDS`), LYRA the LASS's |
 | `src/fossils.lua` | the dig, Dr. Cora and the two traders |
 | `src/islands.lua` | Shamouti Island's town, beaches, tunnel and isles, Valencia Island, Navel Rock |
 | `src/cities.lua` | Pewter Museum, Silph Co. upstairs, the Safari Zone, the cellar under the Game Corner |

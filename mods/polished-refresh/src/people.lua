@@ -1,4 +1,4 @@
--- The new faces: walking pictures and battle portraits, all drawn for this mod.
+-- The new faces: walking pictures drawn for this mod, and battle pictures lent by the game's own classes.
 return function(kit)
   local mod = kit.mod
   local art = mod.path .. "/art/"
@@ -12,7 +12,7 @@ return function(kit)
     mod.content.trainers:register(id, { id = id, index = index, name = name, pic = pic,
       baseMoney = base.baseMoney, encounterMusic = base.encounterMusic, items = {}, attributes = base.attributes, trainers = {} })
   end
-  class("LYRA", 201, "COOLTRAINERF", "FRIEND", art .. "lyra_battle.png")
+  class("LYRA", 201, "COOLTRAINERF", "FRIEND")
   class("YELLOW", 202, "PICNICKER", "TRAINER")
   class("IVY", 203, "TEACHER", "PROF.")
   class("LEAF", 204, "COOLTRAINERF", "<PK><MN> TRAINER")
@@ -26,38 +26,14 @@ return function(kit)
   class("IMAKUNI", 212, "JUGGLER", "DANCER")
   class("PALMER", 213, "COOLTRAINERM", "TYCOON")
   class("THORTON", 214, "SUPER_NERD", "HEAD")
-  -- Until they have portraits of their own, another class lends one.
-  local LENDS = { YELLOW = "PICNICKER", IVY = "TEACHER", LEAF = "COOLTRAINERF", WARDEN = "GENTLEMAN",
+  -- In battle each of them shows a picture of the game's own: another class
+  -- lends it, colours included. We tried two drawings of our own for LYRA
+  -- (1.1 and 1.7.2); next to the game's trainers both looked out of place.
+  local LENDS = { LYRA = "LASS", YELLOW = "PICNICKER", IVY = "TEACHER", LEAF = "COOLTRAINERF", WARDEN = "GENTLEMAN",
     CANDELA = "COOLTRAINERF", SPARK = "COOLTRAINERM", BLANCHE = "SKIER", ENGINEER = "SUPER_NERD",
     CYNTHIA = "KAREN", STEVEN = "COOLTRAINERM", IMAKUNI = "JUGGLER", PALMER = "COOLTRAINERM", THORTON = "SUPER_NERD" }
-  -- LYRA's portrait has the four tones of the game's own trainers, and these
-  -- are her two colours between white and black: skin, and the red of her bow.
-  local OWN = { LYRA = { { 232, 168, 136 }, { 184, 64, 48 } } }
-  -- The Sapphire Look mod paints the game's trainers in full colour. It cannot
-  -- know ours, so beside it LYRA brings her own full colour picture.
-  local BattleState = require("src.ui.gen2.BattleState")
-  local GbcPalette = require("src.render.GbcPalette")
-  local COLOR = { LYRA = art .. "lyra_battle_color.png" }
-  local function painted()
-    if GbcPalette.mode ~= "gbc" then return false end
-    local look = mod.find("silver_sapphire_look")
-    if not look then return false end
-    local asks = type(look.exports) == "table" and look.exports.trainerColors
-    if type(asks) == "function" then
-      local ok, on = pcall(asks)
-      if ok then return on and true or false end
-    end
-    return true
-  end
-  local trainerArt = BattleState.trainerArt
-  function BattleState.trainerArt(data, classId, ...)
-    if COLOR[classId] and painted() then return COLOR[classId], true end
-    return trainerArt(data, classId, ...)
-  end
   function kit.portraits(data)
     local hud = data.gen2MenuGfx and data.gen2MenuGfx.battleHud
-    local own = data.gen2Palettes and data.gen2Palettes.trainers
-    for id, two in pairs(OWN) do if own and not own[id] then own[id] = two end end
     for id, like in pairs(LENDS) do
       local class = data.gen2Trainers.classes[id]
       if class and not class.pic and hud and hud.trainerPics then
